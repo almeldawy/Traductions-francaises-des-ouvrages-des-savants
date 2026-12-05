@@ -660,7 +660,7 @@ a{color:inherit;text-decoration:none}
 
 /* ---------- Bande « Hors réseau » sur les cartes ---------- */
 .off-strip{
-  position:relative;overflow:hidden;contain:paint;margin-top:14px;border-radius:12px;padding:10px 12px;
+  position:relative;overflow:hidden;margin-top:14px;border-radius:12px;padding:10px 12px;
   background:linear-gradient(135deg,#0b2f37,#155262);color:#f4efe4;
   border:1px solid rgba(224,178,90,.35);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
@@ -689,6 +689,21 @@ a{color:inherit;text-decoration:none}
 .off-feats svg{width:12px;height:12px;color:#e0b25a;flex:none}
 .book.is-offline .spine::after{background:#e0b25a;height:3px}
 @media (prefers-reduced-motion:reduce){.off-strip::after{animation:none!important;display:none}}
+
+/* ---------- Téléphones et tablettes : rendu allégé ----------
+   Chrome Android peut brouiller l'écran (bandes rayées) quand la page
+   cumule flou d'arrière-plan, filtres et animations en boucle.
+   Sur les écrans tactiles, on garde le même look mais sans ces effets. */
+@media (hover:none),(pointer:coarse){
+  .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+  .off-strip{box-shadow:none}
+  .off-strip::after{display:none!important;animation:none!important}
+  .slash{filter:none}
+  .offline,.offline-icon::after,.wave,.slash,.offline-eyebrow i,.offline-bar::after,.mp::before{animation:none!important}
+  .wave{opacity:.9}.slash{stroke-dashoffset:0}
+  .offline-bar::after{display:none}
+  .mp-phone,.mp:hover .mp-phone{transform:none}
+}
 
 /* ---------- Encarts outils ---------- */
 .extras{padding:8px 0 48px}

@@ -9,6 +9,26 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- =====================================================================
+     🎮 MODE SECRET « VICE CITY »
+     Le site garde son apparence normale. Un bouton caché (l'étoile ✦ sous
+     le grand titre) ou le code « vicecity » tapé au clavier active un
+     habillage façon GTA. Le choix est mémorisé sur l'appareil.
+     Ce script s'exécute avant l'affichage pour éviter un « flash ».
+     ===================================================================== -->
+<script>
+(function(){
+  try{
+    if(localStorage.getItem("biblio-gta")==="1"){
+      var h=document.documentElement;
+      h.classList.add("gta");
+      if(!localStorage.getItem("biblio-theme")) h.dataset.theme="dark";   /* ambiance « nuit » par défaut */
+      /* polices du mode secret, chargées seulement quand il est actif */
+      document.write('<link id="gtaFonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=VT323&family=Yellowtail&display=swap">');
+    }
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
   --bg:#f6f1e7;
@@ -758,8 +778,421 @@ footer .ar{font-family:"Amiri",serif;font-size:1.15rem;color:var(--gold);directi
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important};.upcoming-badge-dot{animation:none!important}}
 </style>
+
+<!-- Mode secret : éléments invisibles tant que le thème n'est pas actif -->
+<style id="gta-secret-base">
+/* bouton caché : l'étoile ✦ de l'ornement, sans aucun style de bouton */
+.secret{
+  -webkit-appearance:none;appearance:none;background:none;border:0;padding:4px 6px;margin:-4px -6px;
+  font:inherit;color:inherit;cursor:default;line-height:1;-webkit-tap-highlight-color:transparent;
+}
+.secret:focus{outline:none}
+.secret:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:4px}
+/* éléments propres au mode secret : cachés en mode normal */
+.hud-clock,.scanlines,footer .sign{display:none}
+.gta .hud-clock{display:block}
+.gta footer .sign{display:block}
+/* message « code activé » façon jeu vidéo */
+.gta-toast{
+  position:fixed;left:50%;top:88px;z-index:100;transform:translate(-50%,-14px);opacity:0;pointer-events:none;
+  padding:10px 22px;font:700 1rem/1.2 "Rajdhani","Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;
+  color:#ffe600;background:rgba(10,5,32,.95);border:2px solid #ff2a85;box-shadow:0 0 18px rgba(255,42,133,.5);
+  transition:opacity .25s ease,transform .25s ease;
+}
+.gta-toast.show{opacity:1;transform:translate(-50%,0)}
+.gta-toast.off{color:#00f0ff;border-color:#00f0ff;box-shadow:0 0 18px rgba(0,240,255,.45)}
+@media (prefers-reduced-motion:reduce){.gta-toast{transition:none}}
+</style>
+
+<style id="theme-gta">
+/* =====================================================================
+   THÈME « VICE CITY » — habillage GTA (néon années 80 / synthwave / HUD)
+   ---------------------------------------------------------------------
+   Cette feuille de style vient APRÈS la feuille d'origine : elle ne
+   supprime rien, elle ré-habille. Toutes les règles sont préfixées par
+   .gta (classe posée sur <html>) pour passer devant les règles d'origine.
+   Deux ambiances, toujours sombres et lisibles :
+     • « Nuit »            → bouton thème en mode sombre (par défaut)
+     • « Coucher de soleil » → bouton thème en mode clair
+   ===================================================================== */
+
+/* ---------- 1. Palette (jetons de couleur) ---------- */
+/* Nuit : bleu nuit / violet profond + néons rose, cyan, jaune, orange */
+html.gta,
+html.gta:root:not([data-theme="light"]),
+html.gta:root[data-theme="dark"]{
+  --bg:#0a0520;          /* fond de page            */
+  --bg-2:#140a33;        /* fond secondaire          */
+  --surface:#170d3a;     /* cartes                   */
+  --ink:#f6efff;         /* texte principal          */
+  --ink-soft:#b9a8e0;    /* texte secondaire         */
+  --line:#34206b;        /* bordures                 */
+  --primary:#00f0ff;     /* accent principal : cyan  */
+  --primary-2:#7af7ff;
+  --gold:#ff2a85;        /* accent secondaire : rose néon (remplace l'or d'origine) */
+  --gold-soft:rgba(255,42,133,.16);
+  --sun:#ffe600;         /* jaune coucher de soleil  */
+  --sun-2:#ff7b00;       /* orange coucher de soleil */
+  --neon-pink:#ff2a85;
+  --neon-cyan:#00f0ff;
+  --sky-1:#0a0520; --sky-2:#1c0b45; --sky-3:#4a0f5e; --sky-4:#b0185f; /* ciel de fond */
+  --shadow:0 2px 0 rgba(0,0,0,.35),0 14px 30px -12px rgba(0,0,0,.7);
+  --shadow-hover:0 0 0 1px var(--neon-pink),0 0 22px rgba(255,42,133,.45),0 18px 36px -12px rgba(0,0,0,.8);
+  color-scheme:dark;
+}
+/* Coucher de soleil : ciel plus chaud, accents jaune/orange — reste sombre pour la lisibilité */
+html.gta:root[data-theme="light"]{
+  --bg:#1d0a3a; --bg-2:#2a0f50; --surface:#2b1257;
+  --ink:#fff6fb; --ink-soft:#f0c6e4; --line:#5c2b8f;
+  --primary:#ffe600; --primary-2:#fff27a;
+  --gold:#ff2a85; --gold-soft:rgba(255,42,133,.18);
+  --sky-1:#2a0b4d; --sky-2:#6a1466; --sky-3:#d12f6a; --sky-4:#ff7b00;
+  color-scheme:dark;
+}
+
+/* ---------- 2. Typographies ----------
+   Anton      : gros titres (affiche de jeu)
+   Yellowtail : écriture néon « Vice City » (logo, accents)
+   VT323      : chiffres et textes façon HUD / écran
+   Rajdhani   : interface (étiquettes, boutons, titres de cartes)
+   Inter      : texte courant (conservé pour la lisibilité)
+   Amiri      : arabe (conservé) */
+.gta body{
+  font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--bg);color:var(--ink);
+}
+.gta ::selection{background:var(--neon-pink);color:#fff}
+
+/* ---------- 3. Arrière-plan : ciel crépusculaire + soleil rayé + grille ----------
+   Calques fixes en pseudo-éléments (aucune image externe, aucun JS). */
+.gta body::before{            /* ciel + soleil */
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    linear-gradient(180deg,var(--sky-1) 0%,var(--sky-2) 38%,var(--sky-3) 66%,var(--sky-4) 100%);
+}
+.gta body::after{             /* soleil + grille au sol (léger, sous le contenu) */
+  content:"";position:fixed;left:0;right:0;bottom:0;height:46vh;z-index:-1;pointer-events:none;opacity:.55;
+  background:
+    /* lignes horizontales de la grille, de plus en plus serrées vers l'horizon */
+    repeating-linear-gradient(180deg,transparent 0 22px,rgba(0,240,255,.35) 22px 23px),
+    /* lignes verticales */
+    repeating-linear-gradient(90deg,transparent 0 58px,rgba(255,42,133,.35) 58px 59px),
+    linear-gradient(180deg,transparent,rgba(10,5,32,.85));
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 55%);mask-image:linear-gradient(180deg,transparent 0%,#000 55%);
+}
+/* voile sombre derrière le contenu pour garantir le contraste du texte */
+.gta main.wrap{position:relative}
+.gta main.wrap::before{
+  content:"";position:absolute;inset:-20px -40px;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,5,32,.15),rgba(10,5,32,.55) 25%,rgba(10,5,32,.72));
+  border-radius:40px;
+}
+/* Soleil « Outrun » (rayures) — ordinateur uniquement, derrière le titre */
+.gta .hero{position:relative;isolation:isolate}
+.gta .hero::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:-10px;width:min(440px,80vw);aspect-ratio:1;transform:translateX(-50%);
+  border-radius:50%;opacity:.38;pointer-events:none;
+  background:linear-gradient(180deg,var(--sun) 0%,var(--sun-2) 45%,var(--neon-pink) 100%);
+  -webkit-mask-image:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px),linear-gradient(180deg,#000 40%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect;
+  mask-image:repeating-linear-gradient(180deg,#000 0 14px,transparent 14px 20px),linear-gradient(180deg,#000 40%,transparent 100%);
+}
+
+/* ---------- 4. Barre du haut = HUD ---------- */
+.gta .topbar{
+  background:#0a0520;                                         /* opaque : le texte ne transparaît pas en défilant */
+  backdrop-filter:none;-webkit-backdrop-filter:none;          /* pas de flou : évite les bugs d'affichage Android */
+  border-bottom:2px solid var(--neon-pink);
+  box-shadow:0 0 18px rgba(255,42,133,.45);
+}
+.gta .brand{
+  font-family:"Yellowtail",cursive;font-weight:400;font-size:1.65rem;letter-spacing:.01em;
+  color:#fff;text-shadow:0 0 6px var(--neon-pink),0 0 16px var(--neon-pink);
+}
+.gta .brand-mark{                                             /* logo : pastille HUD à coins coupés */
+  width:34px;height:34px;border-radius:0;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  background:transparent;border:2px solid var(--neon-cyan);color:var(--neon-cyan);
+  box-shadow:0 0 10px rgba(0,240,255,.6),inset 0 0 8px rgba(0,240,255,.4);
+  font-size:1.05rem;
+}
+.gta .brand-mark{display:grid;place-items:center}
+.gta .icon-btn{
+  border-radius:4px;background:transparent;border:2px solid var(--neon-cyan);color:var(--neon-cyan);
+  box-shadow:0 0 10px rgba(0,240,255,.35);
+}
+.gta .icon-btn:hover{border-color:var(--sun);color:var(--sun);box-shadow:0 0 14px rgba(255,230,0,.55)}
+/* Horloge HUD (ajoutée par le script du thème) */
+.gta .hud-clock{
+  margin-left:auto;margin-right:12px;font-family:"VT323",monospace;font-size:1.6rem;line-height:1;
+  color:var(--sun);text-shadow:0 0 8px rgba(255,230,0,.6);letter-spacing:.06em;
+}
+.gta .hud-clock small{font-size:.9rem;color:var(--neon-cyan);margin-left:6px;text-shadow:none}
+
+/* ---------- 5. Bandeau « hors réseau » = message de mission ---------- */
+.gta .offline{
+  --o-bg1:#12082f; --o-bg2:#2a0b4d; --o-ink:#f6efff; --o-soft:#c9b8ee; --o-gold:#ffe600;
+  border:2px solid var(--neon-cyan);border-radius:4px;
+  clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px));  /* coins coupés HUD */
+  box-shadow:none;
+}
+.gta .offline::before{opacity:.06}
+.gta .offline h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;transform:skewX(-6deg)}
+.gta .offline h2 em{font-style:normal;color:var(--neon-pink);text-shadow:0 0 12px rgba(255,42,133,.6)}
+.gta .offline-eyebrow{font-family:"Rajdhani",sans-serif;border-radius:2px;background:rgba(255,230,0,.12);border-color:rgba(255,230,0,.45)}
+.gta .offline-icon{border-radius:6px;border-color:rgba(0,240,255,.5)}
+.gta .offline-icon::after{border-radius:8px;border-color:rgba(0,240,255,.45)}
+.gta .offline-feats li{border-radius:2px;font-family:"Rajdhani",sans-serif;font-weight:600;font-size:.86rem;letter-spacing:.02em}
+.gta .offline-progress small{font-family:"VT323",monospace;font-size:1.15rem;letter-spacing:.06em;color:var(--neon-cyan)}
+.gta .offline-bar{border-radius:0;height:8px;background:rgba(0,240,255,.12);box-shadow:inset 0 0 0 1px rgba(0,240,255,.35)}
+.gta .offline-bar span{border-radius:0;background:repeating-linear-gradient(90deg,var(--sun) 0 10px,var(--sun-2) 10px 12px)}
+.gta .offline-close{border-radius:2px}
+
+/* ---------- 6. En-tête : titre façon affiche ---------- */
+.gta .hero-ar{color:var(--sun);text-shadow:0 0 10px rgba(255,230,0,.45)}
+.gta .hero h1{
+  font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.02em;line-height:1.02;
+  font-size:clamp(2.3rem,7vw,4.6rem);
+  transform:skewX(-8deg) rotate(-2deg);
+  /* dégradé coucher de soleil dans les lettres */
+  background:linear-gradient(180deg,var(--sun) 0%,var(--sun-2) 48%,var(--neon-pink) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(3px 3px 0 #2b0b52) drop-shadow(0 0 14px rgba(255,42,133,.55));
+  margin:6px 0 4px;
+}
+.gta .hero p{color:var(--ink-soft)}
+.gta .ornament{color:var(--neon-cyan)}
+.gta .ornament span{background:linear-gradient(90deg,transparent,var(--neon-cyan))}
+.gta .ornament span:last-child{background:linear-gradient(90deg,var(--neon-cyan),transparent)}
+
+/* ---------- 7. Compteurs = jauges HUD ---------- */
+.gta .stat{
+  border-radius:0;background:rgba(23,13,58,.85);border:2px solid rgba(0,240,255,.55);
+  clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px));
+  box-shadow:inset 0 0 18px rgba(0,240,255,.12);
+}
+.gta .stat b{font-family:"VT323",monospace;font-weight:400;font-size:2.8rem;color:var(--sun);text-shadow:0 0 10px rgba(255,230,0,.55)}
+.gta .stat small{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:.74rem;letter-spacing:.12em;color:var(--neon-cyan)}
+.gta .stat:first-child{background:linear-gradient(160deg,var(--neon-pink),#9a1360);border-color:var(--neon-pink);box-shadow:0 0 20px rgba(255,42,133,.45)}
+.gta .stat:first-child b,.gta .stat:first-child small{color:#fff;text-shadow:0 0 8px rgba(255,255,255,.4)}
+
+/* ---------- 8. Mise en avant Al-Mushaf = écran de mission ---------- */
+.gta .mp{
+  border-radius:4px;border:2px solid var(--neon-pink);
+  background:
+    radial-gradient(60% 80% at 100% 0%,rgba(255,42,133,.22),transparent 60%),
+    radial-gradient(60% 80% at 0% 100%,rgba(0,240,255,.14),transparent 60%),
+    rgba(18,9,46,.92);
+  box-shadow:0 0 26px rgba(255,42,133,.3);
+  clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,28px 100%,0 calc(100% - 28px));
+}
+.gta .mp::before{opacity:.05}
+.gta .mp-eyebrow{font-family:"Rajdhani",sans-serif;border-radius:2px;color:var(--sun);background:rgba(255,230,0,.1);border-color:rgba(255,230,0,.4)}
+.gta .mp-eyebrow i{background:var(--sun)}
+.gta .mp-title h2{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;color:#fff;transform:skewX(-6deg);text-shadow:3px 3px 0 var(--neon-pink),0 0 18px rgba(255,42,133,.5)}
+.gta .mp-title span{color:var(--neon-cyan);text-shadow:0 0 10px rgba(0,240,255,.5)}
+.gta .mp-lead b{color:var(--sun)}
+.gta .mp-feat{border-radius:2px;background:rgba(10,5,32,.6);border-color:var(--line)}
+.gta .mp-feat b{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1rem;letter-spacing:.02em}
+.gta .mp-feat.on{border-color:var(--neon-cyan);background:rgba(0,240,255,.08);box-shadow:0 0 14px rgba(0,240,255,.35)}
+.gta .mp-ico{border-radius:2px;background:rgba(255,42,133,.16);color:var(--neon-pink)}
+.gta .mp-feat.on .mp-ico{background:var(--neon-cyan);color:#0a0520}
+.gta .mp-offline{border-radius:2px;background:rgba(0,240,255,.06);border-color:rgba(0,240,255,.45)}
+.gta .mp-offline svg{color:var(--neon-cyan)}
+.gta .mp-offline b{color:var(--sun)}
+.gta .mp-phone{box-shadow:0 0 0 2px var(--neon-cyan),0 0 30px rgba(0,240,255,.35),0 30px 60px -22px rgba(0,0,0,.8)}
+.gta .mp-dots button{border-radius:0;background:rgba(185,168,224,.35)}
+.gta .mp-dots button.on{background:var(--neon-pink)}
+/* Boutons d'action = boutons de menu de jeu */
+.gta .mp-btn{
+  border-radius:0;font-family:"Rajdhani",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:1rem;
+  clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);padding:0 28px;
+}
+.gta .mp-btn.primary{background:linear-gradient(90deg,var(--neon-pink),var(--sun-2));color:#fff;box-shadow:none}
+.gta .mp-btn.primary:hover{background:linear-gradient(90deg,var(--sun-2),var(--sun));color:#1a0533}
+.gta .mp-btn.ghost{background:rgba(0,240,255,.1);color:var(--neon-cyan);border:0;box-shadow:inset 0 0 0 2px var(--neon-cyan)}
+.gta .mp-btn.ghost:hover,.gta .mp-btn.ghost[aria-expanded="true"]{background:var(--neon-cyan);color:#0a0520}
+.gta .mp-install.open{border-top-color:rgba(255,42,133,.5)}
+.gta .mp-tab{border-radius:0;font-family:"Rajdhani",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.06em;background:transparent;border:2px solid var(--line);color:var(--ink-soft)}
+.gta .mp-tab.on{background:var(--neon-pink);border-color:var(--neon-pink);color:#fff}
+.gta .mp-steps li::before{border-radius:0;font-family:"VT323",monospace;font-size:1.3rem;background:var(--sun);color:#1a0533}
+.gta .mp-steps kbd{border-radius:2px;background:rgba(0,240,255,.1);border-color:rgba(0,240,255,.45);color:var(--neon-cyan)}
+.gta .mp-qr{border-radius:2px;border:2px solid var(--neon-cyan)}
+
+/* ---------- 9. Reprise de lecture = notification HUD ---------- */
+.gta .resume{
+  border-radius:2px;background:rgba(10,5,32,.85);border:2px solid var(--sun);color:var(--ink);
+  box-shadow:0 0 16px rgba(255,230,0,.25);font-family:"Rajdhani",sans-serif;font-weight:600;font-size:1.02rem;
+}
+.gta .resume a{color:var(--sun)}
+
+/* ---------- 10. Recherche + filtres = menu de sélection ---------- */
+.gta .search input{
+  border-radius:0;background:rgba(10,5,32,.85);border:2px solid var(--line);color:var(--ink);
+  font-family:"Rajdhani",sans-serif;font-weight:600;font-size:1.05rem;letter-spacing:.02em;
+}
+.gta .search input::placeholder{color:#8f7cc4}
+.gta .search input:focus{border-color:var(--neon-cyan);box-shadow:0 0 0 3px rgba(0,240,255,.2),0 0 18px rgba(0,240,255,.3)}
+.gta .search svg{color:var(--neon-cyan)}
+/* filtres : parallélogrammes (le texte reste droit grâce au clip-path) */
+.gta .chip{
+  border-radius:0;border:0;height:40px;padding:0 20px;
+  clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);
+  background:rgba(52,32,107,.85);color:var(--ink-soft);
+  font-family:"Rajdhani",sans-serif;font-weight:700;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;
+}
+.gta .chip:hover{background:rgba(0,240,255,.18);color:var(--neon-cyan);transform:none}
+.gta .chip.active{background:linear-gradient(90deg,var(--neon-pink),var(--sun-2));color:#fff;box-shadow:none}
+.gta .chip.active:hover{color:#fff}
+.gta .chip:focus-visible{outline:2px solid var(--sun);outline-offset:2px}
+
+/* ---------- 11. Cartes de livres = cartes de mission ---------- */
+.gta .book{
+  border-radius:0;background:linear-gradient(160deg,rgba(28,15,70,.95),rgba(16,8,42,.95));
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%);
+}
+.gta .book:hover{border-color:var(--neon-pink);box-shadow:var(--shadow-hover);transform:translateY(-4px)}
+.gta .book.is-new{border-color:rgba(255,230,0,.6)}
+.gta .spine::before{background:rgba(255,255,255,.55)}
+.gta .spine{box-shadow:inset -3px 0 0 rgba(0,240,255,.55)}                      /* liseré néon de la tranche */
+.gta .tag{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.16em;color:var(--neon-pink)}
+.gta .ar-title{color:#fff}
+.gta .fr-title{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.42rem;line-height:1.15;color:var(--sun);letter-spacing:.01em}
+.gta .author{color:var(--neon-cyan);font-weight:500}
+.gta .desc{color:var(--ink-soft)}
+.gta .open{font-family:"Rajdhani",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--neon-cyan)}
+.gta .book:hover .open{color:var(--sun)}
+.gta .book-date{font-family:"VT323",monospace;font-size:1rem;color:#9d8bd0;letter-spacing:.04em}
+.gta .open-soon{color:var(--ink-soft)}
+/* badge « Nouveau » = autocollant */
+.gta .new-badge{
+  border-radius:0;background:var(--sun);color:#1a0533;font-family:"Rajdhani",sans-serif;font-weight:800;font-size:.72rem;
+  transform:rotate(-4deg);box-shadow:2px 2px 0 var(--neon-pink);
+}
+.gta .new-badge::before{background:#1a0533}
+.gta .last-badge{border-radius:0;background:var(--neon-cyan);color:#0a0520;font-family:"Rajdhani",sans-serif;font-weight:800;letter-spacing:.04em}
+.gta .soon-badge{background:#6b5aa0;color:#fff}
+/* bande « Disponible hors réseau » */
+.gta .off-strip{border-radius:0;background:linear-gradient(135deg,#0d0730,#24104f);border:1px solid rgba(0,240,255,.5)}
+.gta .off-head{color:var(--sun);font-family:"Rajdhani",sans-serif;font-size:.82rem}
+.gta .off-head .off-ok{background:var(--neon-cyan);color:#0a0520}
+.gta .off-feats li{border-radius:0;font-family:"Rajdhani",sans-serif;font-weight:600;font-size:.8rem}
+.gta .off-feats svg{color:var(--neon-pink)}
+.gta .book.is-offline .spine::after{background:var(--neon-cyan)}
+.gta .empty{font-family:"VT323",monospace;font-size:1.4rem;color:var(--neon-pink);font-style:normal}
+/* filtre auteur actif */
+.gta .author-filter b{font-family:"Rajdhani",sans-serif;font-weight:700;color:var(--sun)}
+.gta .author-filter button{border-radius:0;background:transparent;border:2px solid var(--neon-pink);color:var(--neon-pink);font-family:"Rajdhani",sans-serif;font-weight:700;text-transform:uppercase}
+.gta .author-filter button:hover{background:var(--neon-pink);color:#fff}
+
+/* ---------- 12. Titres de sections ---------- */
+.gta .extras-title{
+  font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.6rem,4vw,2.2rem);
+  color:#fff;transform:skewX(-8deg);text-shadow:3px 3px 0 var(--neon-pink),0 0 16px rgba(255,42,133,.45);
+}
+.gta .extras-title span{height:3px;background:linear-gradient(90deg,transparent,var(--neon-cyan))}
+.gta .extras-title span:last-child{background:linear-gradient(90deg,var(--neon-cyan),transparent)}
+.gta .authors-sub{font-family:"Rajdhani",sans-serif;font-weight:600;font-size:1rem;color:var(--ink-soft)}
+
+/* ---------- 13. Auteurs = écran de sélection de personnage ---------- */
+.gta .author-card{
+  border-radius:0;background:rgba(23,13,58,.9);border:1px solid var(--line);
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);
+}
+.gta .author-card:hover{border-color:var(--neon-cyan);box-shadow:0 0 18px rgba(0,240,255,.3)}
+.gta .author-card.active{border-color:var(--neon-pink);box-shadow:0 0 0 1px var(--neon-pink),0 0 22px rgba(255,42,133,.45)}
+.gta .author-medal{
+  border-radius:4px;transform:rotate(-6deg);
+  background:linear-gradient(160deg,var(--neon-pink),var(--sun-2));color:#fff;
+  font-family:"Anton",Impact,sans-serif;font-weight:400;letter-spacing:.04em;
+  box-shadow:0 0 0 2px #0a0520,0 0 0 4px var(--neon-cyan);
+}
+.gta .author-card.active .author-medal{background:var(--sun);color:#1a0533}
+.gta .author-name{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.15rem;color:#fff}
+.gta .author-ar{color:var(--ink-soft)}
+.gta .author-meta span{border-radius:0;background:rgba(52,32,107,.8);color:var(--ink-soft);font-family:"Rajdhani",sans-serif}
+.gta .author-meta .count{background:rgba(255,230,0,.15);color:var(--sun)}
+
+/* ---------- 14. Outils = icônes de carte radar ---------- */
+.gta .extra{
+  border-radius:0;background:rgba(23,13,58,.88);border:1px solid var(--line);border-style:solid;
+  clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,0 100%);
+}
+.gta .extra:hover{background:rgba(30,16,74,.95);border-color:var(--neon-cyan);box-shadow:0 0 18px rgba(0,240,255,.3);transform:translateY(-2px)}
+.gta .extra-icon{
+  border-radius:50%;background:radial-gradient(circle,rgba(0,240,255,.25),rgba(0,240,255,.05) 70%);
+  color:var(--neon-cyan);box-shadow:inset 0 0 0 2px rgba(0,240,255,.6);
+}
+.gta .extra:hover .extra-icon{color:var(--sun);box-shadow:inset 0 0 0 2px var(--sun),0 0 12px rgba(255,230,0,.4)}
+.gta .extra-text b{font-family:"Rajdhani",sans-serif;font-weight:700;font-size:1.08rem;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+.gta .extra-ar{color:var(--neon-pink)}
+
+/* ---------- 15. Pied de page ---------- */
+.gta footer{border-top:2px solid var(--neon-pink);background:rgba(10,5,32,.9);box-shadow:0 -6px 24px rgba(255,42,133,.18)}
+.gta footer .ar{color:var(--sun)}
+.gta footer p{color:var(--ink-soft)}
+.gta footer .sign{
+  display:block;margin-top:8px;font-family:"Yellowtail",cursive;font-size:1.5rem;color:#fff;
+  text-shadow:0 0 6px var(--neon-pink),0 0 14px var(--neon-pink);
+}
+
+/* ---------- 16. Captures du Mushaf : version sombre par défaut (ambiance nuit) ---------- */
+html.gta:not([data-theme="light"]) .mp-shot .l{display:none}
+html.gta:not([data-theme="light"]) .mp-shot .d{display:block}
+html.gta:not([data-theme="light"]) .mp-screen{background:#14171a}
+/* icône soleil/lune du bouton thème : suit l'ambiance réelle */
+html.gta:not([data-theme="light"]) .icon-sun{display:block}
+html.gta:not([data-theme="light"]) .icon-moon{display:none}
+html.gta[data-theme="light"] .icon-sun{display:none}
+html.gta[data-theme="light"] .icon-moon{display:block}
+
+/* ---------- 17. Effets réservés aux ordinateurs ----------
+   Scanlines légères + néon qui grésille au chargement. Désactivés sur
+   écrans tactiles (performance, et bug d'affichage Chrome Android). */
+@media (hover:hover) and (pointer:fine){
+  .gta body .scanlines{
+    display:block;position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;
+    background:repeating-linear-gradient(180deg,#000 0 1px,transparent 1px 3px);
+  }
+  .gta .hero h1{animation:gtaFlicker 2.2s steps(1) 1}
+  @keyframes gtaFlicker{0%,8%,12%,40%{opacity:1}10%,38%{opacity:.35}}
+  .gta .chip:hover{transform:translateY(-1px)}
+}
+/* Écrans tactiles : pas de filtre lumineux sur le titre, pas de calques lourds */
+@media (hover:none),(pointer:coarse){
+  .gta .hero h1{filter:none;text-shadow:none}
+  .gta body::after{opacity:.35}
+  .gta .scanlines{display:none}
+}
+
+/* ---------- 18. Responsive ---------- */
+@media (max-width:620px){
+  .gta .brand{font-size:1.3rem}
+  .gta .hud-clock{font-size:1.25rem;margin-right:8px}
+  .gta .hud-clock small{display:none}
+  .gta .hero h1{transform:skewX(-6deg) rotate(-1.5deg)}
+  .gta .hero::before{opacity:.22}             /* soleil plus discret derrière le titre sur téléphone */
+  .gta .stat b{font-size:2.2rem}
+  .gta .stat small{letter-spacing:.02em;font-size:clamp(.56rem,2.7vw,.72rem)}  /* « MÉTHODOLOGIE » tient en entier, même sur petit écran */
+  .gta .chip{padding:0 16px;font-size:.88rem}
+  .gta .mp-btn{clip-path:none}                 /* boutons pleine largeur : coins droits */
+  .gta .book{clip-path:none}                   /* cartes : bord net sur petit écran */
+}
+@media (max-width:400px){
+  .gta .hud-clock{display:none}                /* on garde la place pour le titre */
+}
+@media (prefers-reduced-motion:reduce){
+  .gta .hero h1{animation:none}
+  .gta .book:hover,.gta .extra:hover{transform:none}
+}
+/* =================== fin du thème « Vice City » =================== */
+
+</style>
 </head>
 <body>
+<!-- Mode secret : lignes de balayage façon écran cathodique (cachées en mode normal) -->
+<div class="scanlines" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap">
@@ -767,6 +1200,8 @@ footer .ar{font-family:"Amiri",serif;font-size:1.15rem;color:var(--gold);directi
       <span class="brand-mark">ك</span>
       Bibliothèque des traductions
     </a>
+    <!-- Mode secret : horloge façon HUD (cachée en mode normal) -->
+    <span class="hud-clock" id="hudClock" aria-hidden="true"></span>
     <button class="icon-btn" id="themeBtn" aria-label="Changer de thème clair / sombre">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -813,7 +1248,7 @@ footer .ar{font-family:"Amiri",serif;font-size:1.15rem;color:var(--gold);directi
     <div class="hero-ar">بسم الله الرحمن الرحيم</div>
     <h1>Traductions françaises<br>des ouvrages des savants</h1>
     <p>Recueil des livres de ʿaqîda, de méthodologie, de fiqh, de hadith, d'invocations et de sîrah traduits en français, avec les versets et les hadiths en arabe suivis de leur traduction et de leurs références.</p>
-    <div class="ornament"><span></span>✦<span></span></div>
+    <div class="ornament"><span></span><button type="button" class="secret" id="gtaToggle" aria-label="Changer d'ambiance">✦</button><span></span></div><!-- ✦ = bouton caché du mode secret -->
     <div class="stats">
       <div class="stat"><b id="statBooks">22</b><small>Livres</small></div>
       <div class="stat"><b id="statAqida">8</b><small>ʿAqîda</small></div>
@@ -1056,6 +1491,7 @@ footer .ar{font-family:"Amiri",serif;font-size:1.15rem;color:var(--gold);directi
   <div class="wrap">
     <div class="ar">وما توفيقي إلا بالله</div>
     <p>Traductions rapprochées du sens — que tout bien vienne d'Allah, et toute erreur de nous-mêmes.</p>
+    <span class="sign" aria-hidden="true">Bonne lecture</span><!-- Mode secret : signature néon (cachée en mode normal) -->
   </div>
 </footer>
 
@@ -1601,6 +2037,80 @@ render();
   if(lbl && ready) lbl.textContent = ready + " / " + total + " livres prêts";
   if(fill) requestAnimationFrame(()=>{ fill.style.width = (ready/total*100) + "%"; });
   document.getElementById("offlineClose").addEventListener("click",()=>{ box.hidden = true; store(KEY,"hidden"); });
+})();
+
+/* =====================================================================
+   🎮 MODE SECRET « VICE CITY » — activation / désactivation
+   - Bouton caché : l'étoile ✦ sous le grand titre (un toucher suffit)
+   - Code clavier (ordinateur) : taper « vicecity » n'importe où hors d'un champ
+   ===================================================================== */
+(function(){
+  const html = document.documentElement;
+  const KEY = "biblio-gta";
+
+  /* charge les polices du thème la première fois qu'on l'active */
+  function loadFonts(){
+    if(document.getElementById("gtaFonts")) return;
+    const l = document.createElement("link");
+    l.id = "gtaFonts"; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&family=VT323&family=Yellowtail&display=swap";
+    document.head.appendChild(l);
+  }
+
+  /* petit message façon jeu vidéo */
+  let toastTimer = null;
+  function toast(txt, off){
+    let t = document.getElementById("gtaToast");
+    if(!t){ t = document.createElement("div"); t.id = "gtaToast"; t.className = "gta-toast"; t.setAttribute("role","status"); document.body.appendChild(t); }
+    t.textContent = txt; t.classList.toggle("off", !!off);
+    requestAnimationFrame(()=>t.classList.add("show"));
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.remove("show"), 2200);
+  }
+
+  /* bascule entre le site normal et l'habillage Vice City */
+  function setGta(on){
+    html.classList.toggle("gta", on);
+    store(KEY, on ? "1" : "0");
+    if(on){
+      loadFonts();
+      if(!store("biblio-theme")) html.dataset.theme = "dark";          /* ambiance nuit par défaut */
+      toast("★ Code activé : Vice City");
+    }else{
+      if(!store("biblio-theme")) delete html.dataset.theme;            /* retour au thème de l'appareil */
+      toast("Code désactivé", true);
+    }
+    const m = document.querySelector('meta[name="theme-color"]');
+    if(m) m.setAttribute("content", on ? "#0a0520" : "#0f3d47");
+  }
+  if(html.classList.contains("gta")){
+    const m = document.querySelector('meta[name="theme-color"]'); if(m) m.setAttribute("content","#0a0520");
+  }
+
+  /* bouton caché ✦ */
+  const btn = document.getElementById("gtaToggle");
+  if(btn) btn.addEventListener("click", ()=>setGta(!html.classList.contains("gta")));
+
+  /* code clavier « vicecity » (ignoré pendant la saisie dans un champ) */
+  const CODE = "vicecity"; let typed = "";
+  document.addEventListener("keydown", e=>{
+    if(e.target.closest && e.target.closest("input,textarea,[contenteditable]")) return;
+    if(e.key.length !== 1) return;
+    typed = (typed + e.key.toLowerCase()).slice(-CODE.length);
+    if(typed === CODE){ typed = ""; setGta(!html.classList.contains("gta")); }
+  });
+
+  /* horloge HUD (heure locale, visible seulement en mode secret) */
+  const clock = document.getElementById("hudClock");
+  if(clock){
+    const tick = ()=>{
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2,"0"), mm = String(d.getMinutes()).padStart(2,"0");
+      const day = d.toLocaleDateString("fr-FR",{weekday:"short"}).replace(".","").toUpperCase();
+      clock.innerHTML = hh + ":" + mm + "<small>" + day + "</small>";
+    };
+    tick();
+    setTimeout(()=>{ tick(); setInterval(tick, 60000); }, (60 - new Date().getSeconds()) * 1000);
+  }
 })();
 </script>
 </body>

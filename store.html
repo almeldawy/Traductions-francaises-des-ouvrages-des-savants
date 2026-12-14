@@ -339,6 +339,7 @@ footer a{color:var(--primary);font-weight:500}
      author    → auteur (livres) ; desc → présentation
      web       → adresse de la version web
      apk       → adresse DIRECTE du fichier .apk (null = « Pas encore d'APK »)
+     online    → true si l'appli a besoin d'Internet (ex. la radio) : n'affiche pas « Hors ligne »
                  forme habituelle :
                  https://github.com/almeldawy/<dépôt>/releases/latest/download/<fichier>.apk
      color     → couleur de l'icône ; icon → dessin SVG (outils seulement)
@@ -684,9 +685,10 @@ const APPS = [
     "ar": "إذاعة القرآن",
     "name": "Radio Coran",
     "author": "Abdelmalik Al-Meldawy",
-    "desc": "Écouter la récitation du Coran en continu.",
+    "desc": "Écouter la récitation du Coran en continu, même écran éteint ou application en arrière-plan.",
     "web": "https://almeldawy.github.io/quranradio/",
     "apk": "https://github.com/almeldawy/quranradio/releases/latest/download/Radio-Coran.apk",
+    "online": true,
     "color": "#7b3fa0",
     "icon": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 10h16v10H4z\"/><path d=\"M8 10 17 4\"/><circle cx=\"9\" cy=\"15\" r=\"2.5\"/><path d=\"M15 13.5h2M15 16.5h2\"/></svg>"
   },
@@ -786,7 +788,7 @@ function iconHTML(a){
   return `<span class="app-icon" style="--c:${esc(a.color)}" aria-hidden="true">${inner}</span>`;
 }
 function subLine(a){
-  return `<span class="tile-sub">${esc(catLabel(a))}${a.apk ? `<span class="dot"></span><span class="mini-off">${I.off}Hors ligne</span>` : ""}</span>`;
+  return `<span class="tile-sub">${esc(catLabel(a))}${a.apk && !a.online ? `<span class="dot"></span><span class="mini-off">${I.off}Hors ligne</span>` : ""}</span>`;
 }
 /* bouton « Installer » (lien direct vers l'APK) ou état « Pas encore d'APK » */
 function installBtn(a, big){
@@ -880,14 +882,14 @@ function openApp(id, push){
     <div class="d-head">${iconHTML(a)}<div class="d-title"><h1 id="dTitle">${esc(a.name)}</h1><span class="pub">${esc(PUBLISHER)}</span><span class="d-ar" lang="ar">${esc(a.ar)}</span></div></div>
     <div class="d-stats">
       <div class="d-stat"><b>${I.free}Gratuit</b><small>Prix</small></div>
-      <div class="d-stat"><b>${a.apk ? I.off + "Oui" : "—"}</b><small>Hors ligne</small></div>
+      <div class="d-stat"><b>${a.online ? "Non" : a.apk ? I.off + "Oui" : "—"}</b><small>Hors ligne</small></div>
       <div class="d-stat"><b>${I.android}APK</b><small>Android</small></div>
       <div class="d-stat"><b>${esc(catLabel(a))}</b><small>Catégorie</small></div>
     </div>
     <div class="d-actions">${installBtn(a,true)}<a class="btn-web btn-lg" href="${esc(a.web)}">${I.web}Version web</a></div>
     ${a.apk ? "" : `<p class="d-note">L'APK de cette application n'est pas encore publié. Vous pouvez déjà l'utiliser dans le navigateur avec le bouton « Version web ».</p>`}
     <div class="d-sec"><h3>À propos de ${a.type==="book" ? "ce livre" : "cette application"}</h3><p>${esc(a.desc)}</p>
-      ${a.apk ? `<div class="d-tags"><span class="d-tag">${I.off}Lecture hors réseau</span><span class="d-tag">${I.off}Installable sur l'écran d'accueil</span>${a.type==="book" ? `<span class="d-tag">${I.off}Marque-pages conservés</span>` : ""}</div>` : ""}
+      ${a.apk && a.online ? `<div class="d-tags"><span class="d-tag">Écoute écran éteint</span><span class="d-tag">Commandes dans la notification</span><span class="d-tag">Connexion Internet requise</span></div>` : ""}${a.apk && !a.online ? `<div class="d-tags"><span class="d-tag">${I.off}Lecture hors réseau</span><span class="d-tag">${I.off}Installable sur l'écran d'accueil</span>${a.type==="book" ? `<span class="d-tag">${I.off}Marque-pages conservés</span>` : ""}</div>` : ""}
     </div>
     <div class="d-sec"><h3>Informations</h3><div class="d-info">
       ${a.type==="book" ? `<div><small>Auteur</small><span>${esc(a.author)}</span></div>` : ""}

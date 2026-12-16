@@ -149,24 +149,45 @@ main{padding-bottom:48px}
 .mini-off{display:inline-flex;align-items:center;gap:3px;color:var(--tertiary);font-weight:500}
 .mini-off svg{width:13px;height:13px}
 
-/* ---------- 7. « À la une » (grandes bannières) ---------- */
-.featured{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+/* ---------- 7. « À la une » : carrousel de grandes bannières ----------
+   2 bannières visibles sur ordinateur, 1 sur tablette/téléphone (la suivante dépasse
+   un peu pour inviter à faire glisser). Flèches et points pour naviguer. */
+.feat-wrap{position:relative}
+.featured{
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 16px) / 2);gap:16px;
+  overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:2px 0 4px;
+}
 .featured::-webkit-scrollbar{display:none}
 .feat{
-  position:relative;overflow:hidden;isolation:isolate;scroll-snap-align:start;min-height:240px;border-radius:24px;padding:22px;color:#fff;
-  display:flex;flex-direction:column;justify-content:flex-end;gap:14px;text-align:left;border:0;
+  position:relative;overflow:hidden;isolation:isolate;scroll-snap-align:start;min-height:268px;border-radius:24px;padding:20px;color:#fff;
+  display:flex;flex-direction:column;gap:12px;text-align:left;cursor:pointer;
   background:linear-gradient(160deg,color-mix(in srgb,var(--c) 75%,#fff) 0%,var(--c) 45%,color-mix(in srgb,var(--c) 55%,#000) 100%);
 }
 .feat::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.12;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Crect x='18' y='18' width='28' height='28'/%3E%3Crect x='18' y='18' width='28' height='28' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3C/g%3E%3C/svg%3E") 0 0/64px 64px}
-.feat-ar{position:absolute;top:16px;right:22px;left:22px;font-family:"Amiri",serif;font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.45;direction:rtl;text-align:right;opacity:.95;text-shadow:0 1px 3px rgba(0,0,0,.3);
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}      /* 2 lignes max : ne chevauche pas l'étiquette */
-.feat-kicker{font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-.feat-bottom{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:rgba(0,0,0,.28)}
-.feat-bottom .app-icon{width:56px;--fs:1.1rem;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+.feat-kicker{align-self:flex-start;display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:13px;background:rgba(255,255,255,.2);font-size:.75rem;font-weight:600;letter-spacing:.04em}
+.feat-ar{flex:1;font-family:"Amiri",serif;font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.5;direction:rtl;text-align:right;text-shadow:0 1px 3px rgba(0,0,0,.3);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}              /* 2 lignes au plus */
+.feat-bottom{display:flex;align-items:center;gap:14px;padding:12px;border-radius:18px;background:rgba(0,0,0,.3)}
+.feat-bottom .app-icon{width:56px;--fs:1.05rem;box-shadow:0 0 0 2px rgba(255,255,255,.35)}
 .feat-info{flex:1;min-width:0}
-.feat-info b{display:block;font-size:1rem;font-weight:500;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.feat-info small{display:block;font-size:.8125rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.feat .btn-install{background:#fff;color:#01875f}
+.feat-info b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:1rem;font-weight:500;line-height:1.3}  /* nom sur 2 lignes, plus coupé à 4 lettres */
+.feat-info small{display:block;margin-top:2px;font-size:.8125rem;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat .btn-install{background:#fff;color:#01875f;flex:none}
+/* flèches (ordinateur) */
+.feat-arrow{
+  position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:50%;border:0;
+  background:var(--bg);color:var(--on);box-shadow:var(--e2);display:grid;place-items:center;
+  transition:opacity .2s ease,background-color .15s ease;
+}
+.feat-arrow:hover{background:var(--s)}
+.feat-arrow svg{width:24px;height:24px}
+.feat-arrow.prev{left:-14px}.feat-arrow.next{right:-14px}
+.feat-arrow[disabled]{opacity:0;pointer-events:none}
+@media (hover:none),(max-width:720px){.feat-arrow{display:none}}   /* au toucher : on fait glisser */
+/* points indicateurs */
+.feat-dots{display:flex;justify-content:center;gap:8px;margin-top:12px}
+.feat-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;background:var(--outline-var);transition:width .25s ease,background-color .25s ease}
+.feat-dots button.on{width:24px;background:var(--install)}
 
 /* ---------- 8. Boutons ---------- */
 .btn-install,.btn-web,.btn-none{
@@ -186,7 +207,7 @@ main{padding-bottom:48px}
 .chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:8px;border:1px solid var(--outline-var);background:transparent;color:var(--on-var);font-size:.875rem;font-weight:500;white-space:nowrap;transition:background-color .15s ease}
 .chip:hover{background:var(--s)}
 .chip.on{background:var(--s-cont);border-color:var(--s-cont);color:var(--on-s-cont)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:4px 24px;margin-top:12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:4px 24px;margin-top:12px}
 .item{display:flex;align-items:center;gap:16px;padding:12px;margin:0 -12px;border-radius:16px;text-align:left;border:0;background:transparent;width:calc(100% + 24px);transition:background-color .15s ease}
 .item:hover{background:var(--s)}
 .item .app-icon{width:72px;--fs:1rem}
@@ -249,6 +270,9 @@ footer{margin-top:24px;padding:28px 0 36px;background:var(--s);color:var(--on-va
 footer a{color:var(--primary);font-weight:500}
 
 /* ---------- 13. Responsive ---------- */
+@media (max-width:900px) and (min-width:721px){
+  .featured{grid-auto-columns:78%}                           /* tablette : 1 bannière + l'aperçu de la suivante */
+}
 @media (max-width:900px){
   .logo-text small{display:none}
   .back-link span{display:none}
@@ -264,9 +288,12 @@ footer a{color:var(--primary);font-weight:500}
   .tab{flex:none;padding:0 14px}
   .row{grid-auto-columns:112px;gap:12px}
   .tile .app-icon{--fs:1.15rem}
-  .featured{grid-auto-columns:86%}
-  .feat{min-height:220px;padding:18px}
-  .list{grid-template-columns:1fr}
+  .featured{grid-auto-columns:88%;gap:12px}
+  .feat{min-height:240px;padding:16px}
+  .feat-bottom{gap:10px 12px;padding:12px;flex-wrap:wrap}                 /* téléphone : bouton sous le nom */
+  .feat-bottom .app-icon{width:48px;--fs:.85rem}       /* titre arabe de la petite icône entier */
+  .feat .btn-install{flex:1 1 100%}
+  .list{grid-template-columns:minmax(0,1fr)}        /* une colonne qui ne dépasse jamais l'écran */
   .item .app-icon{width:64px}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin:16px -14px 4px;padding:0 14px 4px;scrollbar-width:none}
   .chip{flex:none}
@@ -790,11 +817,15 @@ function iconHTML(a){
 function subLine(a){
   return `<span class="tile-sub">${esc(catLabel(a))}${a.apk && !a.online ? `<span class="dot"></span><span class="mini-off">${I.off}Hors ligne</span>` : ""}</span>`;
 }
-/* bouton « Installer » (lien direct vers l'APK) ou état « Pas encore d'APK » */
+/* Bouton « Installer »
+   - dans les rangées, listes et « À la une » : il OUVRE LA FICHE de l'application
+     (aucun téléchargement direct depuis ces endroits) ;
+   - dans la fiche (big = true) : c'est le seul endroit où le lien télécharge l'APK. */
 function installBtn(a, big){
-  return a.apk
-    ? `<a class="btn-install${big?" btn-lg":""}" href="${esc(a.apk)}" rel="noopener" data-install="${esc(a.id)}">${big?I.dl:""}Installer</a>`
-    : `<span class="btn-none${big?" btn-lg":""}" aria-disabled="true">Pas encore d'APK</span>`;
+  if(!a.apk) return `<span class="btn-none${big?" btn-lg":""}" aria-disabled="true">Pas encore d'APK</span>`;
+  return big
+    ? `<a class="btn-install btn-lg" href="${esc(a.apk)}" rel="noopener" data-install="${esc(a.id)}">${I.dl}Télécharger l'APK</a>`
+    : `<button type="button" class="btn-install" data-open="${esc(a.id)}" aria-label="Installer ${esc(a.name)} : ouvrir la fiche">Installer</button>`;
 }
 
 /* ================= Rendu des rubriques ================= */
@@ -814,15 +845,24 @@ function item(a){
 }
 function featCard(a){
   return `<div class="feat" role="button" tabindex="0" data-open="${esc(a.id)}" style="--c:${esc(a.color)}">
-    <span class="feat-ar" lang="ar" aria-hidden="true">${esc(a.ar)}</span>
     <span class="feat-kicker">${a.type==="tool" ? "Application" : "Livre · " + esc(catLabel(a))}</span>
+    <span class="feat-ar" lang="ar" aria-hidden="true">${esc(a.ar)}</span>
     <span class="feat-bottom">${iconHTML(a)}<span class="feat-info"><b>${esc(a.name)}</b><small>${esc(byLine(a))}</small></span>${installBtn(a)}</span>
   </div>`;
 }
 
 function renderHome(){
   const feats = APPS.filter(a => a.featured && a.apk);
-  let h = `<section class="section" aria-labelledby="hUne"><div class="sec-head"><h2 id="hUne">À la une</h2></div><div class="featured">${feats.map(featCard).join("")}</div></section>`;
+  const prevI = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>';
+  const nextI = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>';
+  let h = `<section class="section" aria-labelledby="hUne" aria-roledescription="carrousel"><div class="sec-head"><h2 id="hUne">À la une</h2></div>
+    <div class="feat-wrap">
+      <button class="feat-arrow prev" type="button" aria-label="Précédent" disabled>${prevI}</button>
+      <div class="featured" id="featured">${feats.map(featCard).join("")}</div>
+      <button class="feat-arrow next" type="button" aria-label="Suivant">${nextI}</button>
+    </div>
+    <div class="feat-dots" role="tablist" aria-label="Bannières">${feats.map((a,i)=>`<button type="button" data-fi="${i}" aria-label="${esc(a.name)}"${i?"":' class="on"'}></button>`).join("")}</div>
+  </section>`;
   /* nouveautés : livres les plus récents */
   const recent = APPS.filter(a => a.added).sort((x,y) => y.added.localeCompare(x.added)).slice(0,10);
   h += `<section class="section"><div class="sec-head"><h2>Nouveautés</h2></div><div class="row">${recent.map(tile).join("")}</div></section>`;
@@ -834,6 +874,30 @@ function renderHome(){
   });
   h += guideHTML();
   main.innerHTML = h;
+  setupCarousel();
+}
+
+/* Carrousel « À la une » : flèches, points et glisser (sans animation en boucle) */
+function setupCarousel(){
+  const track = document.getElementById("featured"); if(!track) return;
+  const cards = [...track.children];
+  const prev = document.querySelector(".feat-arrow.prev"), next = document.querySelector(".feat-arrow.next");
+  const dots = [...document.querySelectorAll(".feat-dots button")];
+  const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 16);
+  function update(){
+    const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+    const i = atEnd ? dots.length - 1 : Math.round(track.scrollLeft / step());   /* en fin de course : dernier point */
+    dots.forEach((d,k) => d.classList.toggle("on", k === Math.min(i, dots.length-1)));
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  }
+  prev.onclick = () => track.scrollBy({left:-step()});
+  next.onclick = () => track.scrollBy({left: step()});
+  dots.forEach(d => d.onclick = () => track.scrollTo({left: step() * +d.dataset.fi}));
+  let raf = 0;
+  track.addEventListener("scroll", () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, {passive:true});
+  window.addEventListener("resize", update);
+  update();
 }
 
 function renderList(kind){
@@ -860,7 +924,7 @@ function guideHTML(){
     <h2 id="hGuide">Installer un APK sur Android</h2>
     <p>Les applications sont proposées en fichiers APK, à installer directement sur un téléphone ou une tablette Android. Elles fonctionnent ensuite sans connexion.</p>
     <ol class="steps">
-      <li>Touchez <b>Installer</b> : le fichier <b>.apk</b> se télécharge.</li>
+      <li>Touchez <b>Installer</b> pour ouvrir la fiche de l'application, puis <b>Télécharger l'APK</b> : le fichier <b>.apk</b> se télécharge.</li>
       <li>Ouvrez le fichier téléchargé (notification ou dossier <b>Téléchargements</b>).</li>
       <li>Si Android le demande, autorisez l'installation depuis cette source : <b>Paramètres → Installer des applis inconnues</b>, puis activez-la pour votre navigateur.</li>
       <li>Touchez <b>Installer</b> dans la fenêtre d'Android, puis <b>Ouvrir</b>. L'icône apparaît sur votre écran d'accueil.</li>
@@ -934,7 +998,7 @@ function route(){
 /* clics délégués : ouvrir une fiche, « Tout voir », filtres, fermer, partager */
 document.addEventListener("click", e => {
   const ins = e.target.closest("[data-install]");
-  if(ins){ toast("Téléchargement de l'APK…"); return; }          /* le lien télécharge le fichier */
+  if(ins){ toast("Téléchargement de l'APK… ouvrez ensuite le fichier pour l'installer"); return; }   /* lien de la fiche : télécharge le fichier */
   if(e.target.closest("a")) return;                                /* autres liens : navigation normale */
   const close = e.target.closest("[data-close]");
   if(close || e.target.classList.contains("sheet-scrim")){ history.length > 1 && location.hash.startsWith("#app/") ? history.back() : (closeSheet(), history.replaceState(null,"","#"+tab)); return; }

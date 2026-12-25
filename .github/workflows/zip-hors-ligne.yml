@@ -1,9 +1,10 @@
-# Fabrique « Bibliotheque-hors-ligne.zip » (tous les livres et outils, lisibles sans Internet)
-# et le publie à une adresse fixe :
-#   https://github.com/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/download/hors-ligne/Bibliotheque-hors-ligne.zip
+# Fabrique deux ZIP et les publie à une adresse fixe (release « hors-ligne ») :
+#  - Bibliotheque-hors-ligne.zip  : tous les livres et outils, lisibles sans Internet
+#  - Applications-Android-APK.zip : tous les APK de l'APK Store (liste lue dans store.html)
+#   https://github.com/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/download/hors-ligne/<nom du ZIP>
 #
 # Quand ?
-#  - à chaque modification de la Bibliothèque (index.html) : un livre ajouté entre dans le ZIP ;
+#  - à chaque modification de la Bibliothèque (index.html) ou du store (store.html) ;
 #  - chaque nuit : les corrections faites dans les dépôts des livres sont reprises ;
 #  - à la demande : onglet Actions > « ZIP hors ligne » > Run workflow.
 # La liste des livres est lue dans index.html ; les exclusions sont en haut de .github/hors-ligne/build.py.
@@ -15,6 +16,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - store.html
       - .github/hors-ligne/**
       - .github/workflows/zip-hors-ligne.yml
   schedule:
@@ -41,15 +43,19 @@ jobs:
       - name: Assembler le ZIP
         run: python3 .github/hors-ligne/build.py --site . --work "$RUNNER_TEMP/zip"
 
-      - name: Publier le ZIP (release « hors-ligne »)
+      - name: Assembler le ZIP des APK
+        run: python3 .github/hors-ligne/build_apk.py --site . --work "$RUNNER_TEMP/zip"
+
+      - name: Publier les ZIP (release « hors-ligne »)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           W="$RUNNER_TEMP/zip"
-          NOTES=$(python3 -c "import json;d=json.load(open('$W/resume.json'));print(f\"Tous les livres ({d['books']}) et outils ({d['tools']}) de la Bibliothèque des traductions, à lire sans Internet. Mise à jour : {d['date'][:10]}. Décompressez puis ouvrez « Ouvrir la bibliothèque.html ».\")")
+          NOTES=$(python3 -c "import json;d=json.load(open('$W/resume.json'));print(f\"Tous les livres ({d['books']}) et outils ({d['tools']}) de la Bibliothèque des traductions, à lire sans Internet. Mise à jour : {d['date'][:10]}. Décompressez puis ouvrez « Ouvrir la bibliothèque.html ». — Applications-Android-APK.zip : tous les APK de l'APK Store, à installer sur Android.\")")
           if gh release view hors-ligne >/dev/null 2>&1; then
             gh release edit hors-ligne --notes "$NOTES"
           else
             gh release create hors-ligne --title "Bibliothèque hors ligne" --notes "$NOTES" --latest=false
           fi
-          gh release upload hors-ligne "$W/Bibliotheque-hors-ligne.zip" "$W/resume.json" --clobber
+          gh release upload hors-ligne "$W/Bibliotheque-hors-ligne.zip" "$W/resume.json" \
+            "$W/Applications-Android-APK.zip" "$W/resume-apk.json" --clobber

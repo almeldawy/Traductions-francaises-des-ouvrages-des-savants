@@ -308,7 +308,7 @@ footer a{color:var(--primary);font-weight:500}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* ---------- ZIP : toute la bibliothèque hors ligne (carte + fenêtre) ---------- */
-.zipsec{margin:8px 0 56px}
+.zipsec{margin:8px 0 56px;display:grid;gap:12px}
 .zipcard{display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:var(--r-xl,28px);background:var(--s-high);color:var(--on)}
 .zip-ic{flex:0 0 56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--p-cont);color:var(--on-p-cont)}
 .zip-ic svg{width:28px;height:28px}
@@ -979,8 +979,8 @@ function renderHome(){
     const target = r.cats[0] === "outil" ? "outils" : "livres:" + r.cats[0];
     h += `<section class="section"><div class="sec-head"><h2>${esc(r.title)}</h2><button class="more" type="button" data-go="${target}">Tout voir ${I.more}</button></div><div class="row">${list.map(tile).join("")}</div></section>`;
   });
-  /* « Pour ordinateur » : toute la bibliothèque en un ZIP (fenêtre #zipDlg) */
-  h += `<section class="section" aria-labelledby="hPc"><div class="sec-head"><h2 id="hPc">Pour ordinateur</h2></div><div class="zipsec" id="zipCard">
+  /* « Tout télécharger » : la bibliothèque hors ligne (#zipDlg) et tous les APK (#apkDlg) en ZIP */
+  h += `<section class="section" aria-labelledby="hPc"><div class="sec-head"><h2 id="hPc">Tout télécharger</h2></div><div class="zipsec" id="zipCard">
       <!-- Carte « Toute la bibliothèque hors ligne » : le ZIP est refait automatiquement
            (.github/workflows/zip-hors-ligne.yml) ; rien à modifier ici quand on ajoute un livre. -->
       <div class="zipcard">
@@ -992,12 +992,21 @@ function renderHome(){
         </div>
         <button class="zip-btn" type="button" data-zip-open><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP</button>
       </div>
+      <div class="zipcard">
+      <span class="zip-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></span>
+      <div class="zip-txt">
+        <h3 id="apkTitle">Toutes les applications Android</h3>
+        <p>Les <b data-apk-count>${APPS.filter(a => a.apk).length}</b> applications de l'APK Store (livres et outils) réunies dans un seul fichier ZIP, à installer sur un téléphone ou à garder de côté.</p>
+        <p class="zip-meta" data-apk-meta>Fichier ZIP · fichiers APK pour Android</p>
+      </div>
+      <button class="zip-btn" type="button" data-zip-open="apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP des APK</button>
+    </div>
     </div></section>`;
     h += guideHTML();
   main.innerHTML = h;
   setupCarousel();
 }
-  if(window.ZIP_META) document.querySelectorAll("[data-zip-meta]").forEach(el => el.innerHTML = window.ZIP_META);
+  if(window.zipMetaApply) window.zipMetaApply();
 
 /* Carrousel « À la une » : flèches, points et glisser (sans animation en boucle) */
 function setupCarousel(){
@@ -1173,6 +1182,25 @@ window.addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY
 route();
 </script>
 <!-- Fenêtre de téléchargement du ZIP hors ligne (le téléchargement ne part que d'ici) -->
+<!-- Fenêtre de téléchargement du ZIP de tous les APK (le téléchargement ne part que d'ici) -->
+<dialog class="zipdlg" id="apkDlg" aria-labelledby="apkDlgT">
+  <div class="zipdlg-in">
+    <button class="zipdlg-x" type="button" data-zip-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h2 id="apkDlgT">Toutes les applications Android en un ZIP</h2>
+    <p class="zip-meta" data-apk-meta>Fichier ZIP · fichiers APK pour Android</p>
+    <ol class="zip-steps">
+      <li><span><b>Téléchargez</b> le fichier ZIP avec le bouton ci-dessous.</span></li>
+      <li><span><b>Décompressez-le</b> : sur le téléphone avec l'appli « Fichiers », ou sur l'ordinateur avant de copier les fichiers <code>.apk</code> sur le téléphone.</span></li>
+      <li><span><b>Touchez l'APK</b> de l'application voulue, puis « Installer ». Si Android le demande, autorisez l'installation d'applis inconnues pour l'appli « Fichiers ».</span></li>
+    </ol>
+    <p class="zip-note">Les applications sont rangées par catégorie, les outils dans le dernier dossier. Le fichier est remis à jour automatiquement chaque nuit. Pour une seule application, passez plutôt par sa fiche dans l'APK Store.</p>
+    <div class="zip-actions">
+      <button class="zip-text" type="button" data-zip-close>Fermer</button>
+      <a class="zip-dl" href="https://github.com/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/download/hors-ligne/Applications-Android-APK.zip" download><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP des APK</a>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="zipdlg" id="zipDlg" aria-labelledby="zipDlgT">
   <div class="zipdlg-in">
     <button class="zipdlg-x" type="button" data-zip-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
@@ -1191,33 +1219,41 @@ route();
   </div>
 </dialog>
 <script>
-/* ---------- ZIP hors ligne : fenêtre + taille et date lues sur GitHub ---------- */
+/* ---------- ZIP hors ligne et ZIP des APK : fenêtres + taille et date lues sur GitHub ---------- */
 (function(){
-  const dlg = document.getElementById("zipDlg"); if(!dlg) return;
+  const DLG = { "": document.getElementById("zipDlg"), apk: document.getElementById("apkDlg") };
+  if(!DLG[""] && !DLG.apk) return;
   const API = "https://api.github.com/repos/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/tags/hors-ligne";
-  const open = () => { if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); };
-  const close = () => { if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
+  const open = d => { if(!d) return; if(d.showModal) d.showModal(); else d.setAttribute("open",""); };
+  const close = d => { if(!d) return; if(d.close) d.close(); else d.removeAttribute("open"); };
   document.addEventListener("click", e => {
-    if(e.target.closest("[data-zip-open]")){ e.preventDefault(); open(); }
-    else if(e.target.closest("[data-zip-close]")) close();
-    else if(e.target === dlg) close();                       /* clic sur le voile */
+    const o = e.target.closest("[data-zip-open]");
+    if(o){ e.preventDefault(); open(DLG[o.dataset.zipOpen || ""]); return; }
+    const c = e.target.closest("[data-zip-close]");
+    if(c) close(c.closest("dialog"));
+    else if(e.target.matches && e.target.matches("dialog.zipdlg")) close(e.target);   /* clic sur le voile */
   });
-  dlg.querySelector(".zip-dl").addEventListener("click", () => setTimeout(close, 400));
-  function show(info){
-    const mo = Math.max(1, Math.round(info.size / 1048576));
-    const d = new Date(info.date).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
-    window.ZIP_META = `Fichier ZIP · <b>${mo} Mo</b> · mis à jour le ${d}`;
-    document.querySelectorAll("[data-zip-meta]").forEach(el => el.innerHTML = window.ZIP_META);
-  }
+  document.querySelectorAll(".zipdlg .zip-dl").forEach(a => a.addEventListener("click", () => setTimeout(() => close(a.closest("dialog")), 400)));
+  const fmt = a => {
+    const mo = Math.max(1, Math.round(a.size / 1048576));
+    const d = new Date(a.date).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+    return `Fichier ZIP · <b>${mo} Mo</b> · mis à jour le ${d}`;
+  };
+  window.zipMetaApply = function(){
+    const m = window.ZIP_INFO || {};
+    if(m.books) document.querySelectorAll("[data-zip-meta]").forEach(el => el.innerHTML = fmt(m.books));
+    if(m.apk) document.querySelectorAll("[data-apk-meta]").forEach(el => el.innerHTML = fmt(m.apk));
+  };
+  function show(info){ window.ZIP_INFO = info; window.zipMetaApply(); }
   if(location.protocol === "file:") return;
   let cached = null;
-  try{ cached = JSON.parse(sessionStorage.getItem("zip-meta") || "null"); }catch(e){}
+  try{ cached = JSON.parse(sessionStorage.getItem("zip-info") || "null"); }catch(e){}
   if(cached) return show(cached);
   fetch(API).then(r => r.ok ? r.json() : null).then(j => {
-    const a = j && (j.assets || []).find(x => /\.zip$/i.test(x.name));
-    if(!a) return;
-    const info = {size:a.size, date:a.updated_at};
-    try{ sessionStorage.setItem("zip-meta", JSON.stringify(info)); }catch(e){}
+    if(!j) return;
+    const as = j.assets || [], pick = n => { const a = as.find(x => x.name === n); return a ? {size:a.size, date:a.updated_at} : null; };
+    const info = { books: pick("Bibliotheque-hors-ligne.zip"), apk: pick("Applications-Android-APK.zip") };
+    try{ sessionStorage.setItem("zip-info", JSON.stringify(info)); }catch(e){}
     show(info);
   }).catch(() => {});
 })();

@@ -18,8 +18,7 @@ from zoneinfo import ZoneInfo
 # À MODIFIER SI BESOIN
 # Outils ou livres à NE PAS mettre dans le ZIP (nom du dépôt GitHub).
 # - quranradio : demande forcément Internet
-# - al-mushaf  : réservé à l'usage personnel
-EXCLUDE = {"quranradio", "al-mushaf"}
+EXCLUDE = {"quranradio"}
 # ---------------------------------------------------------------------------
 
 OWNER = "almeldawy"
@@ -34,6 +33,86 @@ ZIP_NAME = "Bibliotheque-hors-ligne.zip"
 SKIP_TOP = {".git", ".github", "apk", "android", "android-app", "_outils", "tests",
             "README.md", ".gitignore", ".nojekyll", "modifications apportées.txt"}
 SKIP_EXT = {".apk", ".aab", ".keystore", ".jks"}
+
+
+# ---------------------------------------------------------------------------
+# Adaptations pour la lecture depuis l'ordinateur (fichiers ouverts sans serveur)
+# Chrome refuse fetch() sur les fichiers locaux : les données JSON d'Al-Mushaf sont
+# converties en petits scripts (dossier off/) qu'un « aiguillage » charge à la demande.
+# Les polices de calligraphie QCF4 ne sont pas redistribuables (licence) : comme dans
+# l'APK publique, elles restent chargées depuis Internet (CDN public).
+MUSHAF_SHIM = r"""/* Aiguillage hors ligne (ajouté seulement dans le ZIP) */
+(function(){
+  if (location.protocol !== 'file:') return;
+  try { delete Window.prototype.caches; delete window.caches; } catch (e) {}
+  var base = new URL('.', location.href).href, reg = {}, wait = {};
+  window.__OFF = function(k, v){ reg[k] = v; (wait[k] || []).forEach(function(f){ f(); }); delete wait[k]; };
+  function load(k){
+    if (k in reg) return Promise.resolve(reg[k]);
+    return new Promise(function(res, rej){
+      var first = !wait[k]; (wait[k] = wait[k] || []).push(function(){ res(reg[k]); });
+      if (!first) return;
+      var s = document.createElement('script');
+      s.src = 'off/' + k.split('/').map(encodeURIComponent).join('/') + '.js';
+      s.onload = function(){ s.remove(); };
+      s.onerror = function(){ delete wait[k]; s.remove(); rej(new TypeError('Failed to fetch')); };
+      document.head.appendChild(s);
+    });
+  }
+  var nf = window.fetch.bind(window);
+  window.fetch = function(input, init){
+    var u = new URL(typeof input === 'string' ? input : input.url, location.href).href;
+    if (u.indexOf(base) === 0) {
+      var k = decodeURIComponent(u.slice(base.length).split(/[?#]/)[0]);
+      if (/^data\/.+\.json$/.test(k)) return load(k).then(function(t){
+        return new Response(t, { status: 200, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
+      });
+    }
+    return nf(input, init);
+  };
+})();
+"""
+
+
+def adapt_mushaf(dest):
+    import base64
+    data = os.path.join(dest, "data")
+    for root, _, files in os.walk(data):
+        for f in files:
+            if not f.endswith(".json"):
+                continue
+            p = os.path.join(root, f)
+            key = os.path.relpath(p, dest).replace(os.sep, "/")
+            txt = open(p, encoding="utf-8").read()
+            o = os.path.join(dest, "off", key + ".js")
+            os.makedirs(os.path.dirname(o), exist_ok=True)
+            with open(o, "w", encoding="utf-8") as fh:
+                fh.write("__OFF(" + json.dumps(key) + "," + json.dumps(txt, ensure_ascii=False) + ");\n")
+            os.remove(p)
+    # polices de l'interface (Naskh) intégrées dans la feuille de style
+    css_p = os.path.join(dest, "styles.css")
+    if os.path.exists(css_p):
+        css = open(css_p, encoding="utf-8").read()
+        def emb(m):
+            fp = os.path.join(dest, m.group(1))
+            if not os.path.exists(fp):
+                return m.group(0)
+            return "url(data:font/woff2;base64," + base64.b64encode(open(fp, "rb").read()).decode() + ")"
+        css = re.sub(r"url\((fonts/ui/[^)]+\.woff2)\)", emb, css)
+        open(css_p, "w", encoding="utf-8").write(css)
+    idx = os.path.join(dest, "index.html")
+    h = open(idx, encoding="utf-8").read()
+    h = re.sub(r'\s*<link rel="(?:preload|manifest)"[^>]*>', "", h)
+    h = h.replace('<script src="version.js"></script>', '<script src="offline-shim.js"></script>\n<script src="version.js"></script>', 1)
+    open(idx, "w", encoding="utf-8").write(h)
+    open(os.path.join(dest, "offline-shim.js"), "w", encoding="utf-8").write(MUSHAF_SHIM)
+    for f in ("sw.js", "manifest.webmanifest"):
+        fp = os.path.join(dest, f)
+        if os.path.exists(fp):
+            os.remove(fp)
+
+
+ADAPT = {"al-mushaf": adapt_mushaf}
 
 
 def ascii_name(s, maxlen=90):
@@ -147,6 +226,8 @@ def main():
         except subprocess.CalledProcessError:
             failed.append(repo); continue
         copy_site(src, os.path.join(out, folder, name))
+        if repo in ADAPT:
+            ADAPT[repo](os.path.join(out, folder, name))
         print(f"  + {folder}/{name}  ({repo})")
     for r in failed:
         plan.pop(r)
@@ -234,6 +315,12 @@ def main():
         "",
         "Les livres sont rangés par catégorie, les outils dans le dernier dossier.",
         "",
+    ] + ([
+        "Al-Mushaf : le texte, la traduction, le mot à mot et les tafsirs sont inclus.",
+        "La calligraphie des pages (polices du Complexe du Roi Fahd, non redistribuables)",
+        "se charge depuis Internet ; le navigateur la garde ensuite en mémoire.",
+        "",
+    ] if "al-mushaf" in plan else []) + [
         "Dernière version : " + ONLINE_HOME,
     ]
     with open(os.path.join(out, "Mode d'emploi.txt"), "w", encoding="utf-8-sig", newline="\r\n") as fh:

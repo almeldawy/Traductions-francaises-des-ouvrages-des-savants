@@ -465,6 +465,46 @@ svg{flex:none}
 .extra-text small{display:block;margin-top:2px;font-size:.8125rem;line-height:1.45;color:var(--on-var)}
 .extra-ar{position:relative;z-index:1;font-size:1rem;color:var(--on-var);white-space:nowrap}
 
+/* ---------- ZIP : toute la bibliothèque hors ligne (carte + fenêtre) ---------- */
+.zipsec{margin:8px 0 56px}
+.zipcard{display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:var(--r-xl,28px);background:var(--s-high);color:var(--on)}
+.zip-ic{flex:0 0 56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--p-cont);color:var(--on-p-cont)}
+.zip-ic svg{width:28px;height:28px}
+.zip-txt{flex:1;min-width:0}
+.zip-txt h2,.zip-txt h3{margin:0;font-size:1.25rem;font-weight:500;line-height:1.3;color:var(--on)}
+.zip-txt p{margin:4px 0 0;font-size:.875rem;line-height:1.5;color:var(--on-var)}
+.zip-meta{font-size:.8125rem!important;color:var(--on-var)}
+.zip-meta b{font-weight:600;color:var(--on)}
+.zip-btn,.zip-dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 24px;border:0;border-radius:999px;
+  background:var(--primary);color:var(--on-primary);font:500 .875rem/1 inherit;font-family:inherit;letter-spacing:.01em;cursor:pointer;text-decoration:none;white-space:nowrap}
+.zip-btn svg,.zip-dl svg{width:18px;height:18px}
+@media (hover:hover){.zip-btn:hover,.zip-dl:hover{box-shadow:var(--e1)}}
+.zip-btn:focus-visible,.zip-dl:focus-visible,.zip-text:focus-visible,.zipdlg-x:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media (max-width:640px){
+  .zipcard{flex-wrap:wrap;gap:14px;padding:20px}
+  .zip-ic{flex-basis:48px;height:48px}
+  .zip-txt{flex:1 1 calc(100% - 64px)}
+  .zip-btn{flex:1 1 100%}
+}
+.zipdlg{margin:auto;inset:0;position:fixed;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:var(--r-xl,28px);
+  background:var(--s-low);color:var(--on);box-shadow:var(--e3)}
+.zipdlg::backdrop{background:var(--scrim,rgba(0,0,0,.4))}
+.zipdlg-in{position:relative;padding:28px 24px 20px}
+.zipdlg h2{margin:0 40px 6px 0;font-size:1.375rem;font-weight:400;line-height:1.3}
+.zipdlg-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--on-var);cursor:pointer;display:grid;place-items:center}
+.zipdlg-x svg{width:22px;height:22px}
+@media (hover:hover){.zipdlg-x:hover{background:var(--s-high)}}
+.zip-steps{list-style:none;counter-reset:zs;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.zip-steps li{counter-increment:zs;display:flex;gap:14px;align-items:flex-start;font-size:.9375rem;line-height:1.5;color:var(--on-var)}
+.zip-steps li::before{content:counter(zs);flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p-cont);color:var(--on-p-cont);font-weight:600;font-size:.875rem}
+.zip-steps b{color:var(--on);font-weight:600}
+.zip-steps code{font-family:inherit;font-weight:600;color:var(--on)}
+.zip-note{margin:18px 0 0;padding:12px 14px;border-radius:var(--r-m,12px);background:var(--s);font-size:.8125rem;line-height:1.5;color:var(--on-var)}
+.zip-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.zip-text{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--primary);font:500 .875rem/1 inherit;font-family:inherit;cursor:pointer}
+@media (hover:hover){.zip-text:hover{background:var(--s-high)}}
+@media (max-width:480px){.zip-actions .zip-dl{flex:1 1 100%;order:-1}.zip-actions .zip-text{flex:1 1 100%}}
+
 /* ---------- 14. Pied de page ---------- */
 footer{background:var(--s);color:var(--on-var);padding:28px 0 36px;text-align:center;font-size:.875rem}
 footer .ar{font-family:"Amiri",serif;font-size:1.25rem;color:var(--on);margin-bottom:6px}
@@ -840,6 +880,20 @@ footer .ar{font-family:"Amiri",serif;font-size:1.25rem;color:var(--on);margin-bo
     </div>
   </section>
   
+  <section class="zipsec" id="zipCard" aria-labelledby="zipTitle">
+    <!-- Carte « Toute la bibliothèque hors ligne » : le ZIP est refait automatiquement
+         (.github/workflows/zip-hors-ligne.yml) ; rien à modifier ici quand on ajoute un livre. -->
+    <div class="zipcard">
+      <span class="zip-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-2 6h-2v2h2v2h-2v2h-2v-2h2v-2h-2v-2h2v-2h-2V8h2v2h2v2z"/></svg></span>
+      <div class="zip-txt">
+        <h2 id="zipTitle">Toute la bibliothèque hors ligne</h2>
+        <p>Les <b data-zip-books></b> livres et les outils réunis dans un seul fichier ZIP, à lire sur ordinateur sans connexion.</p>
+        <p class="zip-meta" data-zip-meta>Fichier ZIP · Windows, Mac et Linux</p>
+      </div>
+      <button class="zip-btn" type="button" data-zip-open><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP</button>
+    </div>
+  </section>
+
 </main>
 
 <!-- Bouton flottant « remonter en haut » (apparaît en défilant) -->
@@ -853,6 +907,25 @@ footer .ar{font-family:"Amiri",serif;font-size:1.25rem;color:var(--on);margin-bo
     <p>Traductions rapprochées du sens — que tout bien vienne d'Allah, et toute erreur de nous-mêmes.</p>
   </div>
 </footer>
+
+<!-- Fenêtre de téléchargement du ZIP hors ligne (le téléchargement ne part que d'ici) -->
+<dialog class="zipdlg" id="zipDlg" aria-labelledby="zipDlgT">
+  <div class="zipdlg-in">
+    <button class="zipdlg-x" type="button" data-zip-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h2 id="zipDlgT">Lire toute la bibliothèque hors ligne</h2>
+    <p class="zip-meta" data-zip-meta>Fichier ZIP · Windows, Mac et Linux</p>
+    <ol class="zip-steps">
+      <li><span><b>Téléchargez</b> le fichier ZIP avec le bouton ci-dessous.</span></li>
+      <li><span><b>Décompressez-le</b> : sous Windows, clic droit sur le fichier puis « Extraire tout… » ; sur Mac, double-clic.</span></li>
+      <li><span><b>Ouvrez <code>Ouvrir la bibliothèque.html</code></b> dans le dossier obtenu : un clic sur un livre l'ouvre, sans Internet.</span></li>
+    </ol>
+    <p class="zip-note">Les livres sont rangés par catégorie et les outils dans le dernier dossier. Le fichier est remis à jour automatiquement à chaque nouveau livre et chaque nuit. Sur un téléphone Android, les applications de l'APK Store sont plus pratiques.</p>
+    <div class="zip-actions">
+      <button class="zip-text" type="button" data-zip-close>Fermer</button>
+      <a class="zip-dl" href="https://github.com/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/download/hors-ligne/Bibliotheque-hors-ligne.zip" download><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP</a>
+    </div>
+  </div>
+</dialog>
 
 <script>
 /* =====================================================================
@@ -1461,6 +1534,41 @@ render();
   if(fab) fab.addEventListener("click", ()=>window.scrollTo({top:0, behavior:"smooth"}));
   onScroll();
 })();
+</script><script>
+/* nombre de livres de la carte ZIP */
+document.querySelectorAll('[data-zip-books]').forEach(el => el.textContent = BOOKS.filter(b => b.url).length);
+
+/* ---------- ZIP hors ligne : fenêtre + taille et date lues sur GitHub ---------- */
+(function(){
+  const dlg = document.getElementById("zipDlg"); if(!dlg) return;
+  const API = "https://api.github.com/repos/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/tags/hors-ligne";
+  const open = () => { if(dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); };
+  const close = () => { if(dlg.close) dlg.close(); else dlg.removeAttribute("open"); };
+  document.addEventListener("click", e => {
+    if(e.target.closest("[data-zip-open]")){ e.preventDefault(); open(); }
+    else if(e.target.closest("[data-zip-close]")) close();
+    else if(e.target === dlg) close();                       /* clic sur le voile */
+  });
+  dlg.querySelector(".zip-dl").addEventListener("click", () => setTimeout(close, 400));
+  function show(info){
+    const mo = Math.max(1, Math.round(info.size / 1048576));
+    const d = new Date(info.date).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+    window.ZIP_META = `Fichier ZIP · <b>${mo} Mo</b> · mis à jour le ${d}`;
+    document.querySelectorAll("[data-zip-meta]").forEach(el => el.innerHTML = window.ZIP_META);
+  }
+  if(location.protocol === "file:") return;
+  let cached = null;
+  try{ cached = JSON.parse(sessionStorage.getItem("zip-meta") || "null"); }catch(e){}
+  if(cached) return show(cached);
+  fetch(API).then(r => r.ok ? r.json() : null).then(j => {
+    const a = j && (j.assets || []).find(x => /\.zip$/i.test(x.name));
+    if(!a) return;
+    const info = {size:a.size, date:a.updated_at};
+    try{ sessionStorage.setItem("zip-meta", JSON.stringify(info)); }catch(e){}
+    show(info);
+  }).catch(() => {});
+})();
 </script>
+
 </body>
 </html>

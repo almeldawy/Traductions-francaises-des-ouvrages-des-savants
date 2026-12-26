@@ -823,6 +823,18 @@ footer{background:transparent;border-top:1px solid var(--outline-var)}
   .feature > .lanterns{right:14px;gap:12px}
   .lt1{--cord:22px;--lw:24px}.lt2{--cord:58px;--lw:32px}.lt3{display:none}
 }
+/* lanternes en haut du site : suspendues sous la barre du haut, à droite */
+main.wrap{position:relative}
+.lanterns-top{position:absolute;z-index:15;top:0;right:max(24px,4%);display:flex;align-items:flex-start;gap:26px;pointer-events:none}
+.lanterns-top .lt1{--cord:6px;--lw:28px}
+.lanterns-top .lt2{--cord:18px;--lw:36px}
+.lanterns-top .lt3{--cord:10px;--lw:24px;display:flex}
+@media (min-width:861px){.hero{padding-top:40px}.hero .tools{max-width:calc(100% - 230px)}.lanterns-top{gap:20px}}
+@media (max-width:860px){
+  .lanterns-top{right:16px;gap:16px}
+  .lanterns-top .lt1{--cord:8px;--lw:26px}.lanterns-top .lt2{--cord:30px;--lw:34px}.lanterns-top .lt3{--cord:14px;--lw:22px}
+  .hero{padding-top:104px}
+}
 /* =================== fin du design « Galerie 3D » =================== */
 
 </style>
@@ -850,6 +862,38 @@ footer{background:transparent;border-top:1px solid var(--outline-var)}
 </header>
 
 <main class="wrap">
+  <!-- Lanternes suspendues en haut du site (décoratives) -->
+  <div class="lanterns lanterns-top" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ltGlass" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd36b"/><stop offset="1" stop-color="#e88a1a"/></radialGradient></defs></svg><div class="lt lt1"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
+<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
+<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
+<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)"/>
+<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
+<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M12 70h16l-8 10z" fill="#c9973a"/>
+<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
+</svg></div></div><div class="lt lt2"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
+<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
+<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
+<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)"/>
+<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
+<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M12 70h16l-8 10z" fill="#c9973a"/>
+<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
+</svg></div></div><div class="lt lt3"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
+<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
+<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
+<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)"/>
+<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
+<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M12 70h16l-8 10z" fill="#c9973a"/>
+<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
+</svg></div></div></div>
   <section class="hero">
     <h1 class="sr-only">Salafithèque — les livres des savants salafis traduits en français</h1>
     <!-- Recherche et filtres, au centre de l'accueil comme sur Google -->
@@ -1986,38 +2030,6 @@ document.querySelectorAll('[data-zip-books]').forEach(el => el.textContent = BOO
             <p class="f-desc">${esc(f.desc)}</p>
             <div class="f-cta"><a href="${esc(f.url)}">Lire maintenant →</a><button type="button">En savoir plus</button></div>
           </div><div class="f-stage">${book3d(f.color, f.ar)}</div>`;
-        /* lanternes suspendues qui se balancent doucement */
-        sec.insertAdjacentHTML("beforeend", `<div class="lanterns" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ltGlass" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd36b"/><stop offset="1" stop-color="#e88a1a"/></radialGradient></defs></svg><div class="lt lt1"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
-<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
-<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
-<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
-<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
-<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)"/>
-<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
-<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
-<path d="M12 70h16l-8 10z" fill="#c9973a"/>
-<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
-</svg></div></div><div class="lt lt2"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
-<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
-<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
-<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
-<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
-<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)"/>
-<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
-<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
-<path d="M12 70h16l-8 10z" fill="#c9973a"/>
-<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
-</svg></div></div><div class="lt lt3"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
-<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
-<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
-<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
-<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
-<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)"/>
-<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
-<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
-<path d="M12 70h16l-8 10z" fill="#c9973a"/>
-<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
-</svg></div></div></div>`);
         sec.querySelector("a").addEventListener("click", () => store("biblio-last", f.id));
         sec.querySelector("button").addEventListener("click", () => openSheet(f));
         /* le livre suit la souris */

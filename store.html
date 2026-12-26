@@ -414,6 +414,55 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;letter-sp
 .feat-dots button.on{background:var(--install)}
 @media (max-width:720px){.al-deco .mt{height:40px}}
 
+/* ===================== ANIMATIONS « AL-ʿULÂ » =====================
+   1. lever de lune (et ciel qui passe au soir) au changement de thème
+   2. étoiles du soir   3. ampoules qui scintillent
+   4. flamme des lanternes qui vacille   5. lanternes qui s'allument à l'arrivée
+   Uniquement opacité et petits déplacements (pas de flou) ; tout s'arrête
+   avec l'option « réduire les animations ». */
+.sun,.moon,.star{position:absolute;pointer-events:none}
+.sun{width:var(--sun,64px);aspect-ratio:1;border-radius:50%;left:var(--sx,16%);top:var(--sy,58px);
+  background:radial-gradient(circle at 45% 40%,#fff6d8,#ffd27a 45%,#f5a64a 75%);
+  box-shadow:0 0 30px 12px rgba(255,190,90,.45),0 0 90px 40px rgba(255,180,90,.25)}
+.moon{width:var(--moon,44px);left:var(--mx,16%);top:var(--my,66px);filter:drop-shadow(0 0 10px rgba(255,236,190,.55))}
+.moon svg{display:block;width:100%;height:auto}
+.star{width:var(--s);height:var(--s);border-radius:50%;background:#fff5dc;box-shadow:0 0 4px 1px rgba(255,245,220,.6)}
+.star.big{--s:4px;box-shadow:0 0 8px 3px rgba(255,245,220,.7)}
+/* état « jour » */
+.sun{opacity:1;transform:none}
+.moon{opacity:0;transform:translateY(120px)}
+.star{opacity:0}
+/* état « soir » */
+:root[data-theme="dark"] .sun{opacity:0;transform:translateY(150px)}
+:root[data-theme="dark"] .moon{opacity:1;transform:none}
+:root[data-theme="dark"] .star{opacity:1;animation:tw var(--t) ease-in-out var(--td) infinite alternate}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .sun{opacity:0;transform:translateY(150px)}
+  :root:not([data-theme="light"]) .moon{opacity:1;transform:none}
+  :root:not([data-theme="light"]) .star{opacity:1;animation:tw var(--t) ease-in-out var(--td) infinite alternate}
+}
+@keyframes tw{from{opacity:1}to{opacity:.35}}
+/* transitions activées seulement après le chargement (pas d'animation à l'ouverture) */
+.anim-ready .sun{transition:transform 2.4s cubic-bezier(.45,0,.2,1),opacity 1.6s ease}
+.anim-ready .moon{transition:transform 2.4s cubic-bezier(.2,0,.2,1) .9s,opacity 1.4s ease .9s}
+.anim-ready .star{transition:opacity 1.2s ease calc(1.6s + var(--d))}
+.anim-ready .sky-night{transition:opacity 2.6s ease}
+.anim-ready .sky .far,.anim-ready .sky .near,.anim-ready .al-deco .far{transition:fill 2.6s ease}
+/* ampoules qui scintillent */
+.bulb,.al-bulb{animation:bulb var(--bt,3.2s) ease-in-out var(--bd,0s) infinite alternate}
+@keyframes bulb{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sun,.moon,.star,.sky-night{transition:none!important}.star,.bulb,.al-bulb,.lt-glow,.lt-glass{animation:none!important}}
+
+.al-deco .sun{--sun:32px;--sx:44%;--sy:76px;z-index:0}
+.al-deco .moon{--moon:26px;--mx:44%;--my:72px;z-index:0}
+.al-deco .mt{z-index:1}
+.al-night{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#3a2034 0%,#633548 50%,#94505a 100%)}
+:root[data-theme="dark"] .al-night{opacity:1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .al-night{opacity:1}}
+.appbar{background:linear-gradient(180deg,#f1c79b 0%,#f5d6b2 45%,#f8e3c9 100%)}
+.anim-ready .al-night{transition:opacity 2.6s ease}
+@media (max-width:720px){.al-deco .sun,.al-deco .moon{display:none}.al-deco .star:nth-child(n+10){display:none}}
+
 </style>
 </head>
 <body>
@@ -421,7 +470,7 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;letter-sp
 <!-- ================= Barre du haut : logo, recherche, retour, thème ================= -->
 <header class="appbar" id="appbar">
   <!-- Ambiance Al-ʿUlâ : guirlande et montagnes (décoratives) -->
-  <div class="al-deco" aria-hidden="true"><svg class="gl" viewBox="0 0 1000 16" preserveAspectRatio="none"><path d="M0 2 Q250 15 500 3 Q750 15 1000 2"/></svg><i class="al-bulb" style="left:3.85%;top:1.9px"></i><i class="al-bulb" style="left:7.69%;top:3.4px"></i><i class="al-bulb" style="left:11.54%;top:4.7px"></i><i class="al-bulb" style="left:15.38%;top:5.6px"></i><i class="al-bulb" style="left:19.23%;top:6.3px"></i><i class="al-bulb" style="left:23.08%;top:6.7px"></i><i class="al-bulb" style="left:26.92%;top:6.8px"></i><i class="al-bulb" style="left:30.77%;top:6.5px"></i><i class="al-bulb" style="left:34.62%;top:6.0px"></i><i class="al-bulb" style="left:38.46%;top:5.2px"></i><i class="al-bulb" style="left:42.31%;top:4.1px"></i><i class="al-bulb" style="left:46.15%;top:2.7px"></i><i class="al-bulb" style="left:53.85%;top:2.7px"></i><i class="al-bulb" style="left:57.69%;top:4.1px"></i><i class="al-bulb" style="left:61.54%;top:5.2px"></i><i class="al-bulb" style="left:65.38%;top:6.0px"></i><i class="al-bulb" style="left:69.23%;top:6.5px"></i><i class="al-bulb" style="left:73.08%;top:6.8px"></i><i class="al-bulb" style="left:76.92%;top:6.7px"></i><i class="al-bulb" style="left:80.77%;top:6.3px"></i><i class="al-bulb" style="left:84.62%;top:5.6px"></i><i class="al-bulb" style="left:88.46%;top:4.7px"></i><i class="al-bulb" style="left:92.31%;top:3.4px"></i><i class="al-bulb" style="left:96.15%;top:1.9px"></i><svg class="mt" viewBox="0 0 1440 96" preserveAspectRatio="none"><path class="far" d="M0 96V70L60 64L120 66L170 52L260 48L300 56L360 54L420 34L520 28L600 30L640 42L700 44L760 30L900 22L980 26L1020 40L1100 44L1160 36L1260 34L1320 46L1440 50V96Z"/><path class="near" d="M0 96V80L90 76L150 82L240 72L330 74L380 66L470 64L520 72L640 70L700 60L820 58L880 68L980 72L1060 62L1180 60L1240 70L1340 72L1440 66V96Z"/></svg></div>
+  <div class="al-deco" aria-hidden="true"><i class="al-night"></i><span class="moon"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M27 4a17 17 0 1 0 9 26A14 14 0 1 1 27 4z" fill="#fbecc8"/></svg></span><i class="star" style="left:20.1%;top:20px;--s:2px;--d:0.00s;--t:3.3s;--td:1.1s"></i><i class="star" style="left:56.2%;top:57px;--s:3px;--d:0.18s;--t:4.5s;--td:2.0s"></i><i class="star" style="left:72.5%;top:30px;--s:3px;--d:0.36s;--t:3.3s;--td:1.2s"></i><i class="star" style="left:12.7%;top:40px;--s:1.5px;--d:0.54s;--t:2.8s;--td:3.0s"></i><i class="star" style="left:44.4%;top:10px;--s:3px;--d:0.72s;--t:2.5s;--td:0.0s"></i><i class="star" style="left:17.2%;top:10px;--s:2px;--d:0.90s;--t:3.8s;--td:0.2s"></i><i class="star" style="left:22.5%;top:25px;--s:2px;--d:1.08s;--t:4.5s;--td:1.8s"></i><i class="star" style="left:47.6%;top:10px;--s:2.5px;--d:1.26s;--t:4.6s;--td:1.4s"></i><i class="star" style="left:48.5%;top:9px;--s:1.5px;--d:1.44s;--t:4.0s;--td:2.2s"></i><i class="star" style="left:48.0%;top:43px;--s:3px;--d:1.62s;--t:2.5s;--td:2.9s"></i><i class="star" style="left:52.7%;top:12px;--s:3px;--d:1.80s;--t:4.4s;--td:2.3s"></i><i class="star" style="left:31.0%;top:40px;--s:1.5px;--d:1.98s;--t:3.9s;--td:0.8s"></i><i class="star" style="left:37.5%;top:13px;--s:2px;--d:2.16s;--t:3.6s;--td:2.3s"></i><i class="star" style="left:34.0%;top:16px;--s:2px;--d:2.34s;--t:4.2s;--td:2.5s"></i><svg class="gl" viewBox="0 0 1000 16" preserveAspectRatio="none"><path d="M0 2 Q250 15 500 3 Q750 15 1000 2"/></svg><i class="al-bulb" style="left:3.85%;top:1.9px;--bt:3.8s;--bd:-2.2s"></i><i class="al-bulb" style="left:7.69%;top:3.4px;--bt:2.9s;--bd:-1.3s"></i><i class="al-bulb" style="left:11.54%;top:4.7px;--bt:4.3s;--bd:-0.4s"></i><i class="al-bulb" style="left:15.38%;top:5.6px;--bt:3.4s;--bd:-2.6s"></i><i class="al-bulb" style="left:19.23%;top:6.3px;--bt:2.5s;--bd:-1.7s"></i><i class="al-bulb" style="left:23.08%;top:6.7px;--bt:3.9s;--bd:-0.8s"></i><i class="al-bulb" style="left:26.92%;top:6.8px;--bt:3.0s;--bd:-3.0s"></i><i class="al-bulb" style="left:30.77%;top:6.5px;--bt:4.4s;--bd:-2.1s"></i><i class="al-bulb" style="left:34.62%;top:6.0px;--bt:3.5s;--bd:-1.2s"></i><i class="al-bulb" style="left:38.46%;top:5.2px;--bt:2.6s;--bd:-0.3s"></i><i class="al-bulb" style="left:42.31%;top:4.1px;--bt:4.0s;--bd:-2.5s"></i><i class="al-bulb" style="left:46.15%;top:2.7px;--bt:3.1s;--bd:-1.6s"></i><i class="al-bulb" style="left:53.85%;top:2.7px;--bt:4.5s;--bd:-0.7s"></i><i class="al-bulb" style="left:57.69%;top:4.1px;--bt:3.6s;--bd:-2.9s"></i><i class="al-bulb" style="left:61.54%;top:5.2px;--bt:2.7s;--bd:-2.0s"></i><i class="al-bulb" style="left:65.38%;top:6.0px;--bt:4.1s;--bd:-1.1s"></i><i class="al-bulb" style="left:69.23%;top:6.5px;--bt:3.2s;--bd:-0.2s"></i><i class="al-bulb" style="left:73.08%;top:6.8px;--bt:4.6s;--bd:-2.4s"></i><i class="al-bulb" style="left:76.92%;top:6.7px;--bt:3.7s;--bd:-1.5s"></i><i class="al-bulb" style="left:80.77%;top:6.3px;--bt:2.8s;--bd:-0.6s"></i><i class="al-bulb" style="left:84.62%;top:5.6px;--bt:4.2s;--bd:-2.8s"></i><i class="al-bulb" style="left:88.46%;top:4.7px;--bt:3.3s;--bd:-1.9s"></i><i class="al-bulb" style="left:92.31%;top:3.4px;--bt:2.4s;--bd:-1.0s"></i><i class="al-bulb" style="left:96.15%;top:1.9px;--bt:3.8s;--bd:-0.1s"></i><svg class="mt" viewBox="0 0 1440 96" preserveAspectRatio="none"><path class="far" d="M0 96V70L60 64L120 66L170 52L260 48L300 56L360 54L420 34L520 28L600 30L640 42L700 44L760 30L900 22L980 26L1020 40L1100 44L1160 36L1260 34L1320 46L1440 50V96Z"/><path class="near" d="M0 96V80L90 76L150 82L240 72L330 74L380 66L470 64L520 72L640 70L700 60L820 58L880 68L980 72L1060 62L1180 60L1240 70L1340 72L1440 66V96Z"/></svg></div>
   <div class="wrap">
     <a class="logo" href="#accueil" aria-label="Salafithèque · APK Store, accueil">
       <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 6h-2a5 5 0 0 0-10 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-7-3a3 3 0 0 1 3 3H9a3 3 0 0 1 3-3zm0 15-4-4h3v-4h2v4h3l-4 4z"/></svg></span>
@@ -1373,5 +1422,6 @@ route();
 })();
 </script>
 
+<script>/* active les transitions du ciel après le chargement */addEventListener("load",()=>setTimeout(()=>document.documentElement.classList.add("anim-ready"),400));</script>
 </body>
 </html>

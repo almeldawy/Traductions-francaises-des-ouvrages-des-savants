@@ -1083,9 +1083,41 @@ footer p{color:var(--foot-on2)}
 .cover,.f-stage,.sheet-stage{perspective:none}
 .b3d{transition:transform .35s cubic-bezier(.2,0,0,1)}
 @media (hover:hover){.book:hover .b3d{transform:translateY(-10px)!important}}
+/* interactions « Al-ʿUlâ » */
+/* lanternes vivantes : un angle en plus de l'oscillation douce */
+.lanterns-top .lt{rotate:var(--kick,0deg)}
+.lanterns-top .lt-body.hit{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.lt-svg{transition:filter .5s ease}
+.lt-glow{transition:scale .5s ease}
+.lt.bright .lt-svg{filter:drop-shadow(0 6px 8px rgba(0,0,0,.35)) brightness(1.3) saturate(1.15)}
+.lt.bright .lt-glow{scale:1.45}
+/* guirlande : vague de lumière */
+.bulb.hit{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bulb.hit::before{content:"";position:absolute;inset:-9px -10px}
+.bulb::after{content:"";position:absolute;inset:-5px;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle,#fff7d6 0,#ffd36b 35%,transparent 70%)}
+.bulb.flash::after{animation:bulb-flash .7s ease-out var(--wd,0s) both}
+@keyframes bulb-flash{0%{opacity:0;transform:scale(.6)}25%{opacity:1;transform:scale(1.9)}100%{opacity:0;transform:scale(1)}}
+/* profondeur : chaque plan glisse à sa vitesse */
+.sky .far,.sky .near,.sky .palms,.sky .star{will-change:transform}
+/* thème selon l'heure : petit repère sur le bouton */
+#themeBtn{position:relative}
+#themeBtn.auto::after{content:"";position:absolute;right:7px;bottom:7px;width:9px;height:9px;border-radius:50%;z-index:2;
+  background:conic-gradient(var(--gold,#d9a441) 0 50%,var(--terra,#b5562f) 0);box-shadow:0 0 0 2px var(--bg)}
+.al-toast{position:fixed;left:50%;bottom:92px;z-index:90;transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  padding:10px 16px;border-radius:14px;font:500 14px/1.35 Inter,system-ui,sans-serif;text-align:center;max-width:min(92vw,420px);
+  background:#3a2216;color:#fbecd2;box-shadow:0 10px 30px -10px rgba(30,15,6,.6);transition:opacity .3s ease,transform .3s ease}
+.al-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.bulb.flash::after{animation:none}}
 /* =================== fin de l'ambiance « Al-ʿUlâ » =================== */
 
 </style>
+<script>/* thème selon l'heure, appliqué dès le début pour éviter un éclair */
+(function(){try{var m=localStorage.getItem("biblio-theme-mode")||"heure",r=document.documentElement;
+if(m==="light"||m==="dark"){r.dataset.theme=m;return}
+var t=localStorage.getItem("biblio-theme");if(!localStorage.getItem("biblio-theme-mode")&&t){r.dataset.theme=t;return}
+var s=JSON.parse(localStorage.getItem("biblio-sun")||"null"),h=new Date(),n=h.getHours()*60+h.getMinutes();
+if(s&&s.d===h.toDateString())r.dataset.theme=(n>=s.set||n<s.rise)?"dark":"light";}catch(e){}})();</script>
 </head>
 <body>
 <!-- Ambiance Al-ʿUlâ : ciel, montagnes de grès et guirlande (décoratifs) -->
@@ -2090,14 +2122,74 @@ document.getElementById("statFiqh").textContent = BOOKS.filter(b=>b.cat.includes
 /* --- Thème : suit l'appareil, bouton pour basculer --- */
 (function(){
   const root = document.documentElement;
-  const saved = store("biblio-theme");
-  if(saved) root.dataset.theme = saved;
-  document.getElementById("themeBtn").addEventListener("click",()=>{
-    const isDark = root.dataset.theme ? root.dataset.theme==="dark"
-      : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = isDark ? "light" : "dark";
-    store("biblio-theme", root.dataset.theme);
+  /* trois réglages : selon l'heure (par défaut) → clair → sombre → selon l'heure */
+  const btn = document.getElementById("themeBtn");
+  const legacy = store("biblio-theme");
+  let mode = store("biblio-theme-mode") || (legacy ? legacy : "heure");
+  /* lieu approximatif d'après le fuseau horaire de l'appareil (aucune géolocalisation) */
+  const PLACES = {"Europe/Paris":[48.86,2.35],"Europe/Brussels":[50.85,4.35],"Europe/Zurich":[46.2,6.14],"Europe/Luxembourg":[49.6,6.13],
+    "Africa/Casablanca":[33.57,-7.59],"Africa/Algiers":[36.75,3.06],"Africa/Tunis":[36.8,10.18],"Africa/Dakar":[14.7,-17.44],
+    "Africa/Abidjan":[5.36,-4.01],"Africa/Bamako":[12.64,-8],"Africa/Kinshasa":[-4.32,15.31],"Africa/Cairo":[30.04,31.24],
+    "Asia/Riyadh":[24.71,46.68],"Indian/Reunion":[-20.88,55.45],"Indian/Mayotte":[-12.78,45.23],"America/Martinique":[14.6,-61.07],
+    "America/Guadeloupe":[16.24,-61.53],"America/Cayenne":[4.92,-52.33],"America/Toronto":[43.65,-79.38],"America/Montreal":[45.5,-73.57],
+    "Europe/London":[51.5,-0.12],"Europe/Madrid":[40.42,-3.7],"Europe/Berlin":[52.52,13.4],"Europe/Rome":[41.9,12.5]};
+  function place(){
+    let tz=""; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+    if(PLACES[tz]) return PLACES[tz];
+    return [45, -new Date().getTimezoneOffset()/4]; /* 15° de longitude par heure de décalage */
+  }
+  /* lever / coucher du soleil (formule astronomique simplifiée), en minutes locales */
+  function sun(d){
+    const [lat,lon]=place(), rad=Math.PI/180;
+    const start=new Date(d.getFullYear(),0,0), day=Math.floor((d-start)/864e5);
+    const g=2*Math.PI/365*(day-1);
+    const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+    const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+    let c=(Math.cos(90.833*rad)/(Math.cos(lat*rad)*Math.cos(dec)))-Math.tan(lat*rad)*Math.tan(dec);
+    c=Math.max(-1,Math.min(1,c));
+    const ha=Math.acos(c)/rad, tz=-d.getTimezoneOffset();
+    const noon=720-4*lon-eq+tz;
+    return {rise:Math.round(noon-4*ha), set:Math.round(noon+4*ha)};
+  }
+  const hm = m=>{m=((m%1440)+1440)%1440;return Math.floor(m/60)+"h"+String(m%60).padStart(2,"0")};
+  let fake=null; /* heure simulée (aperçu uniquement) */
+  function now(){ return fake!==null ? fake : (d=>d.getHours()*60+d.getMinutes())(new Date()); }
+  function apply(){
+    btn.classList.toggle("auto", mode==="heure");
+    if(mode==="light"||mode==="dark"){ root.dataset.theme=mode; return; }
+    const d=new Date(), s=sun(d);
+    /* le soir commence une demi-heure avant le coucher du soleil, la journée une demi-heure après le lever */
+    const set=s.set-30, rise=s.rise+30, n=now();
+    store("biblio-theme-mode","heure");
+    store("biblio-sun", JSON.stringify({d:d.toDateString(),set,rise}));
+    root.dataset.theme = (n>=set||n<rise) ? "dark" : "light";
+    store("biblio-theme", root.dataset.theme); /* pour l'APK Store et le mode hors ligne */
+  }
+  let toastT;
+  function toast(msg){
+    let t=document.querySelector(".al-toast");
+    if(!t){t=document.createElement("div");t.className="al-toast";t.setAttribute("role","status");document.body.appendChild(t);}
+    t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600);
+  }
+  function label(){
+    if(mode==="light") return "Thème clair";
+    if(mode==="dark") return "Thème sombre";
+    const s=sun(new Date());
+    return "Selon l'heure : ciel du soir à partir de "+hm(s.set-30)+", journée à partir de "+hm(s.rise+30);
+  }
+  apply();
+  btn.setAttribute("aria-label","Thème : "+label()+" (toucher pour changer)");
+  btn.title=label();
+  btn.addEventListener("click",()=>{
+    mode = mode==="heure" ? "light" : mode==="light" ? "dark" : "heure";
+    store("biblio-theme-mode", mode);
+    if(mode!=="heure") store("biblio-theme", mode);
+    apply(); toast(label());
+    btn.setAttribute("aria-label","Thème : "+label()+" (toucher pour changer)"); btn.title=label();
   });
+  setInterval(apply, 60000);
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden) apply(); });
+  window.__alTheme = {set(m){fake=m;apply();}, sun:()=>sun(new Date())};
 })();
 
 render();
@@ -2375,6 +2467,97 @@ document.querySelectorAll('[data-zip-books]').forEach(el => el.textContent = BOO
   regroup();
 })();
 </script>
-<script>/* active les transitions du ciel après le chargement */addEventListener("load",()=>setTimeout(()=>document.documentElement.classList.add("anim-ready"),400));</script>
+<script>/* active les transitions du ciel après le chargement */addEventListener("load",()=>setTimeout(()=>document.documentElement.classList.add("anim-ready"),400));
+/* --- Interactions « Al-ʿUlâ » : lanternes vivantes, guirlande, profondeur du décor --- */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const lts=[...document.querySelectorAll(".lanterns-top .lt")];
+  const st=lts.map((el,i)=>({el,a:0,v:0,f:[1,.8,1.15][i%3]}));
+  let running=false;
+  function tick(){
+    let busy=false;
+    for(const s of st){
+      s.v = s.v*0.94 - s.a*0.035;
+      s.a = Math.max(-28,Math.min(28,s.a+s.v));
+      if(Math.abs(s.a)>.04||Math.abs(s.v)>.04) busy=true; else {s.a=0;s.v=0;}
+      s.el.style.setProperty("--kick", s.a.toFixed(2)+"deg");
+    }
+    running=busy; if(busy) requestAnimationFrame(tick);
+  }
+  function kick(s,imp){ s.v+=imp; if(!running){running=true;requestAnimationFrame(tick);} }
+
+  /* 1. le défilement les pousse comme un courant d'air */
+  let lastY=scrollY;
+  /* 4. profondeur : ciel, étoiles, montagnes et palmiers glissent chacun à sa vitesse */
+  const far=document.querySelector(".sky .far"), near=document.querySelector(".sky .near");
+  const palms=document.querySelector(".sky .palms"), stars=[...document.querySelectorAll(".sky .star")];
+  const town=document.querySelector("footer .town");
+  let pending=false;
+  function depth(){
+    pending=false;
+    const y=Math.min(scrollY,320);
+    if(far) far.style.transform="translateY("+(y*.3).toFixed(1)+"px)";
+    if(near) near.style.transform="translateY("+(y*.18).toFixed(1)+"px)";
+    if(palms) palms.style.transform="translateY("+(y*.1).toFixed(1)+"px)";
+    for(const s of stars) s.style.translate="0 "+(y*.45).toFixed(1)+"px";
+    if(town){
+      const r=town.getBoundingClientRect(), p=Math.max(0,Math.min(1,(innerHeight-r.top)/(r.height+120)));
+      town.style.transform="translateY("+((1-p)*26).toFixed(1)+"px)";
+    }
+  }
+  addEventListener("scroll",()=>{
+    const d=scrollY-lastY; lastY=scrollY;
+    if(scrollY<400) for(const s of st) kick(s, Math.max(-2.2,Math.min(2.2,d*.05))*s.f);
+    if(!pending){pending=true;requestAnimationFrame(depth);}
+  },{passive:true});
+  addEventListener("resize",()=>{depth();safe();});
+  depth();
+
+  /* 1 bis. sur ordinateur, la souris qui passe tout près les fait bouger */
+  let px=null;
+  addEventListener("pointermove",e=>{
+    if(e.pointerType!=="mouse") return;
+    const dx = px===null?0:e.clientX-px; px=e.clientX;
+    if(e.clientY>220||!dx) return;
+    for(const s of st){
+      const r=s.el.querySelector(".lt-body").getBoundingClientRect();
+      const cx=r.left+r.width/2, cy=r.top+r.height/2;
+      const dist=Math.hypot(e.clientX-cx,e.clientY-cy);
+      if(dist<r.width*1.6+30) kick(s, Math.max(-1.6,Math.min(1.6,-dx*.07)));
+    }
+  },{passive:true});
+
+  /* 2. toucher une lanterne : elle se balance et brille ; toucher la guirlande : une vague de lumière */
+  for(const s of st){
+    const b=s.el.querySelector(".lt-body");
+    b.addEventListener("click",()=>{
+      kick(s,(Math.random()<.5?-1:1)*(4+Math.random()*2));
+      s.el.classList.add("bright"); clearTimeout(s.t); s.t=setTimeout(()=>s.el.classList.remove("bright"),1400);
+    });
+  }
+  const bulbs=[...document.querySelectorAll(".garland .bulb")];
+  bulbs.forEach((b,i)=>b.addEventListener("click",()=>{
+    bulbs.forEach((o,j)=>{ o.classList.remove("flash"); void o.offsetWidth;
+      o.style.setProperty("--wd",(Math.abs(i-j)*.055).toFixed(3)+"s"); o.classList.add("flash"); });
+    setTimeout(()=>bulbs.forEach(o=>o.classList.remove("flash")), 700+bulbs.length*55);
+    for(const s of st) kick(s,(Math.random()-.5)*2);
+  }));
+
+  /* on ne rend touchable que ce qui ne recouvre aucun bouton, lien ou champ de la page */
+  const INTER="a,button,input,select,textarea,label,[role=button],[role=tab],[tabindex]";
+  function safe(){
+    for(const el of [...bulbs,...st.map(s=>s.el.querySelector(".lt-body"))]){
+      el.classList.remove("hit");
+      const r=el.getBoundingClientRect(); if(!r.width) continue;
+      const pad=el.classList.contains("bulb")?10:4, pts=[];
+      for(const fx of [0,.5,1]) for(const fy of [0,.5,1]) pts.push([r.left-pad+fx*(r.width+2*pad), r.top-pad+fy*(r.height+2*pad)]);
+      const clash=pts.some(([x,y])=>x<0||y<0||x>innerWidth||y>innerHeight||document.elementsFromPoint(x,y).some(n=>n!==el&&!el.contains(n)&&n.closest&&n.closest(INTER)));
+      if(!clash) el.classList.add("hit");
+    }
+  }
+  if(document.readyState==="complete") safe(); else addEventListener("load",safe);
+  setTimeout(safe,1500);
+})();
+</script>
 </body>
 </html>

@@ -1334,7 +1334,7 @@ function toast(msg){ const t = document.getElementById("toast"); t.textContent =
 document.getElementById("themeBtn").addEventListener("click", () => {
   const root = document.documentElement;
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-  root.dataset.theme = dark ? "light" : "dark"; store("biblio-theme", root.dataset.theme);
+  root.dataset.theme = dark ? "light" : "dark"; store("biblio-theme", root.dataset.theme); store("biblio-theme-mode", root.dataset.theme);
 });
 /* liseré sous la barre du haut quand on défile */
 const bar = document.getElementById("appbar");

@@ -282,7 +282,7 @@ def main():
     home = re.sub(re.escape(PAGES) + r"([A-Za-z0-9_.-]+)/(?=[\"'])", home_rep, home)
     home = home.replace('href="store.html"', f'href="{ONLINE_HOME}store.html"')
     note = (
-        '<style>#offlineBanner,#zipCard,.zip-only-online{display:none!important}'
+        '<style>#offlineBanner,#zipCard,.zip-only-online,.dock a[href="#zipCard"]{display:none!important}'
         '.local-note{font:500 .82rem/1.4 "Roboto Flex",system-ui,sans-serif;text-align:center;'
         'padding:8px 14px;background:#e8f0fe;color:#174ea6}'
         '.local-note a{color:inherit;font-weight:700}'

@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Polices : Roboto Flex (interface façon Google), Noto Naskh Arabic (arabe), Amiri (titres arabes calligraphiés) -->
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    DESIGN « GOOGLE » — Material Design 3
@@ -564,6 +564,223 @@ footer .ar{font-family:"Amiri",serif;font-size:1.25rem;color:var(--on);margin-bo
 }
 /* =================== fin du design « Google » =================== */
 
+/* =====================================================================
+   DESIGN « GALERIE 3D » (décembre 2026) — couche finale qui redessine la page.
+   Les règles ci-dessus restent la base ; celles-ci les remplacent.
+   =====================================================================
+   Vrais livres en 3D (plat, dos, tranche des pages), bannière « À la une »
+   qui suit la souris, rangées par catégorie, fiche détaillée en panneau,
+   couleur d'ambiance qui prend la teinte du livre survolé, barre flottante. */
+@property --tint{syntax:'<color>';inherits:true;initial-value:#5b3c88}
+:root{
+  --bg:#f6f5f2; --s-low:#ffffff; --s:#eeede9; --s-high:#e4e3de; --s-highest:#d8d7d1;
+  --on:#0d0d10; --on-var:#5d5d66; --outline:#a5a5ad; --outline-var:#e2e1dc;
+  --primary:#0d0d10; --on-primary:#fff; --p-cont:#0d0d10; --on-p-cont:#fff;
+  --s-cont:#0d0d10; --on-s-cont:#fff; --t-cont:#e6f5ec; --on-t-cont:#0e6a3a; --tertiary:#16a34a;
+  --e-cont:#ff375f; --on-e-cont:#fff;
+  --glow:.22;
+  --e2:0 24px 48px -24px rgba(0,0,0,.35); --e3:0 40px 80px -30px rgba(0,0,0,.5);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#060608; --s-low:#111114; --s:#18181c; --s-high:#222227; --s-highest:#2d2d33;
+  --on:#f4f4f6; --on-var:#9d9da8; --outline:#55555e; --outline-var:#232328;
+  --primary:#f4f4f6; --on-primary:#060608; --p-cont:#f4f4f6; --on-p-cont:#060608; --s-cont:#f4f4f6; --on-s-cont:#060608;
+  --t-cont:#0c2216; --on-t-cont:#6fe39a; --tertiary:#30d158; --glow:.5;
+  --e2:0 24px 48px -24px rgba(0,0,0,.9); --e3:0 40px 80px -30px rgba(0,0,0,.95);
+}}
+:root[data-theme="dark"]{
+  --bg:#060608; --s-low:#111114; --s:#18181c; --s-high:#222227; --s-highest:#2d2d33;
+  --on:#f4f4f6; --on-var:#9d9da8; --outline:#55555e; --outline-var:#232328;
+  --primary:#f4f4f6; --on-primary:#060608; --p-cont:#f4f4f6; --on-p-cont:#060608; --s-cont:#f4f4f6; --on-s-cont:#060608;
+  --t-cont:#0c2216; --on-t-cont:#6fe39a; --tertiary:#30d158; --glow:.5;
+  --e2:0 24px 48px -24px rgba(0,0,0,.9); --e3:0 40px 80px -30px rgba(0,0,0,.95);
+}
+html{background:var(--bg)}
+body{font-family:"Inter",system-ui,-apple-system,sans-serif;letter-spacing:-.012em;position:relative;overflow-x:hidden;padding-bottom:100px;transition:--tint .8s ease}
+/* lumière d'ambiance teintée par le livre en vedette / survolé (dégradé statique, pas de flou) */
+body::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:1100px;pointer-events:none;
+  background:radial-gradient(900px 560px at 70% -10%,color-mix(in srgb,var(--tint) calc(var(--glow)*100%),transparent),transparent 70%),
+             radial-gradient(700px 500px at 0% 20%,color-mix(in srgb,var(--tint) calc(var(--glow)*45%),transparent),transparent 70%)}
+.state::after,.chip::after,.mp-btn::after,.icon-btn::after,.extra::after,.author-card::after,.book::after,.mp-tab::after,.mp-feat::after{display:none}
+.wrap{max-width:1440px;padding:0 32px}
+
+.topbar{background:transparent}
+.topbar.scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 1px 0 var(--outline-var)}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.03em}
+.brand-mark{border-radius:11px;background:var(--on);color:var(--bg)}
+.store-tab{border-radius:999px;background:var(--s-low);color:var(--on);font-weight:600;box-shadow:0 0 0 1px var(--outline-var) inset}
+.icon-btn{border-radius:50%}
+
+.hero{padding:18px 0 0}
+.tools{max-width:none;margin:0;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+.search{flex:0 1 400px}
+.search input{height:46px;border-radius:14px;background:var(--s-low);border:0;box-shadow:0 0 0 1px var(--outline-var) inset;font-size:.95rem;padding:0 64px 0 44px}
+.search input:focus{box-shadow:0 0 0 2px var(--on) inset;background:var(--s-low)}
+.search svg{left:15px;width:18px;height:18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);height:24px;padding:0 7px;border-radius:6px;background:var(--s);color:var(--on-var);font:600 .72rem/24px "Inter",sans-serif;pointer-events:none}
+@media (hover:none){.kbd{display:none}}
+/* onglets avec repère glissant */
+.chips{position:relative;justify-content:flex-start;gap:2px;padding:4px;border-radius:14px;background:var(--s-low);box-shadow:0 0 0 1px var(--outline-var) inset}
+.chip{position:relative;z-index:1;height:38px;border:0;border-radius:10px;background:transparent;color:var(--on-var);font-weight:600;padding:0 14px;transition:color .25s ease}
+.chip.active{color:var(--bg);padding-left:14px;background:transparent}
+.chip.active::before{display:none}
+.chip-ind{position:absolute;z-index:0;top:4px;height:38px;border-radius:10px;background:var(--on);transition:left .35s cubic-bezier(.2,0,0,1),width .35s cubic-bezier(.2,0,0,1)}
+.stats{display:none}
+.offline{border-radius:22px;background:var(--s-low);color:var(--on);margin-top:20px;box-shadow:0 0 0 1px var(--outline-var) inset}
+.offline-icon{border-radius:14px;background:var(--tertiary);color:#fff}
+.offline-feats li{background:var(--s)!important;border-radius:999px}
+.offline h2{font-weight:800;letter-spacing:-.03em}
+.list-head{margin:30px 0 12px}
+.list-head h2,.section-title,.extras-title,.mp-title h2{font-weight:800;letter-spacing:-.045em}
+.list-head h2{font-size:1.8rem}
+
+/* ---- livre 3D générique ---- */
+.b3d{--c:#555;--w:150px;--h:210px;--d:26px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(var(--ry,-28deg)) rotateX(var(--rx,4deg));transition:transform .6s cubic-bezier(.2,0,0,1)}
+.b3d > i{position:absolute;display:block}
+.b3d .bf{inset:0;border-radius:3px 8px 8px 3px;display:flex;align-items:center;justify-content:center;padding:14%;transform:translateZ(calc(var(--d)/2));
+  background:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.08) 5%,rgba(255,255,255,.1) 7%,transparent 10%),radial-gradient(120% 80% at 85% 0%,rgba(255,255,255,.28),transparent 55%),linear-gradient(165deg,var(--c),color-mix(in srgb,var(--c) 42%,#000));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.b3d .bf span{font-family:"Amiri",serif;color:#fff;direction:rtl;text-align:center;line-height:1.7;font-size:calc(var(--w)*.11);text-shadow:0 1px 3px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.b3d .bs{top:0;left:0;width:var(--d);height:100%;transform-origin:left;transform:translateZ(calc(var(--d)/2)) rotateY(-90deg);border-radius:3px 0 0 3px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000),color-mix(in srgb,var(--c) 80%,#000) 50%,color-mix(in srgb,var(--c) 50%,#000))}
+.b3d .bp{top:2%;right:0;width:var(--d);height:96%;transform-origin:right;transform:translateZ(calc(var(--d)/2)) rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#f6f1e6 0 2px,#e2dccd 2px 3px)}
+.b3d .bb{inset:0;border-radius:3px 8px 8px 3px;transform:translateZ(calc(var(--d)/-2));background:color-mix(in srgb,var(--c) 40%,#000);box-shadow:30px 30px 50px -14px rgba(0,0,0,.55)}
+
+/* ---- « À la une » ---- */
+.feature{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:40px;min-height:440px;margin:8px 0 40px;padding:56px 64px;border-radius:32px;overflow:hidden;color:#fff;
+  background:radial-gradient(80% 120% at 100% 0%,rgba(255,255,255,.18),transparent 50%),linear-gradient(115deg,color-mix(in srgb,var(--fc) 38%,#000),var(--fc));perspective:1100px}
+.feature::after{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at var(--px,70%) var(--py,30%),rgba(255,255,255,.14),transparent 70%);pointer-events:none}
+.feature > *{position:relative;z-index:1}
+.f-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;opacity:.85}
+.f-kicker i{width:8px;height:8px;border-radius:50%;background:#ff375f;box-shadow:0 0 0 4px rgba(255,55,95,.25)}
+.f-title{margin-top:16px;font-size:clamp(2.1rem,4.2vw,3.8rem);font-weight:850;font-weight:800;line-height:1;letter-spacing:-.05em}
+.f-author{margin-top:14px;font-size:1rem;opacity:.85;font-weight:500}
+.f-desc{margin-top:14px;max-width:56ch;font-size:.98rem;line-height:1.6;opacity:.78;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.f-cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.f-cta a,.f-cta button{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 26px;border-radius:999px;border:0;font:700 .95rem "Inter",sans-serif;cursor:pointer}
+.f-cta a{background:#fff;color:#000}
+.f-cta button{background:rgba(255,255,255,.16);color:#fff}
+.f-stage{display:grid;place-items:center;height:100%}
+.f-stage .b3d{--w:230px;--h:320px;--d:40px;--ry:calc(-22deg + var(--mx,0) * 18deg);--rx:calc(6deg - var(--my,0) * 10deg);transition:transform .25s ease-out}
+
+/* ---- rangées ---- */
+.grid.rows{display:block}
+.row{margin:0 0 30px}
+.row-head{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+.row-head h3{font-size:1.4rem;font-weight:800;letter-spacing:-.035em}
+.row-head small{font-size:.85rem;color:var(--on-var);font-weight:500}
+.row-nav{margin-left:auto;display:flex;gap:6px}
+.row-nav button{width:38px;height:38px;border-radius:50%;border:0;background:var(--s-low);box-shadow:0 0 0 1px var(--outline-var) inset;color:var(--on);cursor:pointer;font-size:1.15rem}
+@media (hover:none){.row-nav{display:none}}
+.row-track{display:grid;grid-auto-flow:column;grid-auto-columns:190px;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 6px 18px;scrollbar-width:none;scroll-behavior:smooth}
+.row-track::-webkit-scrollbar{display:none}
+.row-track .book{scroll-snap-align:start}
+
+/* ---- carte livre : un livre 3D + titre ---- */
+.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:34px 22px}
+.book{background:transparent;border-radius:16px;overflow:visible;cursor:pointer;padding:10px 8px 8px;transition:background-color .3s ease}
+@media (hover:hover){.book:hover{background:var(--s-low);box-shadow:none}}
+.cover{height:auto;margin:0;padding:0;background:none;border-radius:0;perspective:900px;display:grid;place-items:center;overflow:visible}
+.cover::before{display:none}
+.cover-ar{display:none}
+.cover .b3d{--w:150px;--h:212px;--d:24px}
+@media (hover:hover){.book:hover .b3d{--ry:-6deg;--rx:2deg;transform:rotateY(var(--ry)) rotateX(var(--rx)) translateY(-6px)}}
+.book-body{padding:16px 4px 0;text-align:center;align-items:center}
+.tagline{justify-content:center;margin-bottom:6px}
+.tag{background:transparent;padding:0;height:auto;color:var(--on-var);font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.off-badge{display:none}
+.new-badge{height:20px;border-radius:999px;background:#ff375f;color:#fff;font-weight:700;font-size:.64rem}
+.fr-title{font-size:.95rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.author{color:var(--on-var);font-weight:500;font-size:.8rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.desc,.off-feats,.book-foot{display:none}
+.last-badge{top:4px;right:4px;border-radius:999px;font-weight:700}
+
+/* ---- fiche détaillée ---- */
+.sheet{position:fixed;top:0;left:0;right:auto;bottom:auto;width:100vw;height:100vh;height:100dvh;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet-in{color:var(--on);position:relative;width:min(860px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;padding:40px;border-radius:30px;
+  background:var(--bg);box-shadow:var(--e3);transform:translateY(24px) scale(.98);transition:transform .4s cubic-bezier(.2,0,0,1)}
+.sheet.open .sheet-in{transform:none}
+.sheet-stage{display:grid;place-items:center;border-radius:22px;padding:30px 0;perspective:1000px;background:radial-gradient(closest-side,color-mix(in srgb,var(--sc) 45%,transparent),transparent)}
+.sheet-stage .b3d{--w:180px;--h:252px;--d:32px;--ry:-24deg}
+.sheet-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:var(--s);color:var(--on);cursor:pointer;font-size:1.1rem}
+.sh-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sh-tags span{height:26px;display:inline-flex;align-items:center;padding:0 11px;border-radius:999px;background:var(--s);font-size:.74rem;font-weight:600;color:var(--on-var)}
+.sh-tags .n{background:#ff375f;color:#fff}.sh-tags .o{background:var(--t-cont);color:var(--on-t-cont)}
+.sh-title{margin-top:14px;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.sh-ar{margin-top:10px;font-family:"Amiri",serif;font-size:1.3rem;direction:rtl;text-align:right;color:var(--on-var)}
+.sh-author{margin-top:10px;font-weight:600}
+.sh-desc{margin-top:14px;color:var(--on-var);line-height:1.65;font-size:.96rem}
+.sh-feats{margin-top:16px}
+.sh-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.sh-foot a{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;background:var(--on);color:var(--bg);font-weight:700}
+.sh-foot small{color:var(--on-var)}
+
+/* ---- barre flottante ---- */
+.dock{display:flex!important;position:fixed;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);gap:4px;padding:6px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);box-shadow:0 0 0 1px var(--outline-var) inset,0 20px 40px -18px rgba(0,0,0,.5)}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:70px;height:54px;padding:0 10px;border-radius:999px;color:var(--on-var);font-size:.66rem;font-weight:700;transition:background-color .25s ease,color .25s ease}
+.dock a svg{width:21px;height:21px}
+.dock a.on{background:var(--on);color:var(--bg)}
+@media (hover:hover){.dock a:not(.on):hover{background:var(--s-high);color:var(--on)}}
+.fab-top{bottom:100px;border-radius:50%;background:var(--s-low);color:var(--on);box-shadow:0 0 0 1px var(--outline-var) inset,var(--e2)}
+
+/* ---- sections du bas ---- */
+.mp{background:var(--s-low);border-radius:32px;box-shadow:0 0 0 1px var(--outline-var) inset}
+.mp-eyebrow{border-radius:999px;background:var(--on);color:var(--bg)}
+.mp-feat{background:var(--s);border-radius:18px}
+.mp-feat.on{background:var(--on)}.mp-feat.on b,.mp-feat.on small{color:var(--bg)}.mp-feat.on .mp-ico{background:var(--bg);color:var(--on)}
+.mp-btn{border-radius:999px;font-weight:700}
+.mp-btn.ghost{color:var(--on);box-shadow:inset 0 0 0 1px var(--outline)}
+.author-card,.extra,.zipcard{background:var(--s-low);border:0;border-radius:22px;box-shadow:0 0 0 1px var(--outline-var) inset;position:relative;overflow:hidden}
+/* halo qui suit la souris sur les cartes */
+@media (hover:hover){.author-card::before,.extra::before,.zipcard::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(260px circle at var(--hx,50%) var(--hy,50%),color-mix(in srgb,var(--tint) 30%,transparent),transparent 70%)}
+  .author-card:hover::before,.extra:hover::before,.zipcard:hover::before{opacity:1}}
+.author-card.active{background:var(--on)}.author-card.active .author-name,.author-card.active .author-ar{color:var(--bg)}
+.author-medal{border-radius:16px}
+.extra-icon,.zip-ic{border-radius:14px;background:var(--on);color:var(--bg)}
+.zip-btn,.zip-dl{background:var(--on);color:var(--bg);font-weight:700}
+footer{background:transparent;border-top:1px solid var(--outline-var)}
+/* apparition douce au défilement (ordinateur uniquement) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,0,0,1)}
+  .reveal.in{opacity:1;transform:none}
+}
+
+@media (max-width:860px){
+  .feature{grid-template-columns:1fr;padding:30px 24px 28px;gap:10px;min-height:0}
+  .f-stage{order:-1;padding:10px 0}
+  .f-stage .b3d{--w:150px;--h:210px;--d:28px}
+  .sheet{place-items:end center;padding:0}
+  .sheet-in{grid-template-columns:1fr;gap:18px;padding:28px 22px 30px;border-radius:28px 28px 0 0;max-height:88vh;transform:translateY(100%)}
+  .sheet-stage{padding:16px 0}
+  .sheet-stage .b3d{--w:130px;--h:182px;--d:24px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .brand{font-size:1rem;white-space:nowrap}.brand-mark{width:32px;height:32px}
+  .store-tab{height:34px;padding:0 11px 0 9px;font-size:.8rem}
+  .tools{flex-direction:column;align-items:stretch}
+  .search{flex:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .chip{flex:none}
+  .f-title{font-size:1.9rem}
+  .row-track{grid-auto-columns:44%;gap:12px;margin:0 -16px;padding:18px 16px 12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+  .cover .b3d{--w:118px;--h:166px;--d:20px}
+  .dock{left:10px;right:10px;transform:none;justify-content:space-between;bottom:10px}
+  .dock a{min-width:0;flex:1;padding:0 4px;font-size:.6rem}
+}
+
+@media (max-width:620px){.store-tab span{display:none}.store-tab{width:38px;height:38px;padding:0;justify-content:center}}
+
+@media (max-width:400px){.brand{font-size:.88rem;gap:7px}.brand-mark{width:30px;height:30px}.icon-btn{width:36px;height:36px}.topbar .wrap{gap:6px}}
+@media (max-width:720px){.offline-text{padding-right:30px}}
+/* =================== fin du design « Galerie 3D » =================== */
+
 </style>
 </head>
 <body>
@@ -590,9 +807,7 @@ footer .ar{font-family:"Amiri",serif;font-size:1.25rem;color:var(--on);margin-bo
 
 <main class="wrap">
   <section class="hero">
-    <div class="hero-ar">بسم الله الرحمن الرحيم</div>
-    <h1>Traductions françaises<br>des ouvrages des savants</h1>
-    <p>Recueil des livres de ʿaqîda, de méthodologie, de fiqh, de hadith, d'invocations et de sîrah traduits en français, avec les versets et les hadiths en arabe suivis de leur traduction et de leurs références.</p>
+    <h1 class="sr-only">Bibliothèque des traductions françaises des ouvrages des savants</h1>
     <!-- Recherche et filtres, au centre de l'accueil comme sur Google -->
     <div class="tools">
       <label class="search">
@@ -804,7 +1019,7 @@ footer .ar{font-family:"Amiri",serif;font-size:1.25rem;color:var(--on);margin-bo
     <div class="authors-grid" id="authorsGrid"></div>
   </section>
   
-  <section class="extras" aria-labelledby="extrasTitle">
+  <section class="extras" id="outils" aria-labelledby="extrasTitle">
     <h2 id="extrasTitle" class="extras-title"><span></span>Outils utiles<span></span></h2>
     <div class="extras-grid">
       <a class="extra" href="https://almeldawy.github.io/horaires_de_priere_sans_api/">
@@ -1644,5 +1859,160 @@ document.querySelectorAll('[data-zip-books]').forEach(el => el.textContent = BOO
 })();
 </script>
 
+
+<!-- Barre de navigation flottante (design « Galerie 3D ») -->
+<nav class="dock" aria-label="Navigation rapide" style="display:none">
+  <a href="#grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/></svg>Livres</a>
+  <a href="#mushaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg>Mushaf</a>
+  <a href="#authors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Auteurs</a>
+  <a href="#outils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Outils</a>
+  <a href="#zipCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Télécharger</a>
+</nav>
+<script>
+/* DESIGN « GALERIE 3D » : livres 3D, « À la une », rangées, fiche détaillée, ambiance, barre flottante */
+(function(){
+  const grid = document.getElementById("grid"); if(!grid) return;
+  const ORDER = Object.keys(LABELS);
+  const byTitle = {}; BOOKS.forEach(b => byTitle[b.fr] = b);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const book3d = (color, ar) => `<div class="b3d" style="--c:${color}"><i class="bb"></i><i class="bs"></i><i class="bp"></i><i class="bf"><span>${ar}</span></i></div>`;
+  const root = document.documentElement;
+  const dated = BOOKS.filter(b => b.url && parseDay(b.added)).sort((a,b) => parseDay(b.added) - parseDay(a.added));
+  const featured = dated[0];
+  if(featured) root.style.setProperty("--tint", featured.color);
+
+  /* raccourci clavier ⌘K / Ctrl K / « / » vers la recherche */
+  const q = document.getElementById("q");
+  q.insertAdjacentHTML("afterend", `<span class="kbd">${/Mac|iPhone/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</span>`);
+  addEventListener("keydown", e => {
+    if((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && document.activeElement !== q)){ e.preventDefault(); q.focus(); q.scrollIntoView({block:"center"}); }
+  });
+
+  /* repère glissant sous l'onglet actif */
+  const chips = document.querySelector(".chips");
+  const ind = document.createElement("span"); ind.className = "chip-ind"; chips.prepend(ind);
+  const moveInd = () => { const a = chips.querySelector(".chip.active"); if(!a) return; ind.style.left = a.offsetLeft + "px"; ind.style.width = a.offsetWidth + "px"; };
+  chips.addEventListener("click", () => requestAnimationFrame(moveInd));
+  addEventListener("resize", moveInd); document.fonts && document.fonts.ready.then(moveInd); moveInd();
+
+  /* transforme chaque carte en livre 3D */
+  function dress(el){
+    if(el.dataset.d) return; el.dataset.d = 1;
+    const b = byTitle[el.querySelector(".fr-title").textContent]; if(!b) return;
+    el.querySelector(".cover").insertAdjacentHTML("beforeend", book3d(b.color, b.ar));
+    el.addEventListener("mouseenter", () => root.style.setProperty("--tint", b.color));
+  }
+
+  let busy = false;
+  function regroup(){
+    if(busy) return; busy = true;
+    const term = q.value.trim();
+    const act = (document.querySelector(".chip.active") || {}).dataset?.f || "all";
+    const authorOn = !document.getElementById("authorFilter").hidden;
+    grid.classList.remove("rows");
+    [...grid.querySelectorAll(".book")].forEach(dress);
+    if(!term && act === "all" && !authorOn){
+      const els = [...grid.children].filter(e => e.classList.contains("book"));
+      grid.classList.add("rows"); grid.innerHTML = "";
+      if(featured){
+        const f = featured, sec = document.createElement("section");
+        sec.className = "feature"; sec.style.setProperty("--fc", f.color);
+        sec.innerHTML = `<div>
+            <span class="f-kicker"><i></i>À la une · dernier livre paru</span>
+            <h2 class="f-title">${esc(f.fr)}</h2>
+            <div class="f-author">${esc(f.author)}</div>
+            <p class="f-desc">${esc(f.desc)}</p>
+            <div class="f-cta"><a href="${esc(f.url)}">Lire maintenant →</a><button type="button">En savoir plus</button></div>
+          </div><div class="f-stage">${book3d(f.color, f.ar)}</div>`;
+        sec.querySelector("a").addEventListener("click", () => store("biblio-last", f.id));
+        sec.querySelector("button").addEventListener("click", () => openSheet(f));
+        /* le livre suit la souris */
+        sec.addEventListener("pointermove", e => {
+          if(e.pointerType !== "mouse") return;
+          const r = sec.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          sec.style.setProperty("--mx", (x - .5).toFixed(3)); sec.style.setProperty("--my", (y - .5).toFixed(3));
+          sec.style.setProperty("--px", (x*100).toFixed(1) + "%"); sec.style.setProperty("--py", (y*100).toFixed(1) + "%");
+        });
+        sec.addEventListener("pointerleave", () => { sec.style.setProperty("--mx", 0); sec.style.setProperty("--my", 0); });
+        grid.appendChild(sec);
+      }
+      ORDER.forEach(c => {
+        const items = els.filter(e => { const b = byTitle[e.querySelector(".fr-title").textContent]; return b && b.cat.split(" ").includes(c); });
+        if(!items.length) return;
+        const row = document.createElement("section"); row.className = "row reveal";
+        row.innerHTML = `<div class="row-head"><h3>${LABELS[c]}</h3><small>${items.length} livre${items.length>1?"s":""}</small>
+          <div class="row-nav"><button type="button" aria-label="Précédent">‹</button><button type="button" aria-label="Suivant">›</button></div></div><div class="row-track"></div>`;
+        const track = row.querySelector(".row-track");
+        items.forEach(e => { const n = e.parentNode ? e.cloneNode(true) : e; if(n !== e){ delete n.dataset.d; n.querySelector(".b3d")?.remove(); dress(n); } track.appendChild(n); });
+        const [p, n] = row.querySelectorAll(".row-nav button");
+        p.onclick = () => track.scrollBy({left: -track.clientWidth * .9});
+        n.onclick = () => track.scrollBy({left:  track.clientWidth * .9});
+        grid.appendChild(row); io.observe(row);
+      });
+    }
+    busy = false;
+  }
+
+  /* fiche détaillée */
+  const sheet = document.createElement("div");
+  sheet.className = "sheet"; sheet.setAttribute("role","dialog"); sheet.setAttribute("aria-modal","true");
+  document.body.appendChild(sheet);
+  function openSheet(b){
+    const cats = b.cat.split(" ");
+    sheet.style.setProperty("--sc", b.color);
+    sheet.innerHTML = `<div class="sheet-in">
+        <button class="sheet-x" type="button" aria-label="Fermer">✕</button>
+        <div class="sheet-stage">${book3d(b.color, b.ar)}</div>
+        <div>
+          <div class="sh-tags"><span>${esc(b.catLabel || LABELS[cats[0]])}</span>${isNew(b) ? '<span class="n">Nouveau</span>' : ''}${b.offline ? '<span class="o">Hors réseau</span>' : ''}</div>
+          <h2 class="sh-title">${esc(b.fr)}</h2>
+          <div class="sh-ar" lang="ar">${b.ar}</div>
+          <div class="sh-author">${esc(b.author)}</div>
+          <p class="sh-desc">${esc(b.desc)}</p>
+          ${b.offline ? `<div class="sh-feats">${typeof OFF_STRIP !== "undefined" ? OFF_STRIP : ""}</div>` : ""}
+          <div class="sh-foot">${b.url ? `<a href="${esc(b.url)}">Ouvrir le livre →</a>` : '<small>Lien bientôt disponible</small>'}
+            ${parseDay(b.added) ? `<small>Mis en ligne le ${fmtDay(parseDay(b.added))}</small>` : ""}</div>
+        </div></div>`;
+    sheet.querySelector(".sheet-x").onclick = closeSheet;
+    const a = sheet.querySelector(".sh-foot a"); if(a) a.addEventListener("click", () => store("biblio-last", b.id));
+    root.style.setProperty("--tint", b.color);
+    requestAnimationFrame(() => sheet.classList.add("open"));
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet(){ sheet.classList.remove("open"); document.body.style.overflow = ""; }
+  sheet.addEventListener("click", e => { if(e.target === sheet) closeSheet(); });
+  addEventListener("keydown", e => { if(e.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
+  grid.addEventListener("click", e => {
+    const el = e.target.closest(".book"); if(!el || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const b = byTitle[el.querySelector(".fr-title").textContent]; if(!b) return;
+    e.preventDefault(); openSheet(b);
+  });
+
+  /* apparition au défilement */
+  const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {rootMargin:"0px 0px -10% 0px"});
+  document.querySelectorAll(".mp,.authors,.extras,.zipsec").forEach(s => { s.classList.add("reveal"); io.observe(s); });
+
+  /* halo qui suit la souris */
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest && e.target.closest(".author-card,.extra,.zipcard"); if(!c) return;
+    const r = c.getBoundingClientRect(); c.style.setProperty("--hx", (e.clientX - r.left) + "px"); c.style.setProperty("--hy", (e.clientY - r.top) + "px");
+  });
+
+  /* barre flottante : section active */
+  const dock = document.querySelector(".dock");
+  if(dock){
+    const links = [...dock.querySelectorAll("a")];
+    const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const io2 = new IntersectionObserver(es => es.forEach(x => {
+      if(x.isIntersecting){ links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + x.target.id)); }
+    }), {rootMargin:"-45% 0px -50% 0px"});
+    targets.forEach(t => io2.observe(t));
+    links[0].classList.add("on");
+  }
+
+  new MutationObserver(() => { if(!busy && [...grid.children].some(e => e.classList.contains("book"))) regroup(); }).observe(grid, {childList:true});
+  regroup();
+})();
+</script>
 </body>
 </html>

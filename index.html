@@ -787,6 +787,17 @@ footer{background:transparent;border-top:1px solid var(--outline-var)}
 /* le guide « Comment l'installer ? » (classe .open) ne doit pas hériter du style du bouton « Ouvrir » des livres */
 .mp-install.open{display:grid;height:auto;padding:0;gap:0;border-radius:0;background:none;color:inherit;box-shadow:none;font:inherit}
 .sheet.open{border-radius:0;gap:0}
+/* guide Al-Mushaf : option APK sur Android */
+.mp-apk{padding:18px 18px 16px;border-radius:20px;background:var(--s);margin-bottom:20px}
+.mp-apk-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mp-apk-ic{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--on);color:var(--bg)}
+.mp-apk-ic svg{width:24px;height:24px}
+.mp-apk-head b{display:block;font-size:1rem;font-weight:700}
+.mp-apk-head small{display:block;font-size:.84rem;color:var(--on-var);margin-top:2px}
+.mp-apk-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.mp-apk-store{font-size:.88rem;font-weight:600;color:var(--on);text-decoration:underline;text-underline-offset:3px}
+.mp-apk-or{margin:0 0 12px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--on-var)}
+@media (max-width:620px){.mp-apk-cta .mp-btn{flex:1 1 100%}}
 /* =================== fin du design « Galerie 3D » =================== */
 
 </style>
@@ -984,6 +995,23 @@ footer{background:transparent;border-top:1px solid var(--outline-var)}
 
         <div class="mp-pane" data-os="android">
           <div>
+            <!-- Option APK (même fichier que dans l'APK Store) -->
+            <div class="mp-apk">
+              <div class="mp-apk-head">
+                <span class="mp-apk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></span>
+                <div><b>Option 1 · L'application Android (APK)</b><small>Une vraie application, installée comme celles du Play Store.</small></div>
+              </div>
+              <ol class="mp-steps">
+                <li><span>Touchez <b>Télécharger l'APK</b> ci-dessous.</span></li>
+                <li><span>Ouvrez le fichier <kbd>Al-Mushaf.apk</kbd> depuis les téléchargements.</span></li>
+                <li><span>Si Android le demande, autorisez <kbd>Installer des applis inconnues</kbd> pour Chrome (ou l'appli Fichiers), puis touchez <kbd>Installer</kbd>.</span></li>
+              </ol>
+              <div class="mp-apk-cta">
+                <a class="mp-btn primary" href="https://github.com/almeldawy/al-mushaf/releases/latest/download/Al-Mushaf.apk" download rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger l'APK</a>
+                <a class="mp-apk-store" href="store.html#app/mushaf">Voir dans l'APK Store</a>
+              </div>
+            </div>
+            <p class="mp-apk-or">Option 2 · Sans téléchargement, depuis Chrome</p>
             <ol class="mp-steps">
               <li><span>Ouvrez <b>Al-Mushaf</b> dans <b>Chrome</b>.</span></li>
               <li><span>Touchez le menu <kbd>⋮</kbd> en haut à droite.</span></li>

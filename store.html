@@ -10,7 +10,7 @@
 <!-- Polices : Roboto Flex (interface), Amiri (titres arabes des icônes et fiches) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,600&family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <!-- Thème : applique tout de suite le choix enregistré (même réglage que la Bibliothèque) -->
 <script>try{var t=localStorage.getItem("biblio-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
@@ -347,12 +347,81 @@ footer a{color:var(--primary);font-weight:500}
 @media (hover:hover){.zip-text:hover{background:var(--s-high)}}
 @media (max-width:480px){.zip-actions .zip-dl{flex:1 1 100%;order:-1}.zip-actions .zip-text{flex:1 1 100%}}
 
+/* =====================================================================
+   AMBIANCE « AL-ʿULÂ » (comme la Salafithèque) : pisé, terre cuite,
+   ciel du couchant et montagnes de grès dans la barre du haut, guirlande.
+   Couche finale : seules les couleurs et l'ambiance changent.
+   ===================================================================== */
+:root{ --bg:#f4e9db; --s-low:#fcf6ee; --s:#f0e3d2; --s-high:#e8d7c2; --s-highest:#dcc6ad;
+  --on:#2f1f16; --on-var:#7d604c; --outline:#b99b80; --outline-var:#e6d5c0;
+  --primary:#a24e28; --on-primary:#fff7ec; --p-cont:#f3d5c2; --on-p-cont:#4a1f0c;
+  --s-cont:#f0d2bd; --on-s-cont:#4a1f0c; --install:#b4592f; --on-install:#fff7ec;
+  --t-cont:#e7efd9; --on-t-cont:#3c5a26; --tertiary:#5f8a3a; --e-cont:#f6d3c3; --on-e-cont:#5a1a08;
+  --gold:#e0a84a; --bulb:#ffb13d;
+  --sky:linear-gradient(180deg,#f1c79b 0%,#f5d6b2 45%,#f8e3c9 100%); --mt-far:#ecd2b2; --tab-on:#a24e28;
+  --e1:0 1px 2px rgba(90,50,25,.18),0 2px 6px rgba(90,50,25,.1);
+  --e2:0 10px 24px -12px rgba(90,50,25,.35),0 2px 6px rgba(90,50,25,.08);
+  --e3:0 24px 48px -20px rgba(90,50,25,.45);
+  --scrim:rgba(40,20,10,.45); }
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){ --bg:#1c1410; --s-low:#271c16; --s:#30231b; --s-high:#3b2b21; --s-highest:#48352a;
+  --on:#f7e7d4; --on-var:#c4a58e; --outline:#76594a; --outline-var:#3b2c22;
+  --primary:#f0a679; --on-primary:#2a1206; --p-cont:#4a2a1c; --on-p-cont:#ffd9c2;
+  --s-cont:#4a2a1c; --on-s-cont:#ffd9c2; --install:#e0804f; --on-install:#1c1410;
+  --t-cont:#22301a; --on-t-cont:#bfe0a0; --tertiary:#8fc26a; --e-cont:#5a2414; --on-e-cont:#ffd9c2;
+  --gold:#f2c46d; --bulb:#ffd88a;
+  --sky:linear-gradient(180deg,#3a2034 0%,#633548 50%,#94505a 100%); --mt-far:#4a2e33; --tab-on:#f2c46d;
+  --e2:0 10px 24px -12px rgba(0,0,0,.8); --e3:0 24px 48px -20px rgba(0,0,0,.85);
+  --scrim:rgba(0,0,0,.6); }}
+:root[data-theme="dark"]{ --bg:#1c1410; --s-low:#271c16; --s:#30231b; --s-high:#3b2b21; --s-highest:#48352a;
+  --on:#f7e7d4; --on-var:#c4a58e; --outline:#76594a; --outline-var:#3b2c22;
+  --primary:#f0a679; --on-primary:#2a1206; --p-cont:#4a2a1c; --on-p-cont:#ffd9c2;
+  --s-cont:#4a2a1c; --on-s-cont:#ffd9c2; --install:#e0804f; --on-install:#1c1410;
+  --t-cont:#22301a; --on-t-cont:#bfe0a0; --tertiary:#8fc26a; --e-cont:#5a2414; --on-e-cont:#ffd9c2;
+  --gold:#f2c46d; --bulb:#ffd88a;
+  --sky:linear-gradient(180deg,#3a2034 0%,#633548 50%,#94505a 100%); --mt-far:#4a2e33; --tab-on:#f2c46d;
+  --e2:0 10px 24px -12px rgba(0,0,0,.8); --e3:0 24px 48px -20px rgba(0,0,0,.85);
+  --scrim:rgba(0,0,0,.6); }
+body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.01em;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.sec-head h2,.guide h2,.d-head h2,.zip-txt h2,.zip-txt h3,.zipdlg h2{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.02em}
+/* barre du haut = ciel + montagnes (le bas des montagnes a la couleur de la page) */
+.appbar{background:var(--sky);border-bottom:0;isolation:isolate}
+.appbar.scrolled{box-shadow:0 10px 24px -18px rgba(0,0,0,.5)}
+.appbar > .wrap,.appbar > nav,.appbar > div:not(.al-deco){position:relative;z-index:1}
+.al-deco{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.al-deco .mt{position:absolute;left:0;bottom:-1px;width:100%;height:54px}
+.al-deco .far{fill:var(--mt-far)}
+.al-deco .near{fill:var(--bg)}
+.al-deco .gl{position:absolute;left:0;top:0;width:100%;height:16px}
+.al-deco .gl path{fill:none;stroke:color-mix(in srgb,var(--on) 45%,transparent);stroke-width:1}
+.al-bulb{position:absolute;width:6px;height:7px;margin-left:-3px;border-radius:50% 50% 45% 45%;background:var(--bulb);
+  box-shadow:0 0 5px 2px color-mix(in srgb,var(--bulb) 70%,transparent),0 0 12px 4px color-mix(in srgb,var(--bulb) 28%,transparent)}
+.logo-mark{background:var(--install);color:var(--on-install)}
+.search input{background:color-mix(in srgb,var(--s-low) 88%,transparent);box-shadow:0 0 0 1px var(--outline-var) inset}
+.search input:hover{background:var(--s-low)}
+.search input:focus{background:var(--s-low)}
+.tab{font-weight:600}
+.tab.on{color:var(--tab-on)}
+.tab.on::after{background:var(--tab-on)}
+.tabs{border-bottom-color:transparent}
+/* cartes et boutons */
+.feat .btn-install{color:var(--install)}
+.feat .btn-install{background:#fff7ec}
+.zipcard,.guide{box-shadow:0 0 0 1px var(--outline-var) inset,0 10px 24px -18px rgba(90,50,25,.35)}
+.zip-ic{background:var(--install);color:var(--on-install)}
+.zip-btn,.zip-dl{background:var(--install);color:var(--on-install)}
+.zip-steps li::before{background:var(--install);color:var(--on-install)}
+.feat-dots button.on{background:var(--install)}
+@media (max-width:720px){.al-deco .mt{height:40px}}
+
 </style>
 </head>
 <body>
 
 <!-- ================= Barre du haut : logo, recherche, retour, thème ================= -->
 <header class="appbar" id="appbar">
+  <!-- Ambiance Al-ʿUlâ : guirlande et montagnes (décoratives) -->
+  <div class="al-deco" aria-hidden="true"><svg class="gl" viewBox="0 0 1000 16" preserveAspectRatio="none"><path d="M0 2 Q250 15 500 3 Q750 15 1000 2"/></svg><i class="al-bulb" style="left:3.85%;top:1.9px"></i><i class="al-bulb" style="left:7.69%;top:3.4px"></i><i class="al-bulb" style="left:11.54%;top:4.7px"></i><i class="al-bulb" style="left:15.38%;top:5.6px"></i><i class="al-bulb" style="left:19.23%;top:6.3px"></i><i class="al-bulb" style="left:23.08%;top:6.7px"></i><i class="al-bulb" style="left:26.92%;top:6.8px"></i><i class="al-bulb" style="left:30.77%;top:6.5px"></i><i class="al-bulb" style="left:34.62%;top:6.0px"></i><i class="al-bulb" style="left:38.46%;top:5.2px"></i><i class="al-bulb" style="left:42.31%;top:4.1px"></i><i class="al-bulb" style="left:46.15%;top:2.7px"></i><i class="al-bulb" style="left:53.85%;top:2.7px"></i><i class="al-bulb" style="left:57.69%;top:4.1px"></i><i class="al-bulb" style="left:61.54%;top:5.2px"></i><i class="al-bulb" style="left:65.38%;top:6.0px"></i><i class="al-bulb" style="left:69.23%;top:6.5px"></i><i class="al-bulb" style="left:73.08%;top:6.8px"></i><i class="al-bulb" style="left:76.92%;top:6.7px"></i><i class="al-bulb" style="left:80.77%;top:6.3px"></i><i class="al-bulb" style="left:84.62%;top:5.6px"></i><i class="al-bulb" style="left:88.46%;top:4.7px"></i><i class="al-bulb" style="left:92.31%;top:3.4px"></i><i class="al-bulb" style="left:96.15%;top:1.9px"></i><svg class="mt" viewBox="0 0 1440 96" preserveAspectRatio="none"><path class="far" d="M0 96V70L60 64L120 66L170 52L260 48L300 56L360 54L420 34L520 28L600 30L640 42L700 44L760 30L900 22L980 26L1020 40L1100 44L1160 36L1260 34L1320 46L1440 50V96Z"/><path class="near" d="M0 96V80L90 76L150 82L240 72L330 74L380 66L470 64L520 72L640 70L700 60L820 58L880 68L980 72L1060 62L1180 60L1240 70L1340 72L1440 66V96Z"/></svg></div>
   <div class="wrap">
     <a class="logo" href="#accueil" aria-label="Salafithèque · APK Store, accueil">
       <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M19 6h-2a5 5 0 0 0-10 0H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-7-3a3 3 0 0 1 3 3H9a3 3 0 0 1 3-3zm0 15-4-4h3v-4h2v4h3l-4 4z"/></svg></span>

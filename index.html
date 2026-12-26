@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Polices : Roboto Flex (interface façon Google), Noto Naskh Arabic (arabe), Amiri (titres arabes calligraphiés) -->
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    DESIGN « GOOGLE » — Material Design 3
@@ -841,9 +841,104 @@ footer{background:transparent;border-top:1px solid var(--outline-var)}
 @media (max-width:400px){.lanterns-top{right:98px;gap:12px}}
 /* =================== fin du design « Galerie 3D » =================== */
 
+/* =====================================================================
+   AMBIANCE « AL-ʿULÂ » — vieille ville d'Al-ʿUlâ : pisé, terre cuite, ciel du couchant,
+   guirlandes et lanternes. Clair = l'après-midi ; sombre = le soir.
+   Couche placée après la Galerie 3D : seules les couleurs et l'ambiance changent.
+   ===================================================================== */
+:root{
+  --bg:#f4e9db; --s-low:#fcf6ee; --s:#f0e3d2; --s-high:#e8d7c2; --s-highest:#dcc6ad;
+  --on:#2f1f16; --on-var:#7d604c; --outline:#b99b80; --outline-var:#e6d5c0;
+  --primary:#2f1f16; --on-primary:#fff7ec; --p-cont:#2f1f16; --on-p-cont:#fff7ec;
+  --s-cont:#2f1f16; --on-s-cont:#fff7ec; --t-cont:#e7efd9; --on-t-cont:#3c5a26; --tertiary:#5f8a3a;
+  --e-cont:#c2502e; --on-e-cont:#fff;
+  --terra:#b4592f; --on-terra:#fff7ec; --gold:#e0a84a; --bulb:#ffb13d;
+  --glow:.18;
+  --sky:linear-gradient(180deg,#f1c79b 0%,#f5d6b2 38%,#f8e5cd 70%,var(--bg) 100%);
+  --mt-far:#e9cba9; --mt-near:#dcb48d;
+  --e2:0 22px 44px -24px rgba(90,50,25,.4); --e3:0 38px 76px -30px rgba(90,50,25,.5);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1410; --s-low:#271c16; --s:#30231b; --s-high:#3b2b21; --s-highest:#48352a;
+  --on:#f7e7d4; --on-var:#c4a58e; --outline:#76594a; --outline-var:#3b2c22;
+  --primary:#f7e7d4; --on-primary:#1c1410; --p-cont:#f7e7d4; --on-p-cont:#1c1410; --s-cont:#f7e7d4; --on-s-cont:#1c1410;
+  --t-cont:#22301a; --on-t-cont:#bfe0a0; --tertiary:#8fc26a; --e-cont:#e0734d; --on-e-cont:#1c1410;
+  --terra:#e0804f; --on-terra:#1c1410; --gold:#f2c46d; --bulb:#ffd88a;
+  --glow:.35;
+  --sky:linear-gradient(180deg,#3d2236 0%,#6e3a4c 26%,#b45e5c 52%,#df8a62 74%,#e9a070 86%,var(--bg) 100%);
+  --mt-far:#5b3a3a; --mt-near:#2d1f1a;
+  --e2:0 22px 44px -24px rgba(0,0,0,.85); --e3:0 38px 76px -30px rgba(0,0,0,.9);
+}}
+:root[data-theme="dark"]{
+  --bg:#1c1410; --s-low:#271c16; --s:#30231b; --s-high:#3b2b21; --s-highest:#48352a;
+  --on:#f7e7d4; --on-var:#c4a58e; --outline:#76594a; --outline-var:#3b2c22;
+  --primary:#f7e7d4; --on-primary:#1c1410; --p-cont:#f7e7d4; --on-p-cont:#1c1410; --s-cont:#f7e7d4; --on-s-cont:#1c1410;
+  --t-cont:#22301a; --on-t-cont:#bfe0a0; --tertiary:#8fc26a; --e-cont:#e0734d; --on-e-cont:#1c1410;
+  --terra:#e0804f; --on-terra:#1c1410; --gold:#f2c46d; --bulb:#ffd88a;
+  --glow:.35;
+  --sky:linear-gradient(180deg,#3d2236 0%,#6e3a4c 26%,#b45e5c 52%,#df8a62 74%,#e9a070 86%,var(--bg) 100%);
+  --mt-far:#5b3a3a; --mt-near:#2d1f1a;
+  --e2:0 22px 44px -24px rgba(0,0,0,.85); --e3:0 38px 76px -30px rgba(0,0,0,.9);
+}
+/* le ciel (z-index négatif) doit passer au-dessus du fond de la page */
+body{isolation:isolate}
+/* grain d'enduit très léger (image fixe) */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.list-head h2,.row-head h3,.f-title,.section-title,.extras-title,.mp-title h2,.sh-title,.offline h2,.zip-txt h2{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.025em}
+.f-title{font-weight:600;letter-spacing:-.03em}
+
+/* ---- ciel + montagnes de grès en haut de page ---- */
+.sky{position:absolute;z-index:-1;left:0;right:0;top:0;height:var(--skyh,236px);background:var(--sky);pointer-events:none;overflow:hidden}
+.sky svg{position:absolute;left:0;bottom:0;width:100%;height:96px}
+.sky .far{fill:var(--mt-far)}
+.sky .near{fill:var(--mt-near)}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,var(--bg))}
+body::before{display:none}
+.topbar{background:transparent}
+.topbar.scrolled{background:var(--bg)}
+:root[data-theme="dark"] .topbar:not(.scrolled) .brand-name em{color:#f3d6c0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar:not(.scrolled) .brand-name em{color:#f3d6c0}}
+
+/* ---- guirlande d'ampoules ---- */
+.garland{position:absolute;z-index:24;left:0;right:0;top:0;height:140px;pointer-events:none}
+.garland svg{position:absolute;inset:0;width:100%;height:100%}
+.garland path{fill:none;stroke:color-mix(in srgb,var(--on) 45%,transparent);stroke-width:1.2}
+.bulb{position:absolute;width:7px;height:9px;margin:-1px 0 0 -3.5px;border-radius:50% 50% 45% 45%;background:var(--bulb);
+  box-shadow:0 0 6px 2px color-mix(in srgb,var(--bulb) 70%,transparent),0 0 16px 6px color-mix(in srgb,var(--bulb) 30%,transparent)}
+
+/* ---- touches terre cuite ---- */
+.chip-ind{background:var(--terra)}
+.chip.active{color:var(--on-terra)}
+.brand-mark{background:var(--terra);color:var(--on-terra)}
+.lanterns-top::before{background:linear-gradient(90deg,transparent,var(--gold) 14%,var(--gold) 86%,transparent)}
+.f-kicker i{background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
+.new-badge,.sh-tags .n{background:var(--terra);color:var(--on-terra)}
+.book.is-new .cover::after{background:var(--terra)}
+.dock a.on{background:var(--terra);color:var(--on-terra)}
+.mp-eyebrow{background:var(--terra);color:var(--on-terra)}
+.mp-feat.on{background:var(--terra)}.mp-feat.on b,.mp-feat.on small{color:var(--on-terra)}
+.mp-feat.on .mp-ico{background:rgba(255,255,255,.22);color:var(--on-terra)}
+.mp-btn.primary,.f-cta a,.sh-foot a{background:var(--terra);color:var(--on-terra)}
+.extra-icon,.zip-ic{background:var(--terra);color:var(--on-terra)}
+.author-card.active{background:var(--terra)}.author-card.active .author-name,.author-card.active .author-ar{color:var(--on-terra)}
+.offline{background:var(--s-low)}
+.offline-icon{background:var(--tertiary)}
+.fab-top{color:var(--terra)}
+.search input,.chips,.store-tab,.offline,.mp,.author-card,.extra,.zipcard{box-shadow:0 0 0 1px var(--outline-var) inset,0 10px 24px -18px rgba(90,50,25,.35)}
+.book:hover{background:var(--s-low)}
+footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--terra) 10%,transparent))}
+footer .ar{color:var(--terra)}
+
+@media (max-width:860px){.sky{--skyh:196px}.sky svg{height:72px}.garland{height:110px}}
+
+/* =================== fin de l'ambiance « Al-ʿUlâ » =================== */
+
 </style>
 </head>
 <body>
+<!-- Ambiance Al-ʿUlâ : ciel, montagnes de grès et guirlande (décoratifs) -->
+<div class="sky" aria-hidden="true"><svg viewBox="0 0 1440 96" preserveAspectRatio="none"><path class="far" d="M0 96V70L60 64L120 66L170 52L260 48L300 56L360 54L420 34L520 28L600 30L640 42L700 44L760 30L900 22L980 26L1020 40L1100 44L1160 36L1260 34L1320 46L1440 50V96Z"/><path class="near" d="M0 96V80L90 76L150 82L240 72L330 74L380 66L470 64L520 72L640 70L700 60L820 58L880 68L980 72L1060 62L1180 60L1240 70L1340 72L1440 66V96Z"/></svg></div>
+<div class="garland" aria-hidden="true"><svg viewBox="0 0 1000 140" preserveAspectRatio="none"><path d="M0 70 Q250 125 500 72 Q750 125 1000 70"/></svg><i class="bulb" style="left:3.85%;top:55.59%"></i><i class="bulb" style="left:7.69%;top:60.26%"></i><i class="bulb" style="left:11.54%;top:64.02%"></i><i class="bulb" style="left:15.38%;top:66.87%"></i><i class="bulb" style="left:19.23%;top:68.81%"></i><i class="bulb" style="left:23.08%;top:69.83%"></i><i class="bulb" style="left:26.92%;top:69.94%"></i><i class="bulb" style="left:30.77%;top:69.14%"></i><i class="bulb" style="left:34.62%;top:67.42%"></i><i class="bulb" style="left:38.46%;top:64.79%"></i><i class="bulb" style="left:42.31%;top:61.25%"></i><i class="bulb" style="left:46.15%;top:56.80%"></i><i class="bulb" style="left:53.85%;top:56.80%"></i><i class="bulb" style="left:57.69%;top:61.25%"></i><i class="bulb" style="left:61.54%;top:64.79%"></i><i class="bulb" style="left:65.38%;top:67.42%"></i><i class="bulb" style="left:69.23%;top:69.14%"></i><i class="bulb" style="left:73.08%;top:69.94%"></i><i class="bulb" style="left:76.92%;top:69.83%"></i><i class="bulb" style="left:80.77%;top:68.81%"></i><i class="bulb" style="left:84.62%;top:66.87%"></i><i class="bulb" style="left:88.46%;top:64.02%"></i><i class="bulb" style="left:92.31%;top:60.26%"></i><i class="bulb" style="left:96.15%;top:55.59%"></i></div>
 <!-- Lanternes suspendues depuis le haut de l'écran (décoratives) -->
 <div class="lanterns lanterns-top" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ltGlass" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd36b"/><stop offset="1" stop-color="#e88a1a"/></radialGradient></defs></svg><div class="lt lt1"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
 <circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>

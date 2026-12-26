@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Aperçu Encens (mabkhara) — Salafithèque — les livres des savants salafis traduits en français</title>
+<meta name="application-name" content="Salafithèque">
+<meta name="apple-mobile-web-app-title" content="Salafithèque">
+<meta name="description" content="Salafithèque : traductions françaises d'ouvrages de savants de la Sounnah : ʿaqîda, méthodologie, fiqh, hadith, invocations et sîrah.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Polices : Roboto Flex (interface façon Google), Noto Naskh Arabic (arabe), Amiri (titres arabes calligraphiés) -->
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500&family=Roboto+Flex:opsz,wght@8..144,400;8..144,500&family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   DESIGN « GOOGLE » — Material Design 3
+   ---------------------------------------------------------------------
+   Inspiré des applications Google (Play Livres, Google Search) :
+   surfaces claires et tonales, coins très arrondis, boutons en pilule,
+   puces de filtre, recherche centrale, ombres douces, couleurs de
+   Google (bleu, conteneurs tonaux). Thème clair / sombre conservé.
+   Les jetons ci-dessous pilotent toute la page.
+   ===================================================================== */
+
+/* ---------- 1. Jetons de couleur (palette Material 3, base Google) ---------- */
+:root{
+  --bg:#ffffff;                 /* fond de page                       */
+  --s-low:#f8fafd;              /* surface conteneur basse            */
+  --s:#f0f4f9;                  /* surface conteneur                  */
+  --s-high:#e9eef6;             /* surface conteneur haute            */
+  --s-highest:#dde3ea;          /* surface conteneur la plus haute    */
+  --on:#1f1f1f;                 /* texte principal                    */
+  --on-var:#444746;             /* texte secondaire                   */
+  --outline:#747775;            /* contours marqués                   */
+  --outline-var:#c4c7c5;        /* contours discrets                  */
+  --primary:#0b57d0;            /* bleu Google                        */
+  --on-primary:#ffffff;
+  --p-cont:#d3e3fd;             /* conteneur bleu (boutons tonaux)    */
+  --on-p-cont:#041e49;
+  --s-cont:#c2e7ff;             /* conteneur secondaire (puce active) */
+  --on-s-cont:#001d35;
+  --t-cont:#c4eed0;             /* conteneur vert (hors réseau)       */
+  --on-t-cont:#072711;
+  --tertiary:#146c2e;
+  --e-cont:#ffdad6;             /* conteneur « nouveau »              */
+  --on-e-cont:#410002;
+  --y-cont:#ffdf99;             /* conteneur jaune (dates, accents)   */
+  --on-y-cont:#261a00;
+  --scrim:rgba(0,0,0,.32);
+  --e1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);   /* élévation 1 */
+  --e2:0 1px 2px rgba(0,0,0,.3),0 2px 6px 2px rgba(0,0,0,.15);   /* élévation 2 */
+  --e3:0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3);   /* élévation 3 */
+  --r-s:8px; --r-m:12px; --r-l:16px; --r-xl:28px;               /* rayons      */
+  color-scheme:light;
+}
+/* Thème sombre (palette sombre Google) : suit l'appareil, ou le bouton */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131314; --s-low:#1b1b1c; --s:#1e1f20; --s-high:#282a2c; --s-highest:#333537;
+    --on:#e3e3e3; --on-var:#c4c7c5; --outline:#8e918f; --outline-var:#444746;
+    --primary:#a8c7fa; --on-primary:#062e6f; --p-cont:#0842a0; --on-p-cont:#d3e3fd;
+    --s-cont:#004a77; --on-s-cont:#c2e7ff; --t-cont:#0f5223; --on-t-cont:#c4eed0; --tertiary:#6dd58c;
+    --e-cont:#93000a; --on-e-cont:#ffdad6; --y-cont:#5c4300; --on-y-cont:#ffdf99;
+    --e1:0 1px 3px 1px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3);
+    --e2:0 2px 6px 2px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3);
+    --e3:0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131314; --s-low:#1b1b1c; --s:#1e1f20; --s-high:#282a2c; --s-highest:#333537;
+  --on:#e3e3e3; --on-var:#c4c7c5; --outline:#8e918f; --outline-var:#444746;
+  --primary:#a8c7fa; --on-primary:#062e6f; --p-cont:#0842a0; --on-p-cont:#d3e3fd;
+  --s-cont:#004a77; --on-s-cont:#c2e7ff; --t-cont:#0f5223; --on-t-cont:#c4eed0; --tertiary:#6dd58c;
+  --e-cont:#93000a; --on-e-cont:#ffdad6; --y-cont:#5c4300; --on-y-cont:#ffdf99;
+  --e1:0 1px 3px 1px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3);
+  --e2:0 2px 6px 2px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3);
+  --e3:0 4px 8px 3px rgba(0,0,0,.15),0 1px 3px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+
+/* ---------- 2. Base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--on);
+  font-family:"Google Sans","Google Sans Text","Roboto Flex",Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.5;min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+svg{flex:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+[lang="ar"]{font-family:"Noto Naskh Arabic","Amiri",serif}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+
+/* « Couche d'état » Material : voile au survol / à l'appui sur tout élément interactif */
+.state{position:relative;overflow:hidden;isolation:isolate}
+.state::after,.chip::after,.mp-btn::after,.icon-btn::after,.extra::after,.author-card::after,.book::after,.mp-tab::after,.mp-feat::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;background:currentColor;opacity:0;
+  transition:opacity .15s ease;pointer-events:none;z-index:0;
+}
+@media (hover:hover){
+  .chip:hover::after,.mp-btn:hover::after,.icon-btn:hover::after,.extra:hover::after,.author-card:hover::after,.book:hover::after,.mp-tab:hover::after,.mp-feat:hover::after{opacity:.08}
+}
+.chip:active::after,.mp-btn:active::after,.icon-btn:active::after,.extra:active::after,.author-card:active::after,.book:active::after,.mp-tab:active::after,.mp-feat:active::after{opacity:.12}
+
+/* ---------- 3. Barre d'application (haut) ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);transition:box-shadow .2s ease,background-color .2s ease}
+.topbar.scrolled{background:var(--s);box-shadow:none}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-size:1.375rem;font-weight:400;color:var(--on);letter-spacing:0}
+.brand-mark{
+  width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
+  background:var(--primary);color:var(--on-primary);font-family:"Amiri",serif;font-size:1.3rem;line-height:1;
+}
+.icon-btn{
+  position:relative;overflow:hidden;width:48px;height:48px;border-radius:50%;border:0;background:transparent;
+  color:var(--on-var);cursor:pointer;display:grid;place-items:center;
+}
+.icon-btn svg{width:24px;height:24px;position:relative;z-index:1}
+.icon-sun{display:none}
+:root[data-theme="dark"] .icon-sun{display:block}
+:root[data-theme="dark"] .icon-moon{display:none}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .icon-sun{display:block}
+  :root:not([data-theme="light"]) .icon-moon{display:none}
+}
+
+/* onglet « APK Store » dans la barre du haut (bouton tonal Material) */
+.top-actions{display:flex;align-items:center;gap:4px}
+.store-tab{
+  display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 14px;border-radius:20px;
+  background:var(--p-cont);color:var(--on-p-cont);font-size:.875rem;font-weight:500;white-space:nowrap;
+  transition:box-shadow .2s ease;
+}
+.store-tab svg{width:20px;height:20px}
+@media (hover:hover){.store-tab:hover{box-shadow:var(--e1)}}
+@media (max-width:380px){.store-tab span{display:none}.store-tab{padding:0 10px}}
+
+/* ---------- 4. Accueil : titre + grande recherche (façon page Google) ---------- */
+.hero{padding:40px 0 8px;text-align:center}
+.hero-ar{font-family:"Amiri",serif;font-size:clamp(1.4rem,3.6vw,1.9rem);color:var(--primary);direction:rtl;margin-bottom:10px}
+.hero h1{
+  font-weight:400;font-size:clamp(2rem,5.4vw,3.5rem);line-height:1.12;letter-spacing:-.01em;color:var(--on);
+}
+.hero p{max-width:640px;margin:16px auto 0;color:var(--on-var);font-size:1rem}
+.ornament{display:none}                                          /* ornement de l'ancien design : retiré */
+
+/* barre de recherche en pilule (déplacée dans l'accueil) */
+.tools{max-width:720px;margin:28px auto 0;display:flex;flex-direction:column;align-items:center;gap:16px;scroll-margin-top:80px}
+.search{position:relative;width:100%;display:block}
+.search svg{position:absolute;left:20px;top:50%;transform:translateY(-50%);width:22px;height:22px;color:var(--on-var);pointer-events:none}
+.search input{
+  width:100%;height:56px;border-radius:28px;border:1px solid transparent;
+  background:var(--s);color:var(--on);padding:0 24px 0 56px;font:inherit;font-size:1rem;
+  transition:background-color .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.search input::placeholder{color:var(--on-var)}
+.search input:hover{background:var(--s-high)}
+.search input:focus{outline:none;background:var(--bg);box-shadow:var(--e2);border-color:transparent}
+.search input::-webkit-search-cancel-button{cursor:pointer}
+
+/* puces de filtre Material (✓ quand sélectionnée) */
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{
+  position:relative;overflow:hidden;isolation:isolate;
+  display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 16px;border-radius:8px;
+  border:1px solid var(--outline-var);background:transparent;color:var(--on-var);
+  font-size:.875rem;font-weight:500;letter-spacing:.01em;cursor:pointer;white-space:nowrap;
+  transition:background-color .2s ease,border-color .2s ease,color .2s ease,padding .2s ease;
+}
+.chip.active{background:var(--s-cont);border-color:var(--s-cont);color:var(--on-s-cont);padding-left:10px}
+.chip.active::before{                                            /* coche de sélection */
+  content:"";width:18px;height:18px;flex:none;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;
+          mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+
+/* ---------- 5. Chiffres clés (cartes résumé) ---------- */
+.stats{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:28px auto 0;max-width:900px}
+.stat{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  min-width:104px;padding:14px 16px;border-radius:var(--r-l);background:var(--s-low);
+}
+.stat b{font-size:1.75rem;font-weight:500;line-height:1.1;color:var(--on);font-variant-numeric:tabular-nums}
+.stat small{font-size:.75rem;font-weight:500;letter-spacing:.03em;color:var(--on-var)}
+.stat:first-child{background:var(--p-cont)}
+.stat:first-child b,.stat:first-child small{color:var(--on-p-cont)}
+
+/* ---------- 6. Bannière « hors réseau » (composant Banner Material) ---------- */
+.offline{
+  position:relative;margin:32px auto 0;border-radius:var(--r-xl);background:var(--t-cont);color:var(--on-t-cont);overflow:hidden;
+}
+.offline[hidden]{display:none}
+.offline-watermark,.offline::before{display:none}
+.offline-inner{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:start;padding:20px 24px}
+.offline-icon{
+  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:var(--tertiary);color:var(--t-cont);
+}
+.offline-icon svg{width:26px;height:26px;overflow:visible}
+.wave{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.wave-dot{fill:currentColor}
+.slash{display:none}                                             /* icône « wifi » simple */
+.offline-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.75rem;font-weight:500;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+.offline-eyebrow i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.offline h2{font-size:1.375rem;font-weight:400;line-height:1.3;margin-top:4px}
+.offline h2 em{font-style:normal;font-weight:500}
+.offline p{margin-top:6px;font-size:.9375rem;opacity:.9;max-width:70ch}
+.offline-feats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;list-style:none}
+.offline-feats li{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:8px;
+  font-size:.875rem;font-weight:500;background:rgba(255,255,255,.45);
+}
+:root[data-theme="dark"] .offline-feats li{background:rgba(255,255,255,.08)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .offline-feats li{background:rgba(255,255,255,.08)}}
+.offline-feats svg{width:18px;height:18px}
+.offline-side{display:flex;flex-direction:column;align-items:flex-end;gap:16px;min-width:180px;align-self:stretch;justify-content:space-between}
+.offline-close{
+  position:relative;overflow:hidden;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;
+}
+.offline-close:hover{background:rgba(0,0,0,.08)}
+.offline-close svg{width:20px;height:20px}
+.offline-progress{width:100%}
+.offline-progress small{display:block;font-size:.8125rem;font-weight:500;text-align:right;margin-bottom:6px}
+.offline-bar{position:relative;height:4px;border-radius:2px;background:rgba(0,0,0,.12);overflow:hidden}
+:root[data-theme="dark"] .offline-bar{background:rgba(255,255,255,.16)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .offline-bar{background:rgba(255,255,255,.16)}}
+.offline-bar span{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:2px;background:var(--tertiary);transition:width 1.2s cubic-bezier(.2,0,0,1)}
+.offline-bar::after{display:none}
+
+/* ---------- 7. Reprise de lecture (carte « Continuer ») ---------- */
+.resume{
+  display:none;align-items:center;gap:12px;margin:24px auto 0;max-width:720px;padding:8px 8px 8px 20px;
+  border-radius:var(--r-xl);background:var(--s-high);color:var(--on);font-size:.9375rem;
+}
+.resume.show{display:flex}
+.resume a{font-weight:500;color:var(--primary)}
+.resume a:hover{text-decoration:underline}
+.resume button{
+  margin-left:auto;width:40px;height:40px;border-radius:50%;border:0;background:transparent;color:var(--on-var);cursor:pointer;font-size:1rem;
+}
+.resume button:hover{background:rgba(127,127,127,.14)}
+
+/* ---------- 8. En-tête de la liste + filtre auteur ---------- */
+.list-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:48px 0 16px}
+.list-head h2{font-size:1.5rem;font-weight:400}
+.list-head small{font-size:.875rem;color:var(--on-var)}
+.author-filter{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 16px;font-size:.9375rem;color:var(--on-var);scroll-margin-top:84px;
+}
+.author-filter[hidden]{display:none}
+.author-filter b{font-weight:500;color:var(--on)}
+.author-filter button{
+  display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:8px;cursor:pointer;
+  border:0;background:var(--s-cont);color:var(--on-s-cont);font-size:.875rem;font-weight:500;
+}
+
+/* ---------- 9. Grille de livres (cartes façon Play Livres) ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding-bottom:16px}
+.book{
+  position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;
+  border-radius:var(--r-xl);background:var(--s-low);color:var(--on);
+  transition:box-shadow .2s ease,background-color .2s ease,transform .2s cubic-bezier(.2,0,0,1);
+}
+@media (hover:hover){.book:hover{box-shadow:var(--e2);background:var(--bg)}}
+.book.soon{cursor:default}
+/* couverture colorée avec le titre arabe */
+.cover{
+  position:relative;height:148px;margin:8px 8px 0;border-radius:20px;overflow:hidden;
+  background:
+    radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.22),transparent 55%),
+    linear-gradient(135deg,var(--spine,#0b57d0),color-mix(in srgb,var(--spine,#0b57d0) 70%,#000));
+  display:flex;align-items:center;justify-content:center;padding:18px 22px;color:#fff;
+}
+.cover::before{                                                  /* motif géométrique discret */
+  content:"";position:absolute;inset:0;opacity:.12;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cg fill='none' stroke='%23fff' stroke-width='1'%3E%3Crect x='14' y='14' width='20' height='20'/%3E%3Crect x='14' y='14' width='20' height='20' transform='rotate(45 24 24)'/%3E%3C/g%3E%3C/svg%3E") 0 0/48px 48px;
+}
+.cover-ar{
+  position:relative;font-family:"Amiri",serif;font-size:1.45rem;line-height:1.55;text-align:center;direction:rtl;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 2px rgba(0,0,0,.25);
+}
+.book-body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;padding:16px 20px 18px}
+.tagline{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tag{
+  display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;
+  background:var(--s-high);color:var(--on-var);font-size:.75rem;font-weight:500;letter-spacing:.02em;
+}
+.new-badge{
+  display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:6px;
+  background:var(--e-cont);color:var(--on-e-cont);font-size:.75rem;font-weight:500;
+}
+.off-badge{
+  display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 10px 0 6px;border-radius:6px;
+  background:var(--t-cont);color:var(--on-t-cont);font-size:.75rem;font-weight:500;
+}
+.off-badge svg{width:16px;height:16px}
+.fr-title{font-size:1.125rem;font-weight:500;line-height:1.35;color:var(--on)}
+.author{margin-top:4px;font-size:.875rem;color:var(--primary);font-weight:500}
+.desc{
+  margin-top:10px;font-size:.875rem;line-height:1.55;color:var(--on-var);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+}
+/* détails « hors réseau » : 3 petites puces */
+.off-feats{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;list-style:none}   /* détails compacts, sans cadre */
+.off-feats li{display:inline-flex;align-items:center;gap:5px;color:var(--on-var);font-size:.75rem;font-weight:500;line-height:1.6}
+.off-feats svg{width:15px;height:15px;color:var(--tertiary)}
+.book-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px;flex-wrap:wrap}
+.book-date{font-size:.75rem;color:var(--on-var)}
+.open{
+  display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 20px 0 16px;border-radius:20px;
+  background:var(--p-cont);color:var(--on-p-cont);font-size:.875rem;font-weight:500;
+  transition:box-shadow .2s ease;
+}
+.open svg{width:18px;height:18px;transition:transform .2s ease}
+@media (hover:hover){.book:hover .open{box-shadow:var(--e1)}.book:hover .open svg{transform:translateX(2px)}}
+.open-soon{background:var(--s-high);color:var(--on-var)}
+.last-badge{
+  position:absolute;z-index:2;top:16px;right:16px;display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;
+  background:var(--bg);color:var(--on);font-size:.75rem;font-weight:500;box-shadow:var(--e1);
+}
+.soon-badge{background:var(--s-highest);color:var(--on-var)}
+.empty{display:none;text-align:center;color:var(--on-var);padding:48px 0 64px}
+
+/* ---------- 10. Titres de sections ---------- */
+.section-title,.extras-title{font-size:1.5rem;font-weight:400;color:var(--on);text-align:left;margin-bottom:4px;display:block}
+.extras-title span{display:none}                                 /* filets de l'ancien design */
+.authors-sub{color:var(--on-var);font-size:.9375rem;margin-bottom:16px}
+
+/* ---------- 11. Al-Mushaf : carte de mise en avant ---------- */
+.mp{position:relative;margin:56px 0 0;border-radius:var(--r-xl);background:var(--s);overflow:hidden}
+.mp::before{display:none}
+.mp-inner{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center;padding:40px 48px}
+.mp-device{display:flex;flex-direction:column;align-items:center;gap:16px}
+.mp-phone{
+  position:relative;width:250px;aspect-ratio:540/1169;padding:9px;border-radius:40px;
+  background:#1f1f1f;box-shadow:var(--e3);
+}
+.mp-phone::before{content:"";position:absolute;z-index:3;top:17px;left:50%;transform:translateX(-50%);width:72px;height:20px;border-radius:99px;background:#1f1f1f}
+.mp-screen{position:relative;width:100%;height:100%;border-radius:31px;overflow:hidden;background:#fbf8f1}
+.mp-shot{position:absolute;inset:0;opacity:0;transition:opacity .5s ease}
+.mp-shot.on{opacity:1}
+.mp-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.mp-shot .d{display:none}
+:root[data-theme="dark"] .mp-shot .l{display:none}
+:root[data-theme="dark"] .mp-shot .d{display:block}
+:root[data-theme="dark"] .mp-screen{background:#14171a}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .mp-shot .l{display:none}
+  :root:not([data-theme="light"]) .mp-shot .d{display:block}
+  :root:not([data-theme="light"]) .mp-screen{background:#14171a}
+}
+.mp-glow{display:none}
+.mp-dots{display:flex;gap:8px}
+.mp-dots button{width:8px;height:8px;padding:0;border:0;border-radius:4px;cursor:pointer;background:var(--outline-var);transition:width .25s ease,background-color .25s ease}
+.mp-dots button.on{width:24px;background:var(--primary)}
+.mp-eyebrow{
+  display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 12px;border-radius:8px;
+  background:var(--p-cont);color:var(--on-p-cont);font-size:.8125rem;font-weight:500;
+}
+.mp-eyebrow i{display:none}
+.mp-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-top:16px}
+.mp-title h2{font-size:clamp(2rem,4vw,2.75rem);font-weight:400;line-height:1.1;color:var(--on)}
+.mp-title span{font-size:clamp(1.6rem,3vw,2.1rem);color:var(--primary);line-height:1}
+.mp-lead{margin-top:10px;font-size:1rem;color:var(--on-var);max-width:56ch}
+.mp-lead b{color:var(--on);font-weight:500}
+/* liste d'atouts (éléments de liste Material) */
+.mp-feats{list-style:none;margin:20px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mp-feat{
+  position:relative;overflow:hidden;isolation:isolate;display:flex;gap:14px;align-items:flex-start;padding:12px 14px;border-radius:var(--r-l);cursor:pointer;
+  background:var(--bg);transition:background-color .2s ease,box-shadow .2s ease;
+}
+.mp-feat.on{background:var(--p-cont)}
+.mp-feat.on b,.mp-feat.on small{color:var(--on-p-cont)}
+.mp-ico{position:relative;z-index:1;flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--s-high);color:var(--primary)}
+.mp-feat.on .mp-ico{background:var(--primary);color:var(--on-primary)}
+.mp-ico svg{width:20px;height:20px}
+.mp-feat > span:last-child{position:relative;z-index:1}
+.mp-feat b{display:block;font-size:.9375rem;font-weight:500;color:var(--on)}
+.mp-feat small{display:block;margin-top:2px;font-size:.8125rem;line-height:1.45;color:var(--on-var)}
+.mp-offline{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:.875rem;color:var(--on-var)}
+.mp-offline svg{width:20px;height:20px;color:var(--tertiary)}
+.mp-offline b{color:var(--on);font-weight:500}
+.mp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.mp-btn{
+  position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 24px;border-radius:24px;border:0;cursor:pointer;font-size:.9375rem;font-weight:500;letter-spacing:.01em;
+  transition:box-shadow .2s ease;
+}
+.mp-btn svg{width:20px;height:20px;position:relative;z-index:1}
+.mp-btn.primary{background:var(--primary);color:var(--on-primary)}
+@media (hover:hover){.mp-btn.primary:hover{box-shadow:var(--e1)}}
+.mp-btn.ghost{background:transparent;color:var(--primary);box-shadow:inset 0 0 0 1px var(--outline)}
+.mp-btn.ghost[aria-expanded="true"]{background:var(--s-cont);color:var(--on-s-cont);box-shadow:none}
+/* guide d'installation dépliable */
+.mp-install{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,0,0,1)}
+.mp-install.open{grid-template-rows:1fr}
+.mp-install > div{overflow:hidden}
+.mp-install-in{padding:0 48px 36px;border-top:1px solid var(--outline-var);margin:0 24px;padding-top:24px}
+.mp-tabs{display:flex;gap:0;margin-bottom:20px;border-bottom:1px solid var(--outline-var)}
+.mp-tab{
+  position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border:0;background:transparent;cursor:pointer;
+  color:var(--on-var);font-size:.875rem;font-weight:500;
+}
+.mp-tab svg{width:18px;height:18px}
+.mp-tab.on{color:var(--primary)}
+.mp-tab.on::before{content:"";position:absolute;left:12px;right:12px;bottom:0;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.mp-pane{display:none}
+.mp-pane.on{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start}
+.mp-steps{list-style:none;counter-reset:st;display:grid;gap:12px}
+.mp-steps li{counter-increment:st;display:flex;gap:14px;align-items:flex-start;font-size:.9375rem;line-height:1.5}
+.mp-steps li::before{
+  content:counter(st);flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:.8125rem;font-weight:500;background:var(--p-cont);color:var(--on-p-cont);
+}
+.mp-steps kbd{font:inherit;font-weight:500;padding:1px 8px;border-radius:6px;background:var(--s-high);white-space:nowrap}
+.mp-qr{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px;border-radius:var(--r-l);background:#fff;color:#1f1f1f;box-shadow:var(--e1)}
+.mp .mp-qr svg.mp-qr-svg{width:136px;height:136px;display:block;flex:none}
+.mp-qr small{font-size:.75rem;font-weight:500;color:#444746}
+
+/* ---------- 12. Auteurs (liste de profils) ---------- */
+.authors{margin-top:56px}
+.authors-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}
+.author-card{
+  position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:16px;width:100%;
+  padding:14px 16px;border-radius:var(--r-l);border:0;background:var(--s-low);text-align:left;cursor:pointer;
+  transition:background-color .2s ease;
+}
+.author-card.active{background:var(--s-cont)}
+.author-medal{
+  position:relative;z-index:1;flex:0 0 48px;height:48px;border-radius:50%;display:grid;place-items:center;
+  background:var(--p-cont);color:var(--on-p-cont);font-size:1rem;font-weight:500;letter-spacing:.02em;
+}
+/* couleurs d'avatar variées, façon contacts Google */
+.author-card:nth-child(6n+2) .author-medal{background:#c4eed0;color:#072711}
+.author-card:nth-child(6n+3) .author-medal{background:#ffdf99;color:#261a00}
+.author-card:nth-child(6n+4) .author-medal{background:#ffd8e4;color:#3e001d}
+.author-card:nth-child(6n+5) .author-medal{background:#e8def8;color:#1d192b}
+.author-card:nth-child(6n+6) .author-medal{background:#c2e7ff;color:#001d35}
+.author-info{position:relative;z-index:1;flex:1;min-width:0}
+.author-name{font-size:1rem;font-weight:500;color:var(--on)}
+.author-ar{font-size:.95rem;line-height:1.6;color:var(--on-var);text-align:left}
+.author-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.author-meta span{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;font-size:.6875rem;font-weight:500;background:var(--s-high);color:var(--on-var)}
+.author-meta .count{background:var(--p-cont);color:var(--on-p-cont)}
+.author-card.active .author-meta span{background:rgba(255,255,255,.5)}
+
+/* ---------- 13. Outils (cartes) ---------- */
+.extras{margin:56px 0 64px}
+.extras .extras-title{margin-bottom:16px}
+.extras-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.extra{
+  position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:16px;padding:16px 18px;
+  border-radius:var(--r-l);border:1px solid var(--outline-var);background:var(--bg);
+  transition:box-shadow .2s ease,border-color .2s ease;
+}
+@media (hover:hover){.extra:hover{box-shadow:var(--e1);border-color:transparent}}
+.extra-icon{position:relative;z-index:1;flex:0 0 48px;height:48px;border-radius:var(--r-m);display:grid;place-items:center;background:var(--s-cont);color:var(--on-s-cont)}
+.extra-icon svg{width:24px;height:24px}
+.extra-text{position:relative;z-index:1;flex:1;min-width:0}
+.extra-text b{display:block;font-size:1rem;font-weight:500;color:var(--on)}
+.extra-text small{display:block;margin-top:2px;font-size:.8125rem;line-height:1.45;color:var(--on-var)}
+.extra-ar{position:relative;z-index:1;font-size:1rem;color:var(--on-var);white-space:nowrap}
+
+/* ---------- ZIP : toute la bibliothèque hors ligne (carte + fenêtre) ---------- */
+.zipsec{margin:8px 0 56px;display:grid;gap:12px}
+.zipcard{display:flex;align-items:center;gap:20px;padding:22px 24px;border-radius:var(--r-xl,28px);background:var(--s-high);color:var(--on)}
+.zip-ic{flex:0 0 56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--p-cont);color:var(--on-p-cont)}
+.zip-ic svg{width:28px;height:28px}
+.zip-txt{flex:1;min-width:0}
+.zip-txt h2,.zip-txt h3{margin:0;font-size:1.25rem;font-weight:500;line-height:1.3;color:var(--on)}
+.zip-txt p{margin:4px 0 0;font-size:.875rem;line-height:1.5;color:var(--on-var)}
+.zip-meta{font-size:.8125rem!important;color:var(--on-var)}
+.zip-meta b{font-weight:600;color:var(--on)}
+.zip-btn,.zip-dl{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 24px;border:0;border-radius:999px;
+  background:var(--primary);color:var(--on-primary);font:500 .875rem/1 inherit;font-family:inherit;letter-spacing:.01em;cursor:pointer;text-decoration:none;white-space:nowrap}
+.zip-btn svg,.zip-dl svg{width:18px;height:18px}
+@media (hover:hover){.zip-btn:hover,.zip-dl:hover{box-shadow:var(--e1)}}
+.zip-btn:focus-visible,.zip-dl:focus-visible,.zip-text:focus-visible,.zipdlg-x:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+@media (max-width:640px){
+  .zipcard{flex-wrap:wrap;gap:14px;padding:20px}
+  .zip-ic{flex-basis:48px;height:48px}
+  .zip-txt{flex:1 1 calc(100% - 64px)}
+  .zip-btn{flex:1 1 100%}
+}
+.zipdlg{margin:auto;inset:0;position:fixed;width:min(560px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:0;border-radius:var(--r-xl,28px);
+  background:var(--s-low);color:var(--on);box-shadow:var(--e3)}
+.zipdlg::backdrop{background:var(--scrim,rgba(0,0,0,.4))}
+.zipdlg-in{position:relative;padding:28px 24px 20px}
+.zipdlg h2{margin:0 40px 6px 0;font-size:1.375rem;font-weight:400;line-height:1.3}
+.zipdlg-x{position:absolute;top:14px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--on-var);cursor:pointer;display:grid;place-items:center}
+.zipdlg-x svg{width:22px;height:22px}
+@media (hover:hover){.zipdlg-x:hover{background:var(--s-high)}}
+.zip-steps{list-style:none;counter-reset:zs;margin:18px 0 0;padding:0;display:grid;gap:12px}
+.zip-steps li{counter-increment:zs;display:flex;gap:14px;align-items:flex-start;font-size:.9375rem;line-height:1.5;color:var(--on-var)}
+.zip-steps li::before{content:counter(zs);flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--p-cont);color:var(--on-p-cont);font-weight:600;font-size:.875rem}
+.zip-steps b{color:var(--on);font-weight:600}
+.zip-steps code{font-family:inherit;font-weight:600;color:var(--on)}
+.zip-note{margin:18px 0 0;padding:12px 14px;border-radius:var(--r-m,12px);background:var(--s);font-size:.8125rem;line-height:1.5;color:var(--on-var)}
+.zip-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:20px;flex-wrap:wrap}
+.zip-text{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:transparent;color:var(--primary);font:500 .875rem/1 inherit;font-family:inherit;cursor:pointer}
+@media (hover:hover){.zip-text:hover{background:var(--s-high)}}
+@media (max-width:480px){.zip-actions .zip-dl{flex:1 1 100%;order:-1}.zip-actions .zip-text{flex:1 1 100%}}
+
+/* ---------- 14. Pied de page ---------- */
+footer{background:var(--s);color:var(--on-var);padding:28px 0 36px;text-align:center;font-size:.875rem}
+footer .ar{font-family:"Amiri",serif;font-size:1.25rem;color:var(--on);margin-bottom:6px}
+
+/* ---------- 15. Bouton « remonter » (bouton flottant Material, apparaît en défilant) ---------- */
+.fab-top{
+  position:fixed;right:20px;bottom:20px;z-index:30;width:56px;height:56px;border-radius:16px;border:0;cursor:pointer;
+  background:var(--p-cont);color:var(--on-p-cont);box-shadow:var(--e3);display:grid;place-items:center;
+  opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .2s ease,transform .2s cubic-bezier(.2,0,0,1);
+}
+.fab-top.show{opacity:1;transform:none;pointer-events:auto}
+.fab-top svg{width:24px;height:24px}
+
+/* ---------- 16. Responsive ---------- */
+@media (max-width:980px){
+  .mp-inner{grid-template-columns:1fr;gap:28px;padding:28px 24px}
+  .mp-install-in{padding:20px 24px 28px;margin:0}
+}
+@media (max-width:720px){
+  .offline-inner{grid-template-columns:auto 1fr;padding:18px 18px 20px;gap:14px}
+  .offline-side{grid-column:1/-1;flex-direction:row-reverse;align-items:center;min-width:0}
+  .offline-close{position:absolute;top:10px;right:10px}
+  .offline h2{padding-right:32px}
+  .offline-progress small{text-align:left}
+}
+@media (max-width:620px){
+  .wrap{padding:0 12px}
+  .topbar .wrap{height:56px}
+  .brand{font-size:1.125rem;gap:10px}
+  .brand-mark{width:36px;height:36px;font-size:1.15rem}
+  .hero{padding:24px 0 0}
+  .tools{margin-top:22px}
+  .chip{flex:none}                             /* les puces gardent leur largeur et défilent */
+  .chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;width:calc(100% + 24px);margin:0 -12px;padding:0 12px 4px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{min-width:0;padding:12px 6px}
+  .stat:first-child{grid-column:1/-1;flex-direction:row;gap:8px;align-items:baseline}
+  .stat small{font-size:.6875rem;letter-spacing:.01em}
+  .grid{grid-template-columns:1fr}
+  .cover{height:128px}
+  .mp{border-radius:24px}
+  .mp-phone{width:200px;border-radius:34px;padding:7px}
+  .mp-screen{border-radius:27px}
+  .mp-phone::before{top:14px;width:58px;height:16px}
+  .mp-feats{grid-template-columns:1fr}
+  .mp-cta .mp-btn{flex:1 1 100%}
+  .mp-pane.on{grid-template-columns:1fr}
+  .mp-qr{justify-self:center}
+  .mp-tab{padding:0 12px}
+  .authors-grid,.extras-grid{grid-template-columns:1fr}
+  .extra-ar{display:none}
+  .fab-top{right:16px;bottom:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+/* =================== fin du design « Google » =================== */
+
+/* =====================================================================
+   DESIGN « GALERIE 3D » (décembre 2026) — couche finale qui redessine la page.
+   Les règles ci-dessus restent la base ; celles-ci les remplacent.
+   =====================================================================
+   Vrais livres en 3D (plat, dos, tranche des pages), bannière « À la une »
+   qui suit la souris, rangées par catégorie, fiche détaillée en panneau,
+   couleur d'ambiance qui prend la teinte du livre survolé, barre flottante. */
+@property --tint{syntax:'<color>';inherits:true;initial-value:#5b3c88}
+:root{
+  --bg:#f6f5f2; --s-low:#ffffff; --s:#eeede9; --s-high:#e4e3de; --s-highest:#d8d7d1;
+  --on:#0d0d10; --on-var:#5d5d66; --outline:#a5a5ad; --outline-var:#e2e1dc;
+  --primary:#0d0d10; --on-primary:#fff; --p-cont:#0d0d10; --on-p-cont:#fff;
+  --s-cont:#0d0d10; --on-s-cont:#fff; --t-cont:#e6f5ec; --on-t-cont:#0e6a3a; --tertiary:#16a34a;
+  --e-cont:#ff375f; --on-e-cont:#fff;
+  --glow:.22;
+  --e2:0 24px 48px -24px rgba(0,0,0,.35); --e3:0 40px 80px -30px rgba(0,0,0,.5);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#060608; --s-low:#111114; --s:#18181c; --s-high:#222227; --s-highest:#2d2d33;
+  --on:#f4f4f6; --on-var:#9d9da8; --outline:#55555e; --outline-var:#232328;
+  --primary:#f4f4f6; --on-primary:#060608; --p-cont:#f4f4f6; --on-p-cont:#060608; --s-cont:#f4f4f6; --on-s-cont:#060608;
+  --t-cont:#0c2216; --on-t-cont:#6fe39a; --tertiary:#30d158; --glow:.5;
+  --e2:0 24px 48px -24px rgba(0,0,0,.9); --e3:0 40px 80px -30px rgba(0,0,0,.95);
+}}
+:root[data-theme="dark"]{
+  --bg:#060608; --s-low:#111114; --s:#18181c; --s-high:#222227; --s-highest:#2d2d33;
+  --on:#f4f4f6; --on-var:#9d9da8; --outline:#55555e; --outline-var:#232328;
+  --primary:#f4f4f6; --on-primary:#060608; --p-cont:#f4f4f6; --on-p-cont:#060608; --s-cont:#f4f4f6; --on-s-cont:#060608;
+  --t-cont:#0c2216; --on-t-cont:#6fe39a; --tertiary:#30d158; --glow:.5;
+  --e2:0 24px 48px -24px rgba(0,0,0,.9); --e3:0 40px 80px -30px rgba(0,0,0,.95);
+}
+html{background:var(--bg)}
+body{font-family:"Inter",system-ui,-apple-system,sans-serif;letter-spacing:-.012em;position:relative;overflow-x:hidden;padding-bottom:100px;transition:--tint .8s ease}
+/* lumière d'ambiance teintée par le livre en vedette / survolé (dégradé statique, pas de flou) */
+body::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:1100px;pointer-events:none;
+  background:radial-gradient(900px 560px at 70% -10%,color-mix(in srgb,var(--tint) calc(var(--glow)*100%),transparent),transparent 70%),
+             radial-gradient(700px 500px at 0% 20%,color-mix(in srgb,var(--tint) calc(var(--glow)*45%),transparent),transparent 70%)}
+.state::after,.chip::after,.mp-btn::after,.icon-btn::after,.extra::after,.author-card::after,.book::after,.mp-tab::after,.mp-feat::after{display:none}
+.wrap{max-width:1440px;padding:0 32px}
+
+.topbar{background:transparent}
+.topbar.scrolled{background:color-mix(in srgb,var(--bg) 90%,transparent);box-shadow:0 1px 0 var(--outline-var)}
+.brand{font-weight:800;font-size:1.05rem;letter-spacing:-.03em}
+.brand-mark{border-radius:11px;background:var(--on);color:var(--bg)}
+.store-tab{border-radius:999px;background:var(--s-low);color:var(--on);font-weight:600;box-shadow:0 0 0 1px var(--outline-var) inset}
+.icon-btn{border-radius:50%}
+
+.hero{padding:18px 0 0}
+.tools{max-width:none;margin:0;flex-direction:row;align-items:center;gap:12px;flex-wrap:wrap}
+.search{flex:0 1 400px}
+.search input{height:46px;border-radius:14px;background:var(--s-low);border:0;box-shadow:0 0 0 1px var(--outline-var) inset;font-size:.95rem;padding:0 64px 0 44px}
+.search input:focus{box-shadow:0 0 0 2px var(--on) inset;background:var(--s-low)}
+.search svg{left:15px;width:18px;height:18px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);height:24px;padding:0 7px;border-radius:6px;background:var(--s);color:var(--on-var);font:600 .72rem/24px "Inter",sans-serif;pointer-events:none}
+@media (hover:none){.kbd{display:none}}
+/* onglets avec repère glissant */
+.chips{position:relative;justify-content:flex-start;gap:2px;padding:4px;border-radius:14px;background:var(--s-low);box-shadow:0 0 0 1px var(--outline-var) inset}
+.chip{position:relative;z-index:1;height:38px;border:0;border-radius:10px;background:transparent;color:var(--on-var);font-weight:600;padding:0 14px;transition:color .25s ease}
+.chip.active{color:var(--bg);padding-left:14px;background:transparent}
+.chip.active::before{display:none}
+.chip-ind{position:absolute;z-index:0;top:4px;height:38px;border-radius:10px;background:var(--on);transition:left .35s cubic-bezier(.2,0,0,1),width .35s cubic-bezier(.2,0,0,1)}
+.stats{display:none}
+.offline{border-radius:22px;background:var(--s-low);color:var(--on);margin-top:20px;box-shadow:0 0 0 1px var(--outline-var) inset}
+.offline-icon{border-radius:14px;background:var(--tertiary);color:#fff}
+.offline-feats li{background:var(--s)!important;border-radius:999px}
+.offline h2{font-weight:800;letter-spacing:-.03em}
+.list-head{margin:30px 0 12px}
+.list-head h2,.section-title,.extras-title,.mp-title h2{font-weight:800;letter-spacing:-.045em}
+.list-head h2{font-size:1.8rem}
+
+/* ---- livre 3D générique ---- */
+.b3d{--c:#555;--w:150px;--h:210px;--d:26px;position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(var(--ry,-28deg)) rotateX(var(--rx,4deg));transition:transform .6s cubic-bezier(.2,0,0,1)}
+.b3d > i{position:absolute;display:block}
+.b3d .bf{inset:0;border-radius:3px 8px 8px 3px;display:flex;align-items:center;justify-content:center;padding:14%;transform:translateZ(calc(var(--d)/2));
+  background:linear-gradient(90deg,rgba(0,0,0,.35) 0,rgba(0,0,0,.08) 5%,rgba(255,255,255,.1) 7%,transparent 10%),radial-gradient(120% 80% at 85% 0%,rgba(255,255,255,.28),transparent 55%),linear-gradient(165deg,var(--c),color-mix(in srgb,var(--c) 42%,#000));
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.b3d .bf span{font-family:"Amiri",serif;color:#fff;direction:rtl;text-align:center;line-height:1.7;font-size:calc(var(--w)*.11);text-shadow:0 1px 3px rgba(0,0,0,.4);display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.b3d .bs{top:0;left:0;width:var(--d);height:100%;transform-origin:left;transform:translateZ(calc(var(--d)/2)) rotateY(-90deg);border-radius:3px 0 0 3px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000),color-mix(in srgb,var(--c) 80%,#000) 50%,color-mix(in srgb,var(--c) 50%,#000))}
+.b3d .bp{top:2%;right:0;width:var(--d);height:96%;transform-origin:right;transform:translateZ(calc(var(--d)/2)) rotateY(90deg);
+  background:repeating-linear-gradient(90deg,#f6f1e6 0 2px,#e2dccd 2px 3px)}
+.b3d .bb{inset:0;border-radius:3px 8px 8px 3px;transform:translateZ(calc(var(--d)/-2));background:color-mix(in srgb,var(--c) 40%,#000);box-shadow:30px 30px 50px -14px rgba(0,0,0,.55)}
+
+/* ---- « À la une » ---- */
+.feature{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:40px;min-height:440px;margin:8px 0 40px;padding:56px 64px;border-radius:32px;overflow:hidden;color:#fff;
+  background:radial-gradient(80% 120% at 100% 0%,rgba(255,255,255,.18),transparent 50%),linear-gradient(115deg,color-mix(in srgb,var(--fc) 38%,#000),var(--fc));perspective:1100px}
+.feature::after{content:"";position:absolute;inset:0;background:radial-gradient(500px 300px at var(--px,70%) var(--py,30%),rgba(255,255,255,.14),transparent 70%);pointer-events:none}
+.feature > *{position:relative;z-index:1}
+.f-kicker{display:inline-flex;align-items:center;gap:8px;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;opacity:.85}
+.f-kicker i{width:8px;height:8px;border-radius:50%;background:#ff375f;box-shadow:0 0 0 4px rgba(255,55,95,.25)}
+.f-title{margin-top:16px;font-size:clamp(2.1rem,4.2vw,3.8rem);font-weight:850;font-weight:800;line-height:1;letter-spacing:-.05em}
+.f-author{margin-top:14px;font-size:1rem;opacity:.85;font-weight:500}
+.f-desc{margin-top:14px;max-width:56ch;font-size:.98rem;line-height:1.6;opacity:.78;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.f-cta{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.f-cta a,.f-cta button{display:inline-flex;align-items:center;gap:8px;height:50px;padding:0 26px;border-radius:999px;border:0;font:700 .95rem "Inter",sans-serif;cursor:pointer}
+.f-cta a{background:#fff;color:#000}
+.f-cta button{background:rgba(255,255,255,.16);color:#fff}
+.f-stage{display:grid;place-items:center;height:100%}
+.f-stage .b3d{--w:230px;--h:320px;--d:40px;--ry:calc(-22deg + var(--mx,0) * 18deg);--rx:calc(6deg - var(--my,0) * 10deg);transition:transform .25s ease-out}
+
+/* ---- rangées ---- */
+.grid.rows{display:block}
+.row{margin:0 0 30px}
+.row-head{display:flex;align-items:baseline;gap:12px;margin:0 0 6px}
+.row-head h3{font-size:1.4rem;font-weight:800;letter-spacing:-.035em}
+.row-head small{font-size:.85rem;color:var(--on-var);font-weight:500}
+.row-nav{margin-left:auto;display:flex;gap:6px}
+.row-nav button{width:38px;height:38px;border-radius:50%;border:0;background:var(--s-low);box-shadow:0 0 0 1px var(--outline-var) inset;color:var(--on);cursor:pointer;font-size:1.15rem}
+@media (hover:none){.row-nav{display:none}}
+.row-track{display:grid;grid-auto-flow:column;grid-auto-columns:190px;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:22px 6px 18px;scrollbar-width:none;scroll-behavior:smooth}
+.row-track::-webkit-scrollbar{display:none}
+.row-track .book{scroll-snap-align:start}
+
+/* ---- carte livre : un livre 3D + titre ---- */
+.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:34px 22px}
+.book{background:transparent;border-radius:16px;overflow:visible;cursor:pointer;padding:10px 8px 8px;transition:background-color .3s ease}
+@media (hover:hover){.book:hover{background:var(--s-low);box-shadow:none}}
+.cover{height:auto;margin:0;padding:0;background:none;border-radius:0;perspective:900px;display:grid;place-items:center;overflow:visible}
+.cover::before{display:none}
+.cover-ar{display:none}
+.cover .b3d{--w:150px;--h:212px;--d:24px}
+@media (hover:hover){.book:hover .b3d{--ry:-6deg;--rx:2deg;transform:rotateY(var(--ry)) rotateX(var(--rx)) translateY(-6px)}}
+.book-body{padding:16px 4px 0;text-align:center;align-items:center}
+.tagline{justify-content:center;margin-bottom:6px}
+.tag{background:transparent;padding:0;height:auto;color:var(--on-var);font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+.off-badge{display:none}
+.new-badge{height:20px;border-radius:999px;background:#ff375f;color:#fff;font-weight:700;font-size:.64rem}
+.fr-title{font-size:.95rem;font-weight:700;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.author{color:var(--on-var);font-weight:500;font-size:.8rem;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.desc,.off-feats,.book-foot{display:none}
+.last-badge{top:4px;right:4px;border-radius:999px;font-weight:700}
+
+/* ---- fiche détaillée ---- */
+.sheet{position:fixed;top:0;left:0;right:auto;bottom:auto;width:100vw;height:100vh;height:100dvh;z-index:60;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.sheet.open{opacity:1;pointer-events:auto}
+.sheet-in{color:var(--on);position:relative;width:min(860px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:36px;padding:40px;border-radius:30px;
+  background:var(--bg);box-shadow:var(--e3);transform:translateY(24px) scale(.98);transition:transform .4s cubic-bezier(.2,0,0,1)}
+.sheet.open .sheet-in{transform:none}
+.sheet-stage{display:grid;place-items:center;border-radius:22px;padding:30px 0;perspective:1000px;background:radial-gradient(closest-side,color-mix(in srgb,var(--sc) 45%,transparent),transparent)}
+.sheet-stage .b3d{--w:180px;--h:252px;--d:32px;--ry:-24deg}
+.sheet-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:0;background:var(--s);color:var(--on);cursor:pointer;font-size:1.1rem}
+.sh-tags{display:flex;flex-wrap:wrap;gap:6px}
+.sh-tags span{height:26px;display:inline-flex;align-items:center;padding:0 11px;border-radius:999px;background:var(--s);font-size:.74rem;font-weight:600;color:var(--on-var)}
+.sh-tags .n{background:#ff375f;color:#fff}.sh-tags .o{background:var(--t-cont);color:var(--on-t-cont)}
+.sh-title{margin-top:14px;font-size:clamp(1.6rem,3vw,2.3rem);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+.sh-ar{margin-top:10px;font-family:"Amiri",serif;font-size:1.3rem;direction:rtl;text-align:right;color:var(--on-var)}
+.sh-author{margin-top:10px;font-weight:600}
+.sh-desc{margin-top:14px;color:var(--on-var);line-height:1.65;font-size:.96rem}
+.sh-feats{margin-top:16px}
+.sh-foot{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:24px}
+.sh-foot a{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 28px;border-radius:999px;background:var(--on);color:var(--bg);font-weight:700}
+.sh-foot small{color:var(--on-var)}
+
+/* ---- barre flottante ---- */
+.dock{display:flex!important;position:fixed;z-index:40;left:50%;bottom:18px;transform:translateX(-50%);gap:4px;padding:6px;border-radius:999px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);box-shadow:0 0 0 1px var(--outline-var) inset,0 20px 40px -18px rgba(0,0,0,.5)}
+.dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:70px;height:54px;padding:0 10px;border-radius:999px;color:var(--on-var);font-size:.66rem;font-weight:700;transition:background-color .25s ease,color .25s ease}
+.dock a svg{width:21px;height:21px}
+.dock a.on{background:var(--on);color:var(--bg)}
+@media (hover:hover){.dock a:not(.on):hover{background:var(--s-high);color:var(--on)}}
+.fab-top{bottom:100px;border-radius:50%;background:var(--s-low);color:var(--on);box-shadow:0 0 0 1px var(--outline-var) inset,var(--e2)}
+
+/* ---- sections du bas ---- */
+.mp{background:var(--s-low);border-radius:32px;box-shadow:0 0 0 1px var(--outline-var) inset}
+.mp-eyebrow{border-radius:999px;background:var(--on);color:var(--bg)}
+.mp-feat{background:var(--s);border-radius:18px}
+.mp-feat.on{background:var(--on)}.mp-feat.on b,.mp-feat.on small{color:var(--bg)}.mp-feat.on .mp-ico{background:var(--bg);color:var(--on)}
+.mp-btn{border-radius:999px;font-weight:700}
+.mp-btn.ghost{color:var(--on);box-shadow:inset 0 0 0 1px var(--outline)}
+.author-card,.extra,.zipcard{background:var(--s-low);border:0;border-radius:22px;box-shadow:0 0 0 1px var(--outline-var) inset;position:relative;overflow:hidden}
+/* halo qui suit la souris sur les cartes */
+@media (hover:hover){.author-card::before,.extra::before,.zipcard::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;
+  background:radial-gradient(260px circle at var(--hx,50%) var(--hy,50%),color-mix(in srgb,var(--tint) 30%,transparent),transparent 70%)}
+  .author-card:hover::before,.extra:hover::before,.zipcard:hover::before{opacity:1}}
+.author-card.active{background:var(--on)}.author-card.active .author-name,.author-card.active .author-ar{color:var(--bg)}
+.author-medal{border-radius:16px}
+.extra-icon,.zip-ic{border-radius:14px;background:var(--on);color:var(--bg)}
+.zip-btn,.zip-dl{background:var(--on);color:var(--bg);font-weight:700}
+footer{background:transparent;border-top:1px solid var(--outline-var)}
+/* apparition douce au défilement (ordinateur uniquement) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,0,0,1)}
+  .reveal.in{opacity:1;transform:none}
+}
+
+@media (max-width:860px){
+  .feature{grid-template-columns:1fr;padding:30px 24px 28px;gap:10px;min-height:0}
+  .f-stage{order:-1;padding:10px 0}
+  .f-stage .b3d{--w:150px;--h:210px;--d:28px}
+  .sheet{place-items:end center;padding:0}
+  .sheet-in{grid-template-columns:1fr;gap:18px;padding:28px 22px 30px;border-radius:28px 28px 0 0;max-height:88vh;transform:translateY(100%)}
+  .sheet-stage{padding:16px 0}
+  .sheet-stage .b3d{--w:130px;--h:182px;--d:24px}
+}
+@media (max-width:620px){
+  .wrap{padding:0 16px}
+  .brand{font-size:1rem;white-space:nowrap}.brand-mark{width:32px;height:32px}
+  .store-tab{height:34px;padding:0 11px 0 9px;font-size:.8rem}
+  .tools{flex-direction:column;align-items:stretch}
+  .search{flex:none}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .chip{flex:none}
+  .f-title{font-size:1.9rem}
+  .row-track{grid-auto-columns:44%;gap:12px;margin:0 -16px;padding:18px 16px 12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 10px}
+  .cover .b3d{--w:118px;--h:166px;--d:20px}
+  .dock{left:10px;right:10px;transform:none;justify-content:space-between;bottom:10px}
+  .dock a{min-width:0;flex:1;padding:0 4px;font-size:.6rem}
+}
+
+@media (max-width:620px){.store-tab span{display:none}.store-tab{width:38px;height:38px;padding:0;justify-content:center}}
+
+@media (max-width:400px){.brand{font-size:.88rem;gap:7px}.brand-mark{width:30px;height:30px}.icon-btn{width:36px;height:36px}.topbar .wrap{gap:6px}}
+@media (max-width:720px){.offline-text{padding-right:30px}}
+/* corrections : barre du haut opaque (le contenu ne transparaît plus dessous) ; ombre de la maquette Al-Mushaf */
+.topbar,.topbar.scrolled{background:var(--bg)}
+.topbar.scrolled{box-shadow:0 1px 0 var(--outline-var)}
+.mp-phone{box-shadow:0 18px 36px -14px rgba(0,0,0,.45)}
+.mp{isolation:isolate}
+/* le guide « Comment l'installer ? » (classe .open) ne doit pas hériter du style du bouton « Ouvrir » des livres */
+.mp-install.open{display:grid;height:auto;padding:0;gap:0;border-radius:0;background:none;color:inherit;box-shadow:none;font:inherit}
+.sheet.open{border-radius:0;gap:0}
+/* guide Al-Mushaf : option APK sur Android */
+.mp-apk{padding:18px 18px 16px;border-radius:20px;background:var(--s);margin-bottom:20px}
+.mp-apk-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mp-apk-ic{flex:0 0 44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--on);color:var(--bg)}
+.mp-apk-ic svg{width:24px;height:24px}
+.mp-apk-head b{display:block;font-size:1rem;font-weight:700}
+.mp-apk-head small{display:block;font-size:.84rem;color:var(--on-var);margin-top:2px}
+.mp-apk-cta{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.mp-apk-store{font-size:.88rem;font-weight:600;color:var(--on);text-decoration:underline;text-underline-offset:3px}
+.mp-apk-or{margin:0 0 12px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--on-var)}
+@media (max-width:620px){.mp-apk-cta .mp-btn{flex:1 1 100%}}
+/* nom du site : Salafithèque */
+.brand-mark{font-family:"Amiri",serif;font-size:1.35rem;line-height:1;padding-bottom:4px}
+.brand-name{font-weight:800;letter-spacing:-.035em;white-space:nowrap}
+.brand-name em,.foot-name em{font-style:normal;font-weight:400;color:var(--on-var)}
+.foot-name{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;margin-bottom:6px}
+@media (max-width:620px){.brand{font-size:1.05rem}}
+/* lanternes (fanous) suspendues dans « À la une » : balancement doux, transform uniquement */
+.feature > .lanterns{position:absolute;z-index:2;top:0;right:3%;display:flex;align-items:flex-start;gap:22px;pointer-events:none}
+.lt{display:flex;flex-direction:column;align-items:center;transform-origin:50% 0;animation:lt-swing 5s ease-in-out infinite alternate;will-change:transform}
+.lt-cord{display:block;width:1.5px;height:var(--cord,70px);background:linear-gradient(#d9a441,#e9c779)}
+.lt-body{position:relative;margin-top:-2px}
+.lt-svg{position:relative;display:block;width:var(--lw,40px);height:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.lt-glow{position:absolute;left:50%;top:52%;width:calc(var(--lw,40px)*3.2);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,200,90,.55),rgba(255,170,60,.18) 55%,transparent 75%)}
+.lt1{--cord:34px;--lw:34px;animation-duration:4.6s}
+.lt2{--cord:96px;--lw:46px;animation-duration:5.6s;animation-delay:-1.8s}
+.lt3{--cord:58px;--lw:30px;animation-duration:4.1s;animation-delay:-3.1s}
+@keyframes lt-swing{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@media (prefers-reduced-motion:reduce){.lt{animation:none}}
+@media (max-width:860px){
+  .feature > .lanterns{right:14px;gap:12px}
+  .lt1{--cord:22px;--lw:24px}.lt2{--cord:58px;--lw:32px}.lt3{display:none}
+}
+/* lanternes en haut du site : les cordons partent d'une tringle dorée au bord haut de l'écran,
+   passent devant la barre du haut (dans un espace libre) et les lanternes pendent dans la bande
+   au-dessus de la recherche. Elles défilent avec la page. */
+.lanterns-top{position:absolute;z-index:25;top:0;right:24%;display:flex;align-items:flex-start;gap:30px;pointer-events:none}
+.lanterns-top::before{content:"";position:absolute;top:0;left:-16px;right:-16px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,transparent,#d9a441 14%,#d9a441 86%,transparent)}
+.lanterns-top .lt-cord{background:linear-gradient(#b8862e,#e9c779)}
+.lanterns-top .lt1{--cord:50px;--lw:40px}
+.lanterns-top .lt2{--cord:64px;--lw:52px}
+.lanterns-top .lt3{--cord:58px;--lw:34px;display:flex}
+.hero{padding-top:132px}
+@media (max-width:860px){
+  .lanterns-top{right:126px;gap:16px}
+  .lanterns-top .lt1{--cord:62px;--lw:24px}.lanterns-top .lt2{--cord:80px;--lw:30px}.lanterns-top .lt3{display:none}
+  .hero{padding-top:108px}
+}
+@media (max-width:400px){.lanterns-top{right:98px;gap:12px}}
+/* =================== fin du design « Galerie 3D » =================== */
+
+/* =====================================================================
+   AMBIANCE « AL-ʿULÂ » — vieille ville d'Al-ʿUlâ : pisé, terre cuite, ciel du couchant,
+   guirlandes et lanternes. Clair = l'après-midi ; sombre = le soir.
+   Couche placée après la Galerie 3D : seules les couleurs et l'ambiance changent.
+   ===================================================================== */
+:root{
+  --bg:#f4e9db; --s-low:#fcf6ee; --s:#f0e3d2; --s-high:#e8d7c2; --s-highest:#dcc6ad;
+  --on:#2f1f16; --on-var:#7d604c; --outline:#b99b80; --outline-var:#e6d5c0;
+  --primary:#2f1f16; --on-primary:#fff7ec; --p-cont:#2f1f16; --on-p-cont:#fff7ec;
+  --s-cont:#2f1f16; --on-s-cont:#fff7ec; --t-cont:#e7efd9; --on-t-cont:#3c5a26; --tertiary:#5f8a3a;
+  --e-cont:#c2502e; --on-e-cont:#fff;
+  --terra:#b4592f; --on-terra:#fff7ec; --gold:#e0a84a; --bulb:#ffb13d;
+  --glow:.18;
+  --sky:linear-gradient(180deg,#f1c79b 0%,#f5d6b2 38%,#f8e5cd 70%,var(--bg) 100%);
+  --mt-far:#e9cba9; --mt-near:#dcb48d;
+  --e2:0 22px 44px -24px rgba(90,50,25,.4); --e3:0 38px 76px -30px rgba(90,50,25,.5);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1c1410; --s-low:#271c16; --s:#30231b; --s-high:#3b2b21; --s-highest:#48352a;
+  --on:#f7e7d4; --on-var:#c4a58e; --outline:#76594a; --outline-var:#3b2c22;
+  --primary:#f7e7d4; --on-primary:#1c1410; --p-cont:#f7e7d4; --on-p-cont:#1c1410; --s-cont:#f7e7d4; --on-s-cont:#1c1410;
+  --t-cont:#22301a; --on-t-cont:#bfe0a0; --tertiary:#8fc26a; --e-cont:#e0734d; --on-e-cont:#1c1410;
+  --terra:#e0804f; --on-terra:#1c1410; --gold:#f2c46d; --bulb:#ffd88a;
+  --glow:.35;
+  --sky:linear-gradient(180deg,#3d2236 0%,#6e3a4c 26%,#b45e5c 52%,#df8a62 74%,#e9a070 86%,var(--bg) 100%);
+  --mt-far:#5b3a3a; --mt-near:#2d1f1a;
+  --e2:0 22px 44px -24px rgba(0,0,0,.85); --e3:0 38px 76px -30px rgba(0,0,0,.9);
+}}
+:root[data-theme="dark"]{
+  --bg:#1c1410; --s-low:#271c16; --s:#30231b; --s-high:#3b2b21; --s-highest:#48352a;
+  --on:#f7e7d4; --on-var:#c4a58e; --outline:#76594a; --outline-var:#3b2c22;
+  --primary:#f7e7d4; --on-primary:#1c1410; --p-cont:#f7e7d4; --on-p-cont:#1c1410; --s-cont:#f7e7d4; --on-s-cont:#1c1410;
+  --t-cont:#22301a; --on-t-cont:#bfe0a0; --tertiary:#8fc26a; --e-cont:#e0734d; --on-e-cont:#1c1410;
+  --terra:#e0804f; --on-terra:#1c1410; --gold:#f2c46d; --bulb:#ffd88a;
+  --glow:.35;
+  --sky:linear-gradient(180deg,#3d2236 0%,#6e3a4c 26%,#b45e5c 52%,#df8a62 74%,#e9a070 86%,var(--bg) 100%);
+  --mt-far:#5b3a3a; --mt-near:#2d1f1a;
+  --e2:0 22px 44px -24px rgba(0,0,0,.85); --e3:0 38px 76px -30px rgba(0,0,0,.9);
+}
+/* le ciel (z-index négatif) doit passer au-dessus du fond de la page */
+body{isolation:isolate}
+/* grain d'enduit très léger (image fixe) */
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .18 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.list-head h2,.row-head h3,.f-title,.section-title,.extras-title,.mp-title h2,.sh-title,.offline h2,.zip-txt h2{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.025em}
+.f-title{font-weight:600;letter-spacing:-.03em}
+
+/* ---- ciel + montagnes de grès en haut de page ---- */
+.sky{position:absolute;z-index:-1;left:0;right:0;top:0;height:var(--skyh,236px);background:var(--sky);pointer-events:none;overflow:hidden}
+.sky > svg{position:absolute;left:0;bottom:0;width:100%;height:96px}
+.sky .far{fill:var(--mt-far)}
+.sky .near{fill:var(--mt-near)}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,var(--bg))}
+body::before{display:none}
+.topbar{background:transparent}
+.topbar.scrolled{background:var(--bg)}
+:root[data-theme="dark"] .topbar:not(.scrolled) .brand-name em{color:#f3d6c0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar:not(.scrolled) .brand-name em{color:#f3d6c0}}
+
+/* ---- guirlande d'ampoules ---- */
+.garland{position:absolute;z-index:24;left:0;right:0;top:0;height:140px;pointer-events:none}
+.garland svg{position:absolute;inset:0;width:100%;height:100%}
+.garland path{fill:none;stroke:color-mix(in srgb,var(--on) 45%,transparent);stroke-width:1.2}
+.bulb{position:absolute;width:7px;height:9px;margin:-1px 0 0 -3.5px;border-radius:50% 50% 45% 45%;background:var(--bulb);
+  box-shadow:0 0 6px 2px color-mix(in srgb,var(--bulb) 70%,transparent),0 0 16px 6px color-mix(in srgb,var(--bulb) 30%,transparent)}
+
+/* ---- touches terre cuite ---- */
+.chip-ind{background:var(--terra)}
+.chip.active{color:var(--on-terra)}
+.brand-mark{background:var(--terra);color:var(--on-terra)}
+.lanterns-top::before{background:linear-gradient(90deg,transparent,var(--gold) 14%,var(--gold) 86%,transparent)}
+.f-kicker i{background:var(--gold);box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 30%,transparent)}
+.new-badge,.sh-tags .n{background:var(--terra);color:var(--on-terra)}
+.book.is-new .cover::after{background:var(--terra)}
+.dock a.on{background:var(--terra);color:var(--on-terra)}
+.mp-eyebrow{background:var(--terra);color:var(--on-terra)}
+.mp-feat.on{background:var(--terra)}.mp-feat.on b,.mp-feat.on small{color:var(--on-terra)}
+.mp-feat.on .mp-ico{background:rgba(255,255,255,.22);color:var(--on-terra)}
+.mp-btn.primary,.f-cta a,.sh-foot a{background:var(--terra);color:var(--on-terra)}
+.extra-icon,.zip-ic{background:var(--terra);color:var(--on-terra)}
+.author-card.active{background:var(--terra)}.author-card.active .author-name,.author-card.active .author-ar{color:var(--on-terra)}
+.offline{background:var(--s-low)}
+.offline-icon{background:var(--tertiary)}
+.fab-top{color:var(--terra)}
+.search input,.chips,.store-tab,.offline,.mp,.author-card,.extra,.zipcard{box-shadow:0 0 0 1px var(--outline-var) inset,0 10px 24px -18px rgba(90,50,25,.35)}
+.book:hover{background:var(--s-low)}
+footer{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--terra) 10%,transparent))}
+footer .ar{color:var(--terra)}
+
+@media (max-width:860px){.sky{--skyh:196px}.sky > svg{height:72px}.garland{height:110px}}
+
+
+/* ===================== ANIMATIONS « AL-ʿULÂ » =====================
+   1. ciel qui passe au soir au changement de thème
+   2. étoiles du soir   3. ampoules qui scintillent
+   4. flamme des lanternes qui vacille   5. lanternes qui s'allument à l'arrivée
+   Uniquement opacité et petits déplacements (pas de flou) ; tout s'arrête
+   avec l'option « réduire les animations ». */
+.sun,.moon,.star{position:absolute;pointer-events:none}
+.sun{width:var(--sun,64px);aspect-ratio:1;border-radius:50%;left:var(--sx,16%);top:var(--sy,58px);
+  background:radial-gradient(circle at 45% 40%,#fff6d8,#ffd27a 45%,#f5a64a 75%);
+  box-shadow:0 0 30px 12px rgba(255,190,90,.45),0 0 90px 40px rgba(255,180,90,.25)}
+.moon{width:var(--moon,44px);left:var(--mx,16%);top:var(--my,66px);filter:drop-shadow(0 0 10px rgba(255,236,190,.55))}
+.moon svg{display:block;width:100%;height:auto}
+.star{width:var(--s);height:var(--s);border-radius:50%;background:#fff5dc;box-shadow:0 0 4px 1px rgba(255,245,220,.6)}
+.star.big{--s:4px;box-shadow:0 0 8px 3px rgba(255,245,220,.7)}
+/* état « jour » */
+.sun{opacity:1;transform:none}
+.moon{opacity:0;transform:translateY(120px)}
+.star{opacity:0}
+/* état « soir » */
+:root[data-theme="dark"] .sun{opacity:0;transform:translateY(150px)}
+:root[data-theme="dark"] .moon{opacity:1;transform:none}
+:root[data-theme="dark"] .star{opacity:1;animation:tw var(--t) ease-in-out var(--td) infinite alternate}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .sun{opacity:0;transform:translateY(150px)}
+  :root:not([data-theme="light"]) .moon{opacity:1;transform:none}
+  :root:not([data-theme="light"]) .star{opacity:1;animation:tw var(--t) ease-in-out var(--td) infinite alternate}
+}
+@keyframes tw{from{opacity:1}to{opacity:.35}}
+/* transitions activées seulement après le chargement (pas d'animation à l'ouverture) */
+.anim-ready .sun{transition:transform 2.4s cubic-bezier(.45,0,.2,1),opacity 1.6s ease}
+.anim-ready .moon{transition:transform 2.4s cubic-bezier(.2,0,.2,1) .9s,opacity 1.4s ease .9s}
+.anim-ready .star{transition:opacity 1.2s ease calc(1.6s + var(--d))}
+.anim-ready .sky-night{transition:opacity 2.6s ease}
+.anim-ready .sky .far,.anim-ready .sky .near,.anim-ready .al-deco .far{transition:fill 2.6s ease}
+/* ampoules qui scintillent */
+.bulb,.al-bulb{animation:bulb var(--bt,3.2s) ease-in-out var(--bd,0s) infinite alternate}
+@keyframes bulb{from{opacity:1}to{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.sun,.moon,.star,.sky-night{transition:none!important}.star,.bulb,.al-bulb,.lt-glow,.lt-glass{animation:none!important}}
+
+/* ciel du soir en calque superposé (pour un fondu doux au changement de thème) */
+.sky{background:linear-gradient(180deg,#f1c79b 0%,#f5d6b2 38%,#f8e5cd 70%,var(--bg) 100%)}
+.sky-night{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#3d2236 0%,#6e3a4c 26%,#b45e5c 52%,#df8a62 74%,#e9a070 86%,var(--bg) 100%)}
+:root[data-theme="dark"] .sky-night{opacity:1}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sky-night{opacity:1}}
+.sky > svg{z-index:1}
+/* lanternes : allumage à l'arrivée puis flamme qui vacille */
+.lt-glass{animation:lt-on 1s ease-out var(--on,.4s) both}
+.lt-glow{animation:lt-on 1.2s ease-out var(--on,.4s) both,flicker var(--fk,2.6s) linear calc(var(--on,.4s) + 1.2s) infinite}
+.lt1{--on:.5s;--fk:2.3s}.lt2{--on:1.1s;--fk:2.9s}.lt3{--on:1.7s;--fk:2.1s}
+@keyframes lt-on{from{opacity:.12}to{opacity:1}}
+@keyframes flicker{0%{opacity:1}12%{opacity:.82}24%{opacity:.97}38%{opacity:.78}52%{opacity:1}66%{opacity:.86}80%{opacity:.95}100%{opacity:1}}
+@media (max-width:860px){.sun{--sun:44px;--sx:9%;--sy:92px}.moon{--moon:32px;--mx:10%;--my:94px}}
+@media (max-width:860px){.star:nth-child(n+14){display:none}}
+
+/* =================== fin de l'ambiance « Al-ʿUlâ » =================== */
+
+</style>
+<style>
+/* APERÇU Encens (mabkhara) — temporaire */
+
+.mab-wrap{display:flex;justify-content:center;margin:4px 0 6px}
+.mab{width:50px;height:auto;overflow:visible;filter:drop-shadow(0 6px 8px rgba(80,40,10,.3))}
+.mab .smoke path{stroke:color-mix(in srgb,var(--on) 30%,transparent);stroke-width:1.8;opacity:0;transform-box:fill-box;transform-origin:50% 100%;animation:smoke 5s ease-out infinite}
+.mab .smoke path:nth-child(2){animation-delay:1.7s}.mab .smoke path:nth-child(3){animation-delay:3.3s}
+@keyframes smoke{0%{opacity:0;transform:translateY(4px) scaleX(1)}25%{opacity:.85}100%{opacity:0;transform:translateY(-22px) scaleX(1.6) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.mab .smoke path{animation:none;opacity:.5}}
+
+</style>
+</head>
+<body>
+<!-- Ambiance Al-ʿUlâ : ciel, montagnes de grès et guirlande (décoratifs) -->
+<div class="sky" aria-hidden="true"><i class="sky-night"></i><i class="star" style="left:33.4%;top:23px;--s:1.5px;--d:0.00s;--t:2.6s;--td:1.6s"></i><i class="star" style="left:37.4%;top:11px;--s:3px;--d:0.18s;--t:2.9s;--td:0.3s"></i><i class="star" style="left:42.3%;top:34px;--s:3px;--d:0.36s;--t:3.3s;--td:2.5s"></i><i class="star" style="left:14.6%;top:32px;--s:3px;--d:0.54s;--t:4.5s;--td:1.7s"></i><i class="star" style="left:40.3%;top:127px;--s:1.5px;--d:0.72s;--t:3.6s;--td:0.4s"></i><i class="star" style="left:42.4%;top:72px;--s:3px;--d:0.90s;--t:3.1s;--td:2.4s"></i><i class="star" style="left:20.0%;top:77px;--s:2px;--d:1.08s;--t:3.2s;--td:1.6s"></i><i class="star" style="left:8.9%;top:12px;--s:2px;--d:1.26s;--t:3.5s;--td:1.6s"></i><i class="star" style="left:76.1%;top:63px;--s:2.5px;--d:1.44s;--t:3.2s;--td:0.7s"></i><i class="star" style="left:19.9%;top:102px;--s:1.5px;--d:1.62s;--t:3.7s;--td:1.6s"></i><i class="star" style="left:85.3%;top:96px;--s:2px;--d:1.80s;--t:3.7s;--td:0.2s"></i><i class="star" style="left:51.1%;top:25px;--s:2px;--d:1.98s;--t:2.7s;--td:1.5s"></i><i class="star" style="left:6.7%;top:88px;--s:3px;--d:2.16s;--t:3.7s;--td:2.6s"></i><i class="star" style="left:32.5%;top:92px;--s:3px;--d:2.34s;--t:3.5s;--td:2.4s"></i><i class="star" style="left:9.5%;top:16px;--s:2px;--d:2.52s;--t:3.4s;--td:2.0s"></i><i class="star" style="left:8.7%;top:92px;--s:3px;--d:2.70s;--t:4.6s;--td:2.5s"></i><i class="star" style="left:29.8%;top:53px;--s:2px;--d:2.88s;--t:2.4s;--td:1.4s"></i><i class="star" style="left:18.8%;top:19px;--s:1.5px;--d:3.06s;--t:2.9s;--td:0.9s"></i><i class="star" style="left:72.4%;top:54px;--s:2.5px;--d:3.24s;--t:2.6s;--td:1.3s"></i><i class="star" style="left:54.6%;top:115px;--s:2.5px;--d:3.42s;--t:4.3s;--td:0.8s"></i><i class="star" style="left:42.0%;top:49px;--s:2.5px;--d:3.60s;--t:4.5s;--td:0.5s"></i><i class="star" style="left:19.6%;top:33px;--s:2px;--d:3.78s;--t:2.4s;--td:2.5s"></i><i class="star big" style="left:23%;top:30px;--t:3.4s;--td:0s;--d:0s"></i><svg viewBox="0 0 1440 96" preserveAspectRatio="none"><path class="far" d="M0 96V70L60 64L120 66L170 52L260 48L300 56L360 54L420 34L520 28L600 30L640 42L700 44L760 30L900 22L980 26L1020 40L1100 44L1160 36L1260 34L1320 46L1440 50V96Z"/><path class="near" d="M0 96V80L90 76L150 82L240 72L330 74L380 66L470 64L520 72L640 70L700 60L820 58L880 68L980 72L1060 62L1180 60L1240 70L1340 72L1440 66V96Z"/></svg></div>
+<div class="garland" aria-hidden="true"><svg viewBox="0 0 1000 140" preserveAspectRatio="none"><path d="M0 70 Q250 125 500 72 Q750 125 1000 70"/></svg><i class="bulb" style="left:3.85%;top:55.59%;--bt:3.8s;--bd:-2.2s"></i><i class="bulb" style="left:7.69%;top:60.26%;--bt:2.9s;--bd:-1.3s"></i><i class="bulb" style="left:11.54%;top:64.02%;--bt:4.3s;--bd:-0.4s"></i><i class="bulb" style="left:15.38%;top:66.87%;--bt:3.4s;--bd:-2.6s"></i><i class="bulb" style="left:19.23%;top:68.81%;--bt:2.5s;--bd:-1.7s"></i><i class="bulb" style="left:23.08%;top:69.83%;--bt:3.9s;--bd:-0.8s"></i><i class="bulb" style="left:26.92%;top:69.94%;--bt:3.0s;--bd:-3.0s"></i><i class="bulb" style="left:30.77%;top:69.14%;--bt:4.4s;--bd:-2.1s"></i><i class="bulb" style="left:34.62%;top:67.42%;--bt:3.5s;--bd:-1.2s"></i><i class="bulb" style="left:38.46%;top:64.79%;--bt:2.6s;--bd:-0.3s"></i><i class="bulb" style="left:42.31%;top:61.25%;--bt:4.0s;--bd:-2.5s"></i><i class="bulb" style="left:46.15%;top:56.80%;--bt:3.1s;--bd:-1.6s"></i><i class="bulb" style="left:53.85%;top:56.80%;--bt:4.5s;--bd:-0.7s"></i><i class="bulb" style="left:57.69%;top:61.25%;--bt:3.6s;--bd:-2.9s"></i><i class="bulb" style="left:61.54%;top:64.79%;--bt:2.7s;--bd:-2.0s"></i><i class="bulb" style="left:65.38%;top:67.42%;--bt:4.1s;--bd:-1.1s"></i><i class="bulb" style="left:69.23%;top:69.14%;--bt:3.2s;--bd:-0.2s"></i><i class="bulb" style="left:73.08%;top:69.94%;--bt:4.6s;--bd:-2.4s"></i><i class="bulb" style="left:76.92%;top:69.83%;--bt:3.7s;--bd:-1.5s"></i><i class="bulb" style="left:80.77%;top:68.81%;--bt:2.8s;--bd:-0.6s"></i><i class="bulb" style="left:84.62%;top:66.87%;--bt:4.2s;--bd:-2.8s"></i><i class="bulb" style="left:88.46%;top:64.02%;--bt:3.3s;--bd:-1.9s"></i><i class="bulb" style="left:92.31%;top:60.26%;--bt:2.4s;--bd:-1.0s"></i><i class="bulb" style="left:96.15%;top:55.59%;--bt:3.8s;--bd:-0.1s"></i></div>
+<!-- Lanternes suspendues depuis le haut de l'écran (décoratives) -->
+<div class="lanterns lanterns-top" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ltGlass" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd36b"/><stop offset="1" stop-color="#e88a1a"/></radialGradient></defs></svg><div class="lt lt1"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
+<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
+<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
+<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)" class="lt-glass"/>
+<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
+<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M12 70h16l-8 10z" fill="#c9973a"/>
+<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
+</svg></div></div><div class="lt lt2"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
+<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
+<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
+<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)" class="lt-glass"/>
+<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
+<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M12 70h16l-8 10z" fill="#c9973a"/>
+<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
+</svg></div></div><div class="lt lt3"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
+<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
+<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
+<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)" class="lt-glass"/>
+<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
+<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M12 70h16l-8 10z" fill="#c9973a"/>
+<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
+</svg></div></div></div>
+
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#">
+      <span class="brand-mark">س</span>
+      <span class="brand-name">Salafi<em>thèque</em></span>
+    </a>
+    <!-- Onglet vers l'APK Store (applications Android des livres et outils) -->
+    <div class="top-actions">
+    <a class="store-tab" href="store.html">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.15c-1.77 0-3.43.37-4.92 1L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      <span>APK Store</span>
+    </a>
+    <button class="icon-btn" id="themeBtn" aria-label="Changer de thème clair / sombre">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1 class="sr-only">Salafithèque — les livres des savants salafis traduits en français</h1>
+    <!-- Recherche et filtres, au centre de l'accueil comme sur Google -->
+    <div class="tools">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Rechercher un titre, un auteur…" autocomplete="off">
+      </label>
+      <div class="chips" role="tablist">
+        <button class="chip active" data-f="all">Tous</button>
+        <button class="chip" data-f="aqida">ʿAqîda</button>
+        <button class="chip" data-f="metho">Méthodologie</button>
+        <button class="chip" data-f="fiqh">Fiqh</button>
+        <button class="chip" data-f="hadith">Hadith</button>
+        <button class="chip" data-f="dua">Invocations</button>
+        <button class="chip" data-f="sirah">Sîrah</button>
+      </div>
+    </div>
+    <div class="ornament"><span></span>✦<span></span></div>
+    <div class="stats">
+      <div class="stat"><b id="statBooks">25</b><small>Livres</small></div>
+      <div class="stat"><b id="statAqida">10</b><small>ʿAqîda</small></div>
+      <div class="stat"><b id="statMetho">5</b><small>Méthodologie</small></div>
+      <div class="stat"><b id="statFiqh">7</b><small>Fiqh</small></div>
+      <div class="stat"><b id="statHadith">1</b><small>Hadith</small></div>
+      <div class="stat"><b id="statDua">1</b><small>Invocations</small></div>
+      <div class="stat"><b id="statSirah">1</b><small>Sîrah</small></div>
+    </div>
+  </section>
+
+  <!-- Bandeau : déploiement hors réseau -->
+  <aside class="offline" id="offlineBanner" aria-labelledby="offlineTitle">
+    <span class="offline-watermark" aria-hidden="true" lang="ar">بدون إنترنت</span>
+    <div class="offline-inner">
+      <div class="offline-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path class="wave w3" d="M6 19a26 26 0 0 1 36 0"/>
+          <path class="wave w2" d="M12 25.5a17 17 0 0 1 24 0"/>
+          <path class="wave w1" d="M18 32a8.5 8.5 0 0 1 12 0"/>
+          <circle class="wave-dot" cx="24" cy="38" r="2.6"/>
+          <path class="slash" d="M9 9 39 41"/>
+        </svg>
+      </div>
+      <div class="offline-text">
+        <span class="offline-eyebrow"><i></i>Disponible maintenant</span>
+        <h2 id="offlineTitle">Tous vos livres, <em>même sans connexion</em></h2>
+        <p>Tous les livres de la bibliothèque sont désormais en version hors réseau&nbsp;: ouvrez un livre une première fois avec internet, et il reste ensuite lisible sans internet, dans le métro, en voyage ou en zone blanche.</p>
+        <ul class="offline-feats">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>Lecture hors réseau</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Installable sur l'écran d'accueil</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Marque-pages conservés</li>
+        </ul>
+      </div>
+      <div class="offline-side">
+        <button type="button" class="offline-close" id="offlineClose" aria-label="Masquer ce bandeau">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+        <div class="offline-progress" role="status">
+          <small id="offlineCount">Déploiement en cours</small>
+          <div class="offline-bar"><span id="offlineFill"></span></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+
+  <div class="resume" id="resume">
+    <span>📖</span>
+    <span>Reprendre : <a id="resumeLink" href="#"></a></span>
+    <button id="resumeClose" aria-label="Masquer">✕</button>
+  </div>
+
+
+  <!-- En-tête de la liste des livres (le nombre affiché est mis à jour par le script) -->
+  <div class="list-head"><h2>Tous les livres</h2><small id="listCount"></small></div>
+
+  <div class="author-filter" id="authorFilter" hidden>
+    <span>Livres de</span> <b id="authorFilterName"></b>
+    <button type="button" id="authorFilterClear" aria-label="Retirer le filtre auteur">✕ Tous les auteurs</button>
+  </div>
+
+  <section class="grid" id="grid"></section>
+  <p class="empty" id="empty">Aucun livre ne correspond à votre recherche.</p>
+
+  <!-- =========================================================
+       MISE EN AVANT : AL-MUSHAF
+       Captures dans img/mushaf/ (…-light.webp et …-dark.webp)
+       ========================================================= -->
+  <section class="mp" id="mushaf" aria-labelledby="mpTitle">
+    <div class="mp-inner">
+      <div class="mp-device">
+        <div class="mp-phone">
+          <div class="mp-screen">
+            <div class="mp-shot on" data-i="0">
+              <img class="l" src="img/mushaf/page-light.webp" alt="Al-Mushaf : page par page" width="540" height="1169" decoding="async">
+              <img class="d" src="img/mushaf/page-dark.webp" alt="" width="540" height="1169" loading="lazy" decoding="async">
+            </div>
+            <div class="mp-shot" data-i="1">
+              <img class="l" src="img/mushaf/menu-light.webp" alt="Al-Mushaf : menu du verset" width="540" height="1169" loading="lazy" decoding="async">
+              <img class="d" src="img/mushaf/menu-dark.webp" alt="" width="540" height="1169" loading="lazy" decoding="async">
+            </div>
+            <div class="mp-shot" data-i="2">
+              <img class="l" src="img/mushaf/mots-light.webp" alt="Al-Mushaf : mot à mot" width="540" height="1169" loading="lazy" decoding="async">
+              <img class="d" src="img/mushaf/mots-dark.webp" alt="" width="540" height="1169" loading="lazy" decoding="async">
+            </div>
+            <div class="mp-shot" data-i="3">
+              <img class="l" src="img/mushaf/tafsir-light.webp" alt="Al-Mushaf : tafsirs" width="540" height="1169" loading="lazy" decoding="async">
+              <img class="d" src="img/mushaf/tafsir-dark.webp" alt="" width="540" height="1169" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <span class="mp-glow" aria-hidden="true"></span>
+        </div>
+        <div class="mp-dots" role="tablist" aria-label="Captures d'écran"><button type="button" data-i="0" class="on" aria-label="Page par page"></button><button type="button" data-i="1" class="" aria-label="Menu du verset"></button><button type="button" data-i="2" class="" aria-label="Mot à mot"></button><button type="button" data-i="3" class="" aria-label="Tafsirs"></button></div>
+      </div>
+
+      <div class="mp-text">
+        <span class="mp-eyebrow"><i></i>Application gratuite · Hors ligne</span>
+        <div class="mp-title">
+          <h2 id="mpTitle">Al-Mushaf</h2>
+          <span lang="ar">المصحف</span>
+        </div>
+        <p class="mp-lead">Le Mushaf de Médine <b>dans votre poche</b>, même sans internet&nbsp;: lisez, comprenez chaque mot et consultez les tafsirs des savants.</p>
+
+        <ul class="mp-feats">
+            <li class="mp-feat on" data-i="0" tabindex="0" role="button">
+              <span class="mp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg></span>
+              <span><b>Page par page</b><small>Les 604 pages, dans la mise en page du Mushaf de Médine.</small></span>
+            </li>
+            <li class="mp-feat" data-i="1" tabindex="0" role="button">
+              <span class="mp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg></span>
+              <span><b>Marque-pages en couleur</b><small>Un appui long sur un verset : marque-page en 5 couleurs, favori, copie, partage.</small></span>
+            </li>
+            <li class="mp-feat" data-i="2" tabindex="0" role="button">
+              <span class="mp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l6 6"/><path d="M4 14l6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="M22 22l-5-10-5 10"/><path d="M14 18h6"/></svg></span>
+              <span><b>Mot à mot en français</b><small>Le sens de chaque mot du verset, en un simple toucher.</small></span>
+            </li>
+            <li class="mp-feat" data-i="3" tabindex="0" role="button">
+              <span class="mp-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 18.5"/><path d="M8 7h8M8 11h6"/></svg></span>
+              <span><b>7 tafsirs</b><small>Al-Mukhtasar en français ; As-Saʿdî, Al-Muyassar, Ibn Kathîr, Al-Baghawî, At-Tabarî et Adwâ' al-Bayân.</small></span>
+            </li>
+        </ul>
+
+        <div class="mp-offline">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+          <span>Environ <b>55&nbsp;Mo</b> enregistrés sur l'appareil&nbsp;: les 604 pages, le mot à mot, les traductions et trois tafsirs. Ensuite, plus besoin de réseau.</span>
+        </div>
+
+        <div class="mp-cta">
+          <a class="mp-btn primary" href="https://almeldawy.github.io/al-mushaf/">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg>
+            Ouvrir Al-Mushaf
+          </a>
+          <button type="button" class="mp-btn ghost" id="mpInstallBtn" aria-expanded="false" aria-controls="mpInstall">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>
+            Comment l'installer&nbsp;?
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mp-install" id="mpInstall">
+      <div><div class="mp-install-in">
+        <div class="mp-tabs" role="tablist">
+          <button type="button" class="mp-tab" data-os="android" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Android</button>
+          <button type="button" class="mp-tab" data-os="ios" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>iPhone / iPad</button>
+          <button type="button" class="mp-tab" data-os="pc" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Ordinateur</button>
+        </div>
+
+        <div class="mp-pane" data-os="android">
+          <div>
+            <!-- Option APK (même fichier que dans l'APK Store) -->
+            <div class="mp-apk">
+              <div class="mp-apk-head">
+                <span class="mp-apk-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></span>
+                <div><b>Option 1 · L'application Android (APK)</b><small>Une vraie application, installée comme celles du Play Store.</small></div>
+              </div>
+              <ol class="mp-steps">
+                <li><span>Touchez <b>Télécharger l'APK</b> ci-dessous.</span></li>
+                <li><span>Ouvrez le fichier <kbd>Al-Mushaf.apk</kbd> depuis les téléchargements.</span></li>
+                <li><span>Si Android le demande, autorisez <kbd>Installer des applis inconnues</kbd> pour Chrome (ou l'appli Fichiers), puis touchez <kbd>Installer</kbd>.</span></li>
+              </ol>
+              <div class="mp-apk-cta">
+                <a class="mp-btn primary" href="https://github.com/almeldawy/al-mushaf/releases/latest/download/Al-Mushaf.apk" download rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger l'APK</a>
+                <a class="mp-apk-store" href="store.html#app/mushaf">Voir dans l'APK Store</a>
+              </div>
+            </div>
+            <p class="mp-apk-or">Option 2 · Sans téléchargement, depuis Chrome</p>
+            <ol class="mp-steps">
+              <li><span>Ouvrez <b>Al-Mushaf</b> dans <b>Chrome</b>.</span></li>
+              <li><span>Touchez le menu <kbd>⋮</kbd> en haut à droite.</span></li>
+              <li><span>Choisissez <kbd>Installer l'application</kbd> (ou <kbd>Ajouter à l'écran d'accueil</kbd>).</span></li>
+              <li><span>Ouvrez l'icône depuis votre écran d'accueil&nbsp;: le Coran s'enregistre tout seul dès qu'il y a du réseau.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="mp-pane" data-os="ios">
+          <div>
+            <ol class="mp-steps">
+              <li><span>Ouvrez <b>Al-Mushaf</b> dans <b>Safari</b>.</span></li>
+              <li><span>Touchez le bouton <kbd>Partager</kbd> (le carré avec une flèche vers le haut).</span></li>
+              <li><span>Choisissez <kbd>Sur l'écran d'accueil</kbd>, puis <kbd>Ajouter</kbd>.</span></li>
+              <li><span>Ouvrez l'icône depuis votre écran d'accueil&nbsp;: le Coran s'enregistre tout seul dès qu'il y a du réseau.</span></li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="mp-pane" data-os="pc">
+          <div>
+            <ol class="mp-steps">
+              <li><span>Scannez ce code avec l'appareil photo de votre téléphone pour ouvrir Al-Mushaf directement.</span></li>
+              <li><span>Suivez ensuite les étapes <b>Android</b> ou <b>iPhone</b>.</span></li>
+              <li><span>Sur ordinateur, avec Chrome ou Edge, vous pouvez aussi l'installer via l'icône d'installation à droite de la barre d'adresse.</span></li>
+            </ol>
+          </div>
+          <div class="mp-qr">
+            <svg class="mp-qr-svg" viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM11 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM19 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM18 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM14 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM28 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM25 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM28 9h1v1h-1zM1 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM28 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM5 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM25 11h1v1h-1zM27 11h1v1h-1zM28 11h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM8 12h1v1h-1zM9 12h1v1h-1zM10 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM27 12h1v1h-1zM0 13h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM8 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM18 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM11 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM1 15h1v1h-1zM2 15h1v1h-1zM3 15h1v1h-1zM9 15h1v1h-1zM11 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM24 15h1v1h-1zM27 15h1v1h-1zM28 15h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM27 16h1v1h-1zM0 17h1v1h-1zM1 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM12 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM25 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM18 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM26 18h1v1h-1zM28 18h1v1h-1zM5 19h1v1h-1zM11 19h1v1h-1zM12 19h1v1h-1zM13 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM19 19h1v1h-1zM20 19h1v1h-1zM22 19h1v1h-1zM24 19h1v1h-1zM27 19h1v1h-1zM28 19h1v1h-1zM0 20h1v1h-1zM1 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM10 20h1v1h-1zM12 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM19 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM28 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM11 23h1v1h-1zM12 23h1v1h-1zM14 23h1v1h-1zM15 23h1v1h-1zM17 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM27 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM9 26h1v1h-1zM10 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM20 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM17 27h1v1h-1zM18 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM13 28h1v1h-1zM14 28h1v1h-1zM15 28h1v1h-1zM17 28h1v1h-1zM20 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM25 28h1v1h-1zM27 28h1v1h-1z"/></svg>
+            <small>Scannez pour ouvrir</small>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="authors" id="authors" aria-labelledby="authorsTitle">
+    <h2 id="authorsTitle" class="extras-title"><span></span>Les auteurs<span></span></h2>
+    <p class="authors-sub">Touchez un auteur pour n'afficher que ses livres.</p>
+    <div class="authors-grid" id="authorsGrid"></div>
+  </section>
+  
+  <section class="extras" id="outils" aria-labelledby="extrasTitle">
+    <h2 id="extrasTitle" class="extras-title"><span></span>Outils utiles<span></span></h2>
+    <div class="extras-grid">
+      <a class="extra" href="https://almeldawy.github.io/horaires_de_priere_sans_api/">
+        <span class="extra-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </span>
+        <span class="extra-text">
+          <b>Horaires de prière</b>
+          <small>Les horaires des cinq prières, sans connexion à un service extérieur.</small>
+        </span>
+        <span class="extra-ar" lang="ar">مواقيت الصلاة</span>
+      </a>
+      <a class="extra" href="https://almeldawy.github.io/quranradio/">
+        <span class="extra-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h16v10H4z"/><path d="M8 10 17 4"/><circle cx="9" cy="15" r="2.5"/><path d="M15 13.5h2M15 16.5h2"/></svg>
+        </span>
+        <span class="extra-text">
+          <b>Radio Coran</b>
+          <small>Écouter la récitation du Coran en continu.</small>
+        </span>
+        <span class="extra-ar" lang="ar">إذاعة القرآن</span>
+      </a>
+      <a class="extra" href="https://almeldawy.github.io/Nakhla/">
+        <span class="extra-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V11"/><path d="M12 11C10 7 6 6 3 7c3 0 6 2 9 4z"/><path d="M12 11c2-4 6-5 9-4-3 0-6 2-9 4z"/><path d="M12 11C11 7 8 4 5 3c2 2 4 5 7 8z"/><path d="M12 11c1-4 4-7 7-8-2 2-4 5-7 8z"/></svg>
+        </span>
+        <span class="extra-text">
+          <b>Nakhla</b>
+          <small>Apprendre le vocabulaire arabe, leçon après leçon.</small>
+        </span>
+        <span class="extra-ar" lang="ar">نخلة</span>
+      </a>
+      <a class="extra" href="https://almeldawy.github.io/al-mushaf/">
+        <span class="extra-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5z"/><path d="M12 6.5v13"/></svg>
+        </span>
+        <span class="extra-text">
+          <b>Al-Mushaf</b>
+          <small>Lire le Coran page par page, avec le mot à mot et les tafsirs, même hors connexion.</small>
+        </span>
+        <span class="extra-ar" lang="ar">المصحف</span>
+      </a>
+      <a class="extra" href="https://almeldawy.github.io/zakat/">
+        <span class="extra-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg>
+        </span>
+        <span class="extra-text">
+          <b>Calcul de la zakât</b>
+          <small>Épargne, or, commerce, bétail, récoltes et zakât al-Fitr, même hors connexion.</small>
+        </span>
+        <span class="extra-ar" lang="ar">حساب الزكاة</span>
+      </a>
+      <a class="extra" href="https://almeldawy.github.io/mawaarith/">
+        <span class="extra-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M8 20h8M5 7h14"/><path d="M5 7l-3 7h6zM19 7l-3 7h6z"/></svg>
+        </span>
+        <span class="extra-text">
+          <b>Calcul de l'héritage</b>
+          <small>Les parts de chaque héritier selon Al-Moulakhkhas Al-Fiqhi, même hors connexion.</small>
+        </span>
+        <span class="extra-ar" lang="ar">المواريث</span>
+      </a>
+      <a class="extra" href="https://almeldawy.github.io/Guide-Mecque-Medine/">
+        <span class="extra-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7-2.5L19 9v9l-7 2.5L5 18z"/><path d="M5 11.5l7 2.5 7-2.5"/><path d="M12 14v6.5"/><path d="M17.5 2.5a2.5 2.5 0 1 0 2 3.5 3 3 0 0 1-2-3.5z"/></svg>
+        </span>
+        <span class="extra-text">
+          <b>Guide de La Mecque et Médine</b>
+          <small>Les curiosités des deux villes saintes : histoire, cartes, parcours et chronologie.</small>
+        </span>
+        <span class="extra-ar" lang="ar">مكة والمدينة</span>
+      </a>
+    </div>
+  </section>
+  
+  <section class="zipsec" id="zipCard" aria-label="Tout télécharger">
+    <!-- Carte « Toute la bibliothèque hors ligne » : le ZIP est refait automatiquement
+         (.github/workflows/zip-hors-ligne.yml) ; rien à modifier ici quand on ajoute un livre. -->
+    <div class="zipcard">
+      <span class="zip-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 6h-8l-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zm-2 6h-2v2h2v2h-2v2h-2v-2h2v-2h-2v-2h2v-2h-2V8h2v2h2v2z"/></svg></span>
+      <div class="zip-txt">
+        <h2 id="zipTitle">Toute la bibliothèque hors ligne</h2>
+        <p>Les <b data-zip-books></b> livres et les outils réunis dans un seul fichier ZIP, à lire sur ordinateur sans connexion.</p>
+        <p class="zip-meta" data-zip-meta>Fichier ZIP · Windows, Mac et Linux</p>
+      </div>
+      <button class="zip-btn" type="button" data-zip-open><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP</button>
+    </div>
+    <div class="zipcard">
+      <span class="zip-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.5 11.5 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg></span>
+      <div class="zip-txt">
+        <h2 id="apkTitle">Toutes les applications Android</h2>
+        <p>Toutes les applications de l'APK Store (livres et outils) réunies dans un seul fichier ZIP, à installer sur un téléphone ou à garder de côté.</p>
+        <p class="zip-meta" data-apk-meta>Fichier ZIP · fichiers APK pour Android</p>
+      </div>
+      <button class="zip-btn" type="button" data-zip-open="apk"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP des APK</button>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bouton flottant « remonter en haut » (apparaît en défilant) -->
+<button type="button" class="fab-top" id="fabTop" aria-label="Remonter en haut de la page">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 12l1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8-8 8z"/></svg>
+</button>
+
+<footer>
+  <div class="wrap">
+    <div class="mab-wrap"><svg class="mab" viewBox="0 0 60 96" aria-hidden="true"><defs><linearGradient id="mg" x1="0" x2="1"><stop offset="0" stop-color="#a87422"/><stop offset=".5" stop-color="#f1cd73"/><stop offset="1" stop-color="#b8862e"/></linearGradient></defs><g class="smoke" fill="none" stroke-linecap="round"><path d="M30 34c-6-6 6-10 0-17s4-10 0-15"/><path d="M27 34c-5-6 5-9 0-15"/><path d="M33 34c5-6-5-10 0-16"/></g><path d="M10 36h40l-5 8H15z" fill="url(#mg)"/><ellipse cx="30" cy="36" rx="20" ry="3" fill="#f1cd73"/><path d="M15 44h30l-3 30H18z" fill="#6b3a1e"/><path d="M15 44h30l-3 30H18z" fill="none" stroke="url(#mg)" stroke-width="2"/><path d="M22 50l4 8-4 8zM38 50l-4 8 4 8zM30 52l3 6-3 6-3-6z" fill="url(#mg)"/><path d="M16 74h28l5 10H11z" fill="url(#mg)"/><rect x="8" y="84" width="44" height="6" rx="2" fill="url(#mg)"/></svg></div>
+    <div class="foot-name">Salafi<em>thèque</em></div>
+    <div class="ar">وما توفيقي إلا بالله</div>
+    <p>Traductions rapprochées du sens — que tout bien vienne d'Allah, et toute erreur de nous-mêmes.</p>
+  </div>
+</footer>
+
+<!-- Fenêtre de téléchargement du ZIP hors ligne (le téléchargement ne part que d'ici) -->
+<!-- Fenêtre de téléchargement du ZIP de tous les APK (le téléchargement ne part que d'ici) -->
+<dialog class="zipdlg" id="apkDlg" aria-labelledby="apkDlgT">
+  <div class="zipdlg-in">
+    <button class="zipdlg-x" type="button" data-zip-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h2 id="apkDlgT">Toutes les applications Android en un ZIP</h2>
+    <p class="zip-meta" data-apk-meta>Fichier ZIP · fichiers APK pour Android</p>
+    <ol class="zip-steps">
+      <li><span><b>Téléchargez</b> le fichier ZIP avec le bouton ci-dessous.</span></li>
+      <li><span><b>Décompressez-le</b> : sur le téléphone avec l'appli « Fichiers », ou sur l'ordinateur avant de copier les fichiers <code>.apk</code> sur le téléphone.</span></li>
+      <li><span><b>Touchez l'APK</b> de l'application voulue, puis « Installer ». Si Android le demande, autorisez l'installation d'applis inconnues pour l'appli « Fichiers ».</span></li>
+    </ol>
+    <p class="zip-note">Les applications sont rangées par catégorie, les outils dans le dernier dossier. Le fichier est remis à jour automatiquement chaque nuit. Pour une seule application, passez plutôt par sa fiche dans l'APK Store.</p>
+    <div class="zip-actions">
+      <button class="zip-text" type="button" data-zip-close>Fermer</button>
+      <a class="zip-dl" href="https://github.com/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/download/hors-ligne/Applications-Android-APK.zip" download><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP des APK</a>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="zipdlg" id="zipDlg" aria-labelledby="zipDlgT">
+  <div class="zipdlg-in">
+    <button class="zipdlg-x" type="button" data-zip-close aria-label="Fermer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <h2 id="zipDlgT">Lire toute la bibliothèque hors ligne</h2>
+    <p class="zip-meta" data-zip-meta>Fichier ZIP · Windows, Mac et Linux</p>
+    <ol class="zip-steps">
+      <li><span><b>Téléchargez</b> le fichier ZIP avec le bouton ci-dessous.</span></li>
+      <li><span><b>Décompressez-le</b> : sous Windows, clic droit sur le fichier puis « Extraire tout… » ; sur Mac, double-clic.</span></li>
+      <li><span><b>Ouvrez <code>Ouvrir la bibliothèque.html</code></b> dans le dossier obtenu : un clic sur un livre l'ouvre, sans Internet.</span></li>
+    </ol>
+    <p class="zip-note">Les livres sont rangés par catégorie et les outils dans le dernier dossier. Le fichier est remis à jour automatiquement à chaque nouveau livre et chaque nuit. Sur un téléphone Android, les applications de l'APK Store sont plus pratiques.</p>
+    <div class="zip-actions">
+      <button class="zip-text" type="button" data-zip-close>Fermer</button>
+      <a class="zip-dl" href="https://github.com/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/download/hors-ligne/Bibliotheque-hors-ligne.zip" download><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>Télécharger le ZIP</a>
+    </div>
+  </div>
+</dialog>
+
+<script>
+/* =====================================================================
+   📚 LISTE DES LIVRES — mode d'emploi
+   ---------------------------------------------------------------------
+   ✅ MARQUER UN LIVRE COMME « DISPONIBLE HORS RÉSEAU »
+      Quand vous avez mis en ligne la version hors réseau d'un livre
+      (lecture sans internet, installable, marque-pages conservés) :
+        1. Cherchez le livre ci-dessous (Ctrl+F sur son adresse ou son id).
+        2. Ajoutez la ligne suivante juste sous sa ligne  id:"…",
+               offline:true,
+        3. Enregistrez et mettez le fichier en ligne. C'est tout :
+           - la carte du livre affiche le bandeau « Hors réseau » ;
+           - le compteur et la barre du bandeau du haut se mettent à jour.
+      Pour retirer la mention : supprimez la ligne  offline:true,
+      (ou mettez  offline:false, ).
+
+   ➕ AJOUTER UN NOUVEAU LIVRE
+      Copiez un bloc { … }, de la ligne  {  à la ligne  },  et modifiez :
+        id       → identifiant court et unique, sans espace (ex. "jami")
+        added    → date de mise en ligne "AAAA-MM-JJ" (badge « Nouveau » 10 jours)
+        offline  → true si la version hors réseau est déjà en ligne
+        cat      → "aqida", "metho", "fiqh", "hadith", "dua" ou "sirah"
+        catLabel → (facultatif) étiquette personnalisée, ex. "Fiqh · Fatwas"
+        ar / fr  → titre arabe / titre français
+        author   → "Cheikh …" (ce qui suit « — » n'est pas compté comme auteur)
+        desc     → courte présentation
+        url      → adresse du site ("" = carte « Bientôt en ligne »)
+        color    → couleur de la tranche, ex. "#2f4a6b"
+      Les compteurs, les filtres et la liste des auteurs se mettent à jour
+      tout seuls. Pour un nouvel auteur, ajoutez aussi son nom arabe et ses
+      initiales dans AUTHOR_INFO (plus bas dans ce script).
+   ===================================================================== */
+const BOOKS = [
+  {
+    id:"annulatifs",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-09", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"شرح نواقض الأسلام",
+    fr:"Explication des Annulatifs de l'Islam",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Commentaire par Cheikh Sâlih Al-Fawzân de l'Épître concise énumérant les dix grands annulatifs qui font sortir l'individu de l'Islam, indispensable pour préserver sa foi.",
+    url:"https://almeldawy.github.io/Les-annulatifs-de-l-Islam/",
+    color:"#4a2e5b"
+  },
+  {
+    id:"subul",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-24", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"سبل السلام شرح نواقض الإسلام",
+    fr:"Les chemins de la paix : explication des annulatifs de l'islam",
+    author:"Cheikh ʿAbd al-ʿAzîz Ibn Bâz — recueil de Muhammad ibn Nâsir Al-Fuhayrî",
+    desc:"Commentaire par Cheikh Ibn Bâz de l'épître de Cheikh Muhammad ibn ʿAbd al-Wahhâb sur les dix annulatifs de l'islam : association, sorcellerie, alliance avec les mécréants, empêchements au takfîr…",
+    url:"https://almeldawy.github.io/Les-chemins-de-la-paix-Explication-des-annulatifs-de-l-islam/",
+    color:"#3a2f5e"
+  },
+  {
+    id:"tawhid",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-04", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"إعانة المستفيد بشرح كتاب التوحيد",
+    fr:"Iʿânat al-Mustafîd bi-charh Kitâb at-Tawhîd",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Commentaire du Kitâb at-Tawhîd de Cheikh Muhammad ibn ʿAbd al-Wahhâb : l'unicité d'Allah, ses mérites et ce qui la contredit, chapitre par chapitre.",
+    url:"https://almeldawy.github.io/I3anat-al-Mustafid-bi-charh-Kitab-at-Tawhid/",
+    color:"#0f3d47"
+  },
+  {
+    id:"jami",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-12-04", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    catLabel:"ʿAqîda · Questions-réponses",
+    ar:"الجامع الفريد للأسئلة والأجوبة على كتاب التوحيد",
+    fr:"Le recueil incomparable de questions et réponses sur le Livre du Tawhîd",
+    author:"Cheikh ʿAbd Allâh ibn Jâr Allâh Âl Jâr Allâh",
+    desc:"Le Kitâb at-Tawhîd en questions et réponses, en 67 chapitres : l'unicité d'Allah, le chirk et ses formes, les Noms et Attributs, suivis d'une biographie de l'auteur.",
+    url:"https://almeldawy.github.io/Al-Jami-al-farid/",
+    color:"#1f4e5a"
+  },
+  {
+    id:"irchad",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-04", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"الإرشاد إلى صحيح الاعتقاد",
+    fr:"Al-Irchâd ilâ sahîh al-iʿtiqâd",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Guide vers la croyance authentique : le tawhîd et ses catégories, les piliers de la foi et la réfutation des gens du chirk.",
+    url:"https://almeldawy.github.io/Al-Irchad-ila-sahih-al-itiqad/",
+    color:"#1f5a4a"
+  },
+  {
+    id:"usul",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-09", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"من أصول عقيدة أهل السنة والجماعة",
+    fr:"Des fondements de la croyance d'Ahl as-Sunna wal-Jamâʿa",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Exposé des fondements de la croyance d'Ahl as-Sunna wal-Jamâʿa, appuyé sur les preuves du Coran et de la Sounnah.",
+    url:"https://almeldawy.github.io/Les-Fondements-de-la-croyance-d-Ahl-as-Sunna-wal-Jam-a/",
+    color:"#2a4a5e"
+  },
+  {
+    id:"usul3",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-17", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"شرح الأصول الثلاثة",
+    fr:"Explication des Trois fondements",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Commentaire des Trois fondements de Cheikh Muhammad ibn ʿAbd al-Wahhâb : connaître son Seigneur, sa religion et son Prophète ﷺ.",
+    url:"https://almeldawy.github.io/charh-al-usul-ath-thalatha/",
+    color:"#24485a"
+  },
+  {
+    id:"takfir",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-04", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"قضية التكفير بين أهل السنة وفرق الضلال",
+    fr:"La question du takfîr",
+    author:"Cheikh Saʿîd ibn Wahf Al-Qahtânî",
+    desc:"La question du takfîr entre Ahl as-Sunna et les sectes égarées : ses règles, ses conditions et ses empêchements.",
+    url:"https://almeldawy.github.io/La-question-du-takfir/",
+    color:"#5b2e3a"
+  },
+  {
+    id:"mawrid",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-09", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"metho",
+    ar:"المورد العذب الزلال فيما انتقد على بعض المناهج الدعوية من العقائد والأعمال",
+    fr:"La source douce et limpide",
+    author:"Cheikh Ahmad ibn Yahyâ An-Najmî",
+    desc:"Sur ce qui a été critiqué dans certaines méthodes de prédication en matière de croyances et d'actes.",
+    url:"https://almeldawy.github.io/La-source-douce-et-limpide/",
+    color:"#2f4f3a"
+  },
+  {
+    id:"maalim",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-09", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"metho",
+    ar:"معالم منهج أهل السنة والجماعة",
+    fr:"Les repères du manhaj d'Ahl as-Sunna wal-Jamâʿa",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Les grands repères de la voie d'Ahl as-Sunna wal-Jamâʿa dans la croyance, la prédication et le comportement.",
+    url:"https://almeldawy.github.io/Les-reperes-du-manhaj-d-Ahl-as-Sunna-wal-Jama3a/",
+    color:"#4b5a2f"
+  },
+  {
+    id:"rasail",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-10", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"metho",
+    catLabel:"Méthodologie · Épîtres",
+    ar:"مجموعة رسائل دعوية ومنهجية",
+    fr:"Recueil d'épîtres sur la prédication et la méthodologie",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Dix-huit épîtres et conférences sur la prédication et la méthodologie, la plupart suivies des questions de l'assistance et des réponses du cheikh.",
+    url:"https://almeldawy.github.io/Recueil-d-epitres-sur-la-predication-et-la-methodologie/",
+    color:"#6b3f2a"
+  },
+  {
+    id:"ajwiba",
+     offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-11", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"metho",
+    catLabel:"Méthodologie · Questions-réponses",
+    ar:"الأجوبة المفيدة عن أسئلة المناهج الجديدة",
+    fr:"Les réponses profitables aux questions sur les nouvelles méthodologies (manâhij)",
+    author:"Cheikh Sâlih Al-Fawzân — recueil de Jamâl ibn Furayhân al-Hârithî",
+    desc:"Réponses du cheikh à 116 questions sur les nouvelles méthodologies : prédication, conseil aux gouvernants, critique des innovateurs, priorité de la croyance et groupes contemporains.",
+    url:"https://almeldawy.github.io/Al-ajwiba-al-mufida/",
+    color:"#2f4a6b"
+  },
+  {
+    id:"dirasat",
+     offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-14", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"metho",
+    ar:"دراسات في المنهج",
+    fr:"Études sur le manhaj",
+    author:"Cheikh Sulaymân ibn Salîmillâh Ar-Ruhaylî",
+    desc:"Le manhaj salafî, son obligation et ses fondements, puis l'examen des figures et des groupes contemporains qui s'en sont écartés, avec une séance de questions-réponses.",
+    url:"https://almeldawy.github.io/Etudes-sur-le-manhaj/",
+    color:"#3f5b4f"
+  },
+  {
+    id:"hijab",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-04", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"fiqh",
+    catLabel:"Fiqh · Épîtres",
+    ar:"الحجاب والسفور في الكتاب والسنة",
+    fr:"Le Hijâb et le Dévoilement dans le Livre et la Sounnah",
+    author:"Cheikh ʿAbd al-ʿAzîz Ibn Bâz",
+    desc:"Les preuves du Coran et de la Sounnah concernant le hijâb, accompagnées d'un recueil d'épîtres sur le sujet.",
+    url:"https://almeldawy.github.io/Le-hijab-et-le-devoilement-dans-le-Livre-et-la-Sounnah/",
+    color:"#3c3f6b"
+  },
+  {
+    id:"moulakhkhas",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-04", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"fiqh",
+    ar:"الملخص الفقهي",
+    fr:"Al-Moulakhkhas Al-Fiqhi",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Résumé de jurisprudence islamique couvrant les adorations, les transactions, l'héritage et les autres livres du fiqh.",
+    url:"https://almeldawy.github.io/Al-Moulakhkhas-Al-Fiqhi/",
+    color:"#8a5a12"
+  },
+  {
+    id:"salat",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-04", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"fiqh",
+    ar:"فضائل الصلاة وحكم وعقوبة تاركها",
+    fr:"Les mérites de la prière, le jugement de celui qui la délaisse et la punition qui l'attend",
+    author:"Cheikh Sâlih Al-Fawzân — commentaire de Cheikh Ibn Bâz",
+    desc:"Les mérites de la prière, le jugement de celui qui la délaisse et la punition qui l'attend.",
+    url:"https://almeldawy.github.io/fadaail_As-Salat/",
+    color:"#246070"
+  },
+  {
+    id:"liha",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-09", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"fiqh",
+    catLabel:"Fiqh · Fatwas",
+    ar:"تحريم حلق اللحى",
+    fr:"L'interdiction de raser la barbe",
+    author:"Cheikh ʿAbd ar-Rahmân ibn Qâsim — suivi de fatwas d'Âl ach-Cheikh, d'Ibn Bâz et du Comité permanent",
+    desc:"Les preuves de l'interdiction de raser la barbe et de l'obligation de la laisser pousser, suivies des fatwas des savants sur la question.",
+    url:"https://almeldawy.github.io/L-interdiction-de-raser-la-barbe/",
+    color:"#3d5a2a"
+  },
+  {
+    id:"ramadan",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-10", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"fiqh",
+    catLabel:"Fiqh · Ramadân",
+    ar:"مجالس شهر رمضان المبارك",
+    fr:"Les séances du mois béni de Ramadân",
+    author:"Cheikh Sâlih Al-Fawzân — suivi d'« Ithâf Ahl al-Îmân bi-Durûs Chahr Ramadân »",
+    desc:"Séances consacrées au mois de Ramadân : ses mérites, les règles du jeûne et des actes d'adoration qui s'y rattachent.",
+    url:"https://almeldawy.github.io/Les-seances-du-mois-beni-de-Ramadan/",
+    color:"#5a3d6b"
+  },
+  {
+    id:"atima",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-04", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"fiqh",
+    ar:"الأطعمة وأحكام الصيد والذبائح",
+    fr:"Les aliments et les règles de la chasse et des bêtes abattues",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Ce qui est licite et illicite parmi les aliments, et les règles de la chasse et de l'abattage selon la Charîʿa.",
+    url:"https://almeldawy.github.io/Les-aliments-et-les-regles-de-la-chasse-et-des-betes-abattues/",
+    color:"#6b4a2b"
+  }
+  ,{
+    id:"arbaine",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-12", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"hadith",
+    ar:"المنحة الربانية في شرح الأربعين النووية",
+    fr:"Le don du Seigneur : commentaire des Quarante hadiths d'An-Nawawî",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Commentaire, hadith par hadith, des Quarante hadiths de l'imam Yahyâ ibn Charaf An-Nawawî, précédé des introductions de l'éditeur, du commentateur et de l'imam An-Nawawî.",
+    url:"https://almeldawy.github.io/Commentaire-des-Quarante-hadiths-de-l-imam-An-Nawawi/",
+    color:"#1d4f4f"
+  }
+  ,{
+    id:"hisn",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-17", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"dua",
+    ar:"حصن المسلم من أذكار الكتاب والسنة",
+    fr:"La Forteresse du musulman",
+    author:"Cheikh Saʿîd ibn Wahf Al-Qahtânî",
+    desc:"Les invocations et les évocations du Coran et de la Sounnah pour les situations de la vie quotidienne, données en arabe puis traduites.",
+    url:"https://almeldawy.github.io/La-Forteresse-du-musulman/",
+    color:"#2d5a3d"
+  }
+  ,{
+    id:"rawda",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-11-17", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"sirah",
+    ar:"روضة الأنوار في سيرة النبي المختار",
+    fr:"Le jardin des lumières sur la biographie du Prophète élu ﷺ",
+    author:"Cheikh Safî ar-Rahmân Al-Mubârakfûrî",
+    desc:"La biographie du Prophète ﷺ, de sa naissance à sa mort, retracée à partir des sources authentiques.",
+    url:"https://almeldawy.github.io/Le-jardin-des-lumieres-sur-la-biographie-du-Prophete/",
+    color:"#7a4e1d"
+  }
+  ,{
+    id:"fath",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-12-19", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"فتح المجيد شرح كتاب التوحيد",
+    fr:"Fath al-Majîd : commentaire du Livre du Tawhîd",
+    author:"Cheikh ʿAbd ar-Rahmân ibn Hasan Âl ach-Cheikh",
+    desc:"Le commentaire classique du Kitâb at-Tawhîd de Cheikh Muhammad ibn ʿAbd al-Wahhâb, par son petit-fils : 67 chapitres, versets et hadiths en arabe puis traduits.",
+    url:"https://almeldawy.github.io/Fath-al-Majid/",
+    color:"#5a1f1f"
+  }
+  ,{
+    id:"fiqh-muyassar",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-12-21", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"fiqh",
+    catLabel:"Fiqh · Manuel",
+    ar:"الفقه الميسر في ضوء الكتاب والسنة",
+    fr:"Le fiqh facilité à la lumière du Livre et de la Sunna",
+    author:"Un groupe de savants (Complexe du Roi Fahd, Médine)",
+    desc:"Manuel complet de fiqh en 14 livres — de la purification à la justice et aux témoignages —, avec les versets et les hadiths en arabe puis traduits.",
+    url:"https://almeldawy.github.io/al-Fiqh-al-Muyassar/",
+    color:"#17402f"
+  }
+  ,{
+    id:"asbab-mahabba",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-12-26", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    catLabel:"ʿAqîda · Conférence",
+    ar:"من أسباب محبة الله للعبد",
+    fr:"Parmi les causes de l'amour d'Allah pour le serviteur",
+    author:"Cheikh ʿUbayd ibn ʿAbd Allâh Al-Jâbirî",
+    desc:"Une conférence du Cheikh ʿUbayd Al-Jâbirî sur trois causes de l’amour d’Allah : préserver les obligations et multiplier les œuvres surérogatoires, respecter le pacte, et se repentir, avec les sept conditions du repentir.",
+    url:"https://almeldawy.github.io/Min-Asbab-Mahabbat-Allah/",
+    color:"#4a2140"
+  }
+  ,{
+    id:"masail-jahiliyya",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-12-26", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"شرح مسائل الجاهلية",
+    fr:"Explication des questions de la Jâhiliyya",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Le commentaire de Cheikh Sâlih Al-Fawzân sur l'épître de Cheikh Muhammad ibn ʿAbd al-Wahhâb : les 128 questions dans lesquelles le Prophète ﷺ s’est opposé aux gens de la Jâhiliyya, le texte de base puis l’explication du Cheikh.",
+    url:"https://almeldawy.github.io/Charh-Masail-al-Jahiliyya/",
+    color:"#123f4a"
+  }
+  ,{
+    id:"durus-nawaqid",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-12-26", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"دروس في شرح نواقض الإسلام",
+    fr:"Leçons sur les annulatifs de l'islam",
+    author:"Cheikh Sâlih Al-Fawzân",
+    desc:"Douze leçons de Cheikh Sâlih Al-Fawzân sur les dix annulatifs de l'islam de Cheikh Muhammad ibn ʿAbd al-Wahhâb : le texte de base, l’explication du Cheikh, puis les questions et réponses de chaque leçon.",
+    url:"https://almeldawy.github.io/Durus-fi-Charh-Nawaqid-al-Islam/",
+    color:"#1f4a3a"
+  }
+  ,{
+    id:"charh-thalathat-ibn-ibrahim",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-12-24", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    ar:"شرح ثلاثة الأصول",
+    fr:"Charh Thalâthat al-Usûl : commentaire des trois fondements",
+    author:"Cheikh Muhammad ibn Ibrâhîm Âl ach-Cheikh",
+    desc:"Le commentaire des Trois fondements de Cheikh Muhammad ibn ʿAbd al-Wahhâb : le texte de base en arabe vocalisé puis traduit, suivi de l’explication du Cheikh.",
+    url:"https://almeldawy.github.io/Charh-Thalathat-al-Usul/",
+    color:"#1c2f55"
+  }
+  ,{
+    id:"usul-al-iman",
+    offline:true, // ✅ version hors réseau en ligne
+    added:"2026-12-22", // date de mise en ligne (AAAA-MM-JJ)
+    cat:"aqida",
+    catLabel:"ʿAqîda · Manuel",
+    ar:"أصول الإيمان في ضوء الكتاب والسنة",
+    fr:"Les fondements de la foi à la lumière du Livre et de la Sunna",
+    author:"Un groupe de savants (Complexe du Roi Fahd, Médine)",
+    desc:"Un exposé de la croyance selon les six piliers de la foi : le tawhîd et ses trois catégories, les anges, les livres, les messagers, le Jour dernier et le destin, puis l'alliance et le désaveu, les Compagnons et l'attachement à la Sunna.",
+    url:"https://almeldawy.github.io/Usul-al-Iman/",
+    color:"#1c3557"
+  }
+];
+
+const LABELS = {aqida:"ʿAqîda", metho:"Méthodologie", fiqh:"Fiqh", hadith:"Hadith", dua:"Invocations", sirah:"Sîrah"};
+const grid = document.getElementById("grid");
+const empty = document.getElementById("empty");
+const q = document.getElementById("q");
+let filter = "all";
+let authorSel = null;
+/* Bande « Hors réseau » affichée sur les livres marqués offline:true */
+/* Puces « hors réseau » affichées sur les livres marqués offline:true */
+const OFF_ICON = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM10 17l-3.5-3.5 1.41-1.41L10 14.17 15.18 9l1.41 1.41L10 17z"/></svg>';
+const OFF_STRIP = `
+  <ul class="off-feats" aria-label="Version hors réseau disponible">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20v4H6.5A2.5 2.5 0 0 1 4 18.5"/></svg>Lecture hors réseau</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Installable sur l'écran d'accueil</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>Marque-pages conservés</li>
+  </ul>`;
+/* Badge « Nouveau » : livres mis en ligne depuis moins de NEW_DAYS jours */
+const NEW_DAYS = 10;
+const parseDay = d => { const [y,m,j] = (d||"").split("-").map(Number); return y ? new Date(y,m-1,j) : null; };
+const fmtDay = d => d.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
+const isNew = b => { const d = parseDay(b.added); return !!d && (Date.now()-d.getTime())/864e5 < NEW_DAYS; };
+/* Auteur principal = partie avant « — » (on ignore « commentaire de… », « recueil de… ») */
+const mainAuthor = b => b.author.split(" — ")[0].trim();
+const AUTHOR_INFO = {
+  "Cheikh Sâlih Al-Fawzân":{ar:"صالح بن فوزان الفوزان",ini:"SF"},
+  "Cheikh Saʿîd ibn Wahf Al-Qahtânî":{ar:"سعيد بن علي بن وهف القحطاني",ini:"SQ"},
+  "Cheikh Ahmad ibn Yahyâ An-Najmî":{ar:"أحمد بن يحيى النجمي",ini:"AN"},
+  "Cheikh Sulaymân ibn Salîmillâh Ar-Ruhaylî":{ar:"سليمان بن سليم الله الرحيلي",ini:"SR"},
+  "Cheikh ʿAbd al-ʿAzîz Ibn Bâz":{ar:"عبد العزيز بن عبد الله بن باز",ini:"IB"},
+  "Cheikh ʿAbd ar-Rahmân ibn Qâsim":{ar:"عبد الرحمن بن محمد بن قاسم",ini:"IQ"},
+  "Cheikh Safî ar-Rahmân Al-Mubârakfûrî":{ar:"صفي الرحمن المباركفوري",ini:"SM"},
+  "Cheikh ʿAbd Allâh ibn Jâr Allâh Âl Jâr Allâh":{ar:"عبد الله بن جار الله آل جار الله",ini:"JA"},
+  "Cheikh ʿAbd ar-Rahmân ibn Hasan Âl ach-Cheikh":{ar:"عبد الرحمن بن حسن آل الشيخ",ini:"AH"},
+  "Cheikh ʿUbayd ibn ʿAbd Allâh Al-Jâbirî":{ar:"عبيد بن عبد الله الجابري",ini:"UJ"}
+};
+
+/* --- Stockage sécurisé --- */
+function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
+
+/* --- Normalisation pour la recherche (accents, ʿ, ') --- */
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[ʿʾ'’\-]/g,"").toLowerCase();
+
+const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+function render(){
+  const term = norm(q.value.trim());
+  const last = store("biblio-last");
+  let shown = 0;
+  grid.innerHTML = "";
+  BOOKS.forEach(b=>{
+    const cats = b.cat.split(" ");
+    if(filter!=="all" && !cats.includes(filter)) return;
+    if(authorSel && mainAuthor(b)!==authorSel) return;
+    const hay = norm([b.fr,b.author,b.desc].join(" ")) + " " + b.ar;
+    if(term && !hay.includes(term) && !b.ar.includes(q.value.trim())) return;
+    shown++;
+    const soon = !b.url;
+    const a = document.createElement(soon ? "div" : "a");
+    a.className = (soon ? "book soon" : "book") + (isNew(b) ? " is-new" : "") + (b.offline ? " is-offline" : "");
+    if(!soon) a.href = b.url;
+    a.style.setProperty("--spine", b.color);
+    a.innerHTML = `
+      ${soon ? '<span class="last-badge soon-badge">Bientôt en ligne</span>' : (last===b.id ? '<span class="last-badge">Dernière lecture</span>' : '')}
+      <div class="cover" aria-hidden="true"><span class="cover-ar">${b.ar}</span></div>
+      <div class="book-body">
+        <div class="tagline">
+          <span class="tag">${b.catLabel || LABELS[cats[0]]}</span>
+          ${isNew(b) ? '<span class="new-badge">Nouveau</span>' : ''}
+          ${b.offline ? `<span class="off-badge">${OFF_ICON}Hors réseau</span>` : ''}
+        </div>
+        <h2 class="fr-title">${b.fr}</h2>
+        <div class="author">${b.author}</div>
+        <p class="desc">${b.desc}</p>
+        ${b.offline ? OFF_STRIP : ''}
+        <div class="book-foot">
+          ${soon ? '<span class="open open-soon">Lien bientôt disponible</span>' : `<span class="open">Ouvrir ${arrow}</span>`}
+          ${parseDay(b.added) ? `<span class="book-date">Mis en ligne le ${fmtDay(parseDay(b.added))}</span>` : ''}
+        </div>
+      </div>`;
+    if(!soon) a.addEventListener("click",()=>store("biblio-last",b.id));
+    grid.appendChild(a);
+  });
+  empty.style.display = shown ? "none" : "block";
+  /* nombre de livres affichés dans l'en-tête de la liste */
+  const lc = document.getElementById("listCount");
+  if(lc) lc.textContent = shown + (shown>1 ? " livres" : " livre");
+}
+
+/* --- Filtres --- */
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));
+  c.classList.add("active");
+  filter = c.dataset.f;
+  render();
+}));
+q.addEventListener("input",render);
+
+/* --- Liste des auteurs --- */
+(function(){
+  const box = document.getElementById("authorsGrid");
+  const bar = document.getElementById("authorFilter");
+  const barName = document.getElementById("authorFilterName");
+  const groups = {};
+  BOOKS.forEach(b=>{ const n = mainAuthor(b); (groups[n] = groups[n] || []).push(b); });
+  const names = Object.keys(groups).sort((a,b)=>groups[b].length-groups[a].length || a.localeCompare(b,"fr"));
+  const cards = [];
+  names.forEach(n=>{
+    const list = groups[n];
+    const info = AUTHOR_INFO[n] || {};
+    const short = n.replace(/^Cheikh\s+/,"");
+    const ini = info.ini || short.split(/\s+/).filter(w=>/^[A-ZÀ-ÿʿ]/.test(w)).map(w=>w.replace("ʿ","")[0]).slice(0,2).join("");
+    const cats = [...new Set(list.map(b=>LABELS[b.cat.split(" ")[0]]))];
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "author-card";
+    btn.setAttribute("aria-pressed","false");
+    btn.innerHTML = `
+      <span class="author-medal" aria-hidden="true">${ini}</span>
+      <span class="author-info">
+        <span class="author-name" style="display:block">${short}</span>
+        ${info.ar ? `<span class="author-ar" lang="ar" style="display:block">${info.ar}</span>` : ""}
+        <span class="author-meta">
+          <span class="count">${list.length} livre${list.length>1?"s":""}</span>
+          ${cats.map(c=>`<span>${c}</span>`).join("")}
+        </span>
+      </span>`;
+    btn.addEventListener("click",()=>{
+      authorSel = (authorSel===n) ? null : n;
+      update();
+      if(authorSel) document.getElementById("authorFilter").scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    btn._name = n;
+    cards.push(btn);
+    box.appendChild(btn);
+  });
+  function update(){
+    cards.forEach(c=>{ const on = c._name===authorSel; c.classList.toggle("active",on); c.setAttribute("aria-pressed",on); });
+    bar.hidden = !authorSel;
+    barName.textContent = authorSel ? authorSel.replace(/^Cheikh\s+/,"") : "";
+    render();
+  }
+  document.getElementById("authorFilterClear").addEventListener("click",()=>{ authorSel = null; update(); });
+})();
+
+/* --- Statistiques --- */
+document.getElementById("statBooks").textContent = BOOKS.length;
+document.getElementById("statAqida").textContent = BOOKS.filter(b=>b.cat==="aqida").length;
+document.getElementById("statMetho").textContent = BOOKS.filter(b=>b.cat==="metho").length;
+document.getElementById("statHadith").textContent = BOOKS.filter(b=>b.cat==="hadith").length;
+document.getElementById("statDua").textContent = BOOKS.filter(b=>b.cat==="dua").length;
+document.getElementById("statSirah").textContent = BOOKS.filter(b=>b.cat==="sirah").length;
+document.getElementById("statFiqh").textContent = BOOKS.filter(b=>b.cat.includes("fiqh")).length;
+
+/* --- Reprise de lecture --- */
+(function(){
+  const last = store("biblio-last");
+  const b = BOOKS.find(x=>x.id===last);
+  if(!b || store("biblio-resume-hidden")===last) return;
+  const box = document.getElementById("resume");
+  const link = document.getElementById("resumeLink");
+  link.textContent = b.fr; link.href = b.url;
+  box.classList.add("show");
+  document.getElementById("resumeClose").onclick = ()=>{box.classList.remove("show");store("biblio-resume-hidden",last)};
+})();
+
+/* --- Thème : suit l'appareil, bouton pour basculer --- */
+(function(){
+  const root = document.documentElement;
+  const saved = store("biblio-theme");
+  if(saved) root.dataset.theme = saved;
+  document.getElementById("themeBtn").addEventListener("click",()=>{
+    const isDark = root.dataset.theme ? root.dataset.theme==="dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = isDark ? "light" : "dark";
+    store("biblio-theme", root.dataset.theme);
+  });
+})();
+
+render();
+
+
+/* --- Mise en avant Al-Mushaf : carrousel + guide d'installation --- */
+(function(){
+  const box = document.getElementById("mushaf");
+  if(!box) return;
+  const shots = [...box.querySelectorAll(".mp-shot")];
+  const dots  = [...box.querySelectorAll(".mp-dots button")];
+  const feats = [...box.querySelectorAll(".mp-feat")];
+  let cur = 0, timer = null;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function show(i){
+    cur = (i + shots.length) % shots.length;
+    [shots,dots,feats].forEach(list => list.forEach((el,j) => el.classList.toggle("on", j===cur)));
+    dots.forEach((d,j) => d.setAttribute("aria-selected", j===cur));
+  }
+  function play(){ if(reduce) return; stop(); timer = setInterval(()=>show(cur+1), 4000); }
+  function stop(){ clearInterval(timer); timer = null; }
+  dots.forEach((d,i) => d.addEventListener("click", ()=>{ show(i); play(); }));
+  feats.forEach((f,i) => {
+    f.addEventListener("click", ()=>{ show(i); play(); });
+    f.addEventListener("mouseenter", ()=>{ show(i); stop(); });
+    f.addEventListener("mouseleave", play);
+    f.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); show(i); play(); } });
+  });
+  /* défile seulement quand l'encart est visible */
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : stop()), {threshold:.3}).observe(box);
+  } else play();
+
+  /* guide d'installation : onglet choisi selon l'appareil */
+  const btn = document.getElementById("mpInstallBtn");
+  const panel = document.getElementById("mpInstall");
+  const tabs = [...box.querySelectorAll(".mp-tab")], panes = [...box.querySelectorAll(".mp-pane")];
+  function os(o){ tabs.forEach(t=>{ const on=t.dataset.os===o; t.classList.toggle("on",on); t.setAttribute("aria-selected",on); }); panes.forEach(p=>p.classList.toggle("on", p.dataset.os===o)); }
+  const ua = navigator.userAgent;
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  os(isIOS ? "ios" : /Android/i.test(ua) ? "android" : "pc");
+  tabs.forEach(t => t.addEventListener("click", ()=>os(t.dataset.os)));
+  btn.addEventListener("click", ()=>{
+    const open = !panel.classList.contains("open");
+    panel.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+    if(open) setTimeout(()=>panel.scrollIntoView({behavior:"smooth", block:"nearest"}), 250);
+  });
+})();
+
+/* --- Bandeau hors réseau : masquable (mémorisé sur l'appareil) --- */
+(function(){
+  const KEY = "biblio-offline-banner-v2"; // changer v2 → v3 pour le réafficher à tout le monde
+  const box = document.getElementById("offlineBanner");
+  if(!box) return;
+  if(store(KEY)==="hidden") box.hidden = true;
+  /* compteur réel : livres marqués offline:true */
+  const ready = BOOKS.filter(b=>b.offline).length, total = BOOKS.length;
+  const lbl = document.getElementById("offlineCount"), fill = document.getElementById("offlineFill");
+  if(lbl && ready) lbl.textContent = ready + " / " + total + " livres prêts";
+  if(fill) requestAnimationFrame(()=>{ fill.style.width = (ready/total*100) + "%"; });
+  document.getElementById("offlineClose").addEventListener("click",()=>{ box.hidden = true; store(KEY,"hidden"); });
+})();
+
+/* --- Barre du haut teintée en défilant + bouton flottant « remonter » --- */
+(function(){
+  const bar = document.querySelector(".topbar"), fab = document.getElementById("fabTop");
+  let ticking = false;
+  function onScroll(){
+    const y = window.scrollY;
+    bar.classList.toggle("scrolled", y > 8);
+    if(fab) fab.classList.toggle("show", y > 900);
+    ticking = false;
+  }
+  window.addEventListener("scroll", ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+  if(fab) fab.addEventListener("click", ()=>window.scrollTo({top:0, behavior:"smooth"}));
+  onScroll();
+})();
+</script><script>
+/* nombre de livres de la carte ZIP */
+document.querySelectorAll('[data-zip-books]').forEach(el => el.textContent = BOOKS.filter(b => b.url).length);
+
+/* ---------- ZIP hors ligne et ZIP des APK : fenêtres + taille et date lues sur GitHub ---------- */
+(function(){
+  const DLG = { "": document.getElementById("zipDlg"), apk: document.getElementById("apkDlg") };
+  if(!DLG[""] && !DLG.apk) return;
+  const API = "https://api.github.com/repos/almeldawy/Traductions-francaises-des-ouvrages-des-savants/releases/tags/hors-ligne";
+  const open = d => { if(!d) return; if(d.showModal) d.showModal(); else d.setAttribute("open",""); };
+  const close = d => { if(!d) return; if(d.close) d.close(); else d.removeAttribute("open"); };
+  document.addEventListener("click", e => {
+    const o = e.target.closest("[data-zip-open]");
+    if(o){ e.preventDefault(); open(DLG[o.dataset.zipOpen || ""]); return; }
+    const c = e.target.closest("[data-zip-close]");
+    if(c) close(c.closest("dialog"));
+    else if(e.target.matches && e.target.matches("dialog.zipdlg")) close(e.target);   /* clic sur le voile */
+  });
+  document.querySelectorAll(".zipdlg .zip-dl").forEach(a => a.addEventListener("click", () => setTimeout(() => close(a.closest("dialog")), 400)));
+  const fmt = a => {
+    const mo = Math.max(1, Math.round(a.size / 1048576));
+    const d = new Date(a.date).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"});
+    return `Fichier ZIP · <b>${mo} Mo</b> · mis à jour le ${d}`;
+  };
+  window.zipMetaApply = function(){
+    const m = window.ZIP_INFO || {};
+    if(m.books) document.querySelectorAll("[data-zip-meta]").forEach(el => el.innerHTML = fmt(m.books));
+    if(m.apk) document.querySelectorAll("[data-apk-meta]").forEach(el => el.innerHTML = fmt(m.apk));
+  };
+  function show(info){ window.ZIP_INFO = info; window.zipMetaApply(); }
+  if(location.protocol === "file:") return;
+  let cached = null;
+  try{ cached = JSON.parse(sessionStorage.getItem("zip-info") || "null"); }catch(e){}
+  if(cached) return show(cached);
+  fetch(API).then(r => r.ok ? r.json() : null).then(j => {
+    if(!j) return;
+    const as = j.assets || [], pick = n => { const a = as.find(x => x.name === n); return a ? {size:a.size, date:a.updated_at} : null; };
+    const info = { books: pick("Bibliotheque-hors-ligne.zip"), apk: pick("Applications-Android-APK.zip") };
+    try{ sessionStorage.setItem("zip-info", JSON.stringify(info)); }catch(e){}
+    show(info);
+  }).catch(() => {});
+})();
+</script>
+
+
+<!-- Barre de navigation flottante (design « Galerie 3D ») -->
+<nav class="dock" aria-label="Navigation rapide" style="display:none">
+  <a href="#grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14.5"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20"/></svg>Livres</a>
+  <a href="#mushaf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2l.9-5.5-4-3.9 5.5-.8z"/></svg>Mushaf</a>
+  <a href="#authors"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Auteurs</a>
+  <a href="#outils"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>Outils</a>
+  <a href="#zipCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Télécharger</a>
+</nav>
+<script>
+/* DESIGN « GALERIE 3D » : livres 3D, « À la une », rangées, fiche détaillée, ambiance, barre flottante */
+(function(){
+  const grid = document.getElementById("grid"); if(!grid) return;
+  const ORDER = Object.keys(LABELS);
+  const byTitle = {}; BOOKS.forEach(b => byTitle[b.fr] = b);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const book3d = (color, ar) => `<div class="b3d" style="--c:${color}"><i class="bb"></i><i class="bs"></i><i class="bp"></i><i class="bf"><span>${ar}</span></i></div>`;
+  const root = document.documentElement;
+  const dated = BOOKS.filter(b => b.url && parseDay(b.added)).sort((a,b) => parseDay(b.added) - parseDay(a.added));
+  const featured = dated[0];
+  if(featured) root.style.setProperty("--tint", featured.color);
+
+  /* raccourci clavier ⌘K / Ctrl K / « / » vers la recherche */
+  const q = document.getElementById("q");
+  q.insertAdjacentHTML("afterend", `<span class="kbd">${/Mac|iPhone/.test(navigator.platform) ? "⌘K" : "Ctrl K"}</span>`);
+  addEventListener("keydown", e => {
+    if((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && document.activeElement !== q)){ e.preventDefault(); q.focus(); q.scrollIntoView({block:"center"}); }
+  });
+
+  /* repère glissant sous l'onglet actif */
+  const chips = document.querySelector(".chips");
+  const ind = document.createElement("span"); ind.className = "chip-ind"; chips.prepend(ind);
+  const moveInd = () => { const a = chips.querySelector(".chip.active"); if(!a) return; ind.style.left = a.offsetLeft + "px"; ind.style.width = a.offsetWidth + "px"; };
+  chips.addEventListener("click", () => requestAnimationFrame(moveInd));
+  addEventListener("resize", moveInd); document.fonts && document.fonts.ready.then(moveInd); moveInd();
+
+  /* transforme chaque carte en livre 3D */
+  function dress(el){
+    if(el.dataset.d) return; el.dataset.d = 1;
+    const b = byTitle[el.querySelector(".fr-title").textContent]; if(!b) return;
+    el.querySelector(".cover").insertAdjacentHTML("beforeend", book3d(b.color, b.ar));
+    el.addEventListener("mouseenter", () => root.style.setProperty("--tint", b.color));
+  }
+
+  let busy = false;
+  function regroup(){
+    if(busy) return; busy = true;
+    const term = q.value.trim();
+    const act = (document.querySelector(".chip.active") || {}).dataset?.f || "all";
+    const authorOn = !document.getElementById("authorFilter").hidden;
+    grid.classList.remove("rows");
+    [...grid.querySelectorAll(".book")].forEach(dress);
+    if(!term && act === "all" && !authorOn){
+      const els = [...grid.children].filter(e => e.classList.contains("book"));
+      grid.classList.add("rows"); grid.innerHTML = "";
+      if(featured){
+        const f = featured, sec = document.createElement("section");
+        sec.className = "feature"; sec.style.setProperty("--fc", f.color);
+        sec.innerHTML = `<div>
+            <span class="f-kicker"><i></i>À la une · dernier livre paru</span>
+            <h2 class="f-title">${esc(f.fr)}</h2>
+            <div class="f-author">${esc(f.author)}</div>
+            <p class="f-desc">${esc(f.desc)}</p>
+            <div class="f-cta"><a href="${esc(f.url)}">Lire maintenant →</a><button type="button">En savoir plus</button></div>
+          </div><div class="f-stage">${book3d(f.color, f.ar)}</div>`;
+        sec.querySelector("a").addEventListener("click", () => store("biblio-last", f.id));
+        sec.querySelector("button").addEventListener("click", () => openSheet(f));
+        /* le livre suit la souris */
+        sec.addEventListener("pointermove", e => {
+          if(e.pointerType !== "mouse") return;
+          const r = sec.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+          sec.style.setProperty("--mx", (x - .5).toFixed(3)); sec.style.setProperty("--my", (y - .5).toFixed(3));
+          sec.style.setProperty("--px", (x*100).toFixed(1) + "%"); sec.style.setProperty("--py", (y*100).toFixed(1) + "%");
+        });
+        sec.addEventListener("pointerleave", () => { sec.style.setProperty("--mx", 0); sec.style.setProperty("--my", 0); });
+        grid.appendChild(sec);
+      }
+      ORDER.forEach(c => {
+        const items = els.filter(e => { const b = byTitle[e.querySelector(".fr-title").textContent]; return b && b.cat.split(" ").includes(c); });
+        if(!items.length) return;
+        const row = document.createElement("section"); row.className = "row reveal";
+        row.innerHTML = `<div class="row-head"><h3>${LABELS[c]}</h3><small>${items.length} livre${items.length>1?"s":""}</small>
+          <div class="row-nav"><button type="button" aria-label="Précédent">‹</button><button type="button" aria-label="Suivant">›</button></div></div><div class="row-track"></div>`;
+        const track = row.querySelector(".row-track");
+        items.forEach(e => { const n = e.parentNode ? e.cloneNode(true) : e; if(n !== e){ delete n.dataset.d; n.querySelector(".b3d")?.remove(); dress(n); } track.appendChild(n); });
+        const [p, n] = row.querySelectorAll(".row-nav button");
+        p.onclick = () => track.scrollBy({left: -track.clientWidth * .9});
+        n.onclick = () => track.scrollBy({left:  track.clientWidth * .9});
+        grid.appendChild(row); io.observe(row);
+      });
+    }
+    busy = false;
+  }
+
+  /* fiche détaillée */
+  const sheet = document.createElement("div");
+  sheet.className = "sheet"; sheet.setAttribute("role","dialog"); sheet.setAttribute("aria-modal","true");
+  document.body.appendChild(sheet);
+  function openSheet(b){
+    const cats = b.cat.split(" ");
+    sheet.style.setProperty("--sc", b.color);
+    sheet.innerHTML = `<div class="sheet-in">
+        <button class="sheet-x" type="button" aria-label="Fermer">✕</button>
+        <div class="sheet-stage">${book3d(b.color, b.ar)}</div>
+        <div>
+          <div class="sh-tags"><span>${esc(b.catLabel || LABELS[cats[0]])}</span>${isNew(b) ? '<span class="n">Nouveau</span>' : ''}${b.offline ? '<span class="o">Hors réseau</span>' : ''}</div>
+          <h2 class="sh-title">${esc(b.fr)}</h2>
+          <div class="sh-ar" lang="ar">${b.ar}</div>
+          <div class="sh-author">${esc(b.author)}</div>
+          <p class="sh-desc">${esc(b.desc)}</p>
+          ${b.offline ? `<div class="sh-feats">${typeof OFF_STRIP !== "undefined" ? OFF_STRIP : ""}</div>` : ""}
+          <div class="sh-foot">${b.url ? `<a href="${esc(b.url)}">Ouvrir le livre →</a>` : '<small>Lien bientôt disponible</small>'}
+            ${parseDay(b.added) ? `<small>Mis en ligne le ${fmtDay(parseDay(b.added))}</small>` : ""}</div>
+        </div></div>`;
+    sheet.querySelector(".sheet-x").onclick = closeSheet;
+    const a = sheet.querySelector(".sh-foot a"); if(a) a.addEventListener("click", () => store("biblio-last", b.id));
+    root.style.setProperty("--tint", b.color);
+    requestAnimationFrame(() => sheet.classList.add("open"));
+    document.body.style.overflow = "hidden";
+  }
+  function closeSheet(){ sheet.classList.remove("open"); document.body.style.overflow = ""; }
+  sheet.addEventListener("click", e => { if(e.target === sheet) closeSheet(); });
+  addEventListener("keydown", e => { if(e.key === "Escape" && sheet.classList.contains("open")) closeSheet(); });
+  grid.addEventListener("click", e => {
+    const el = e.target.closest(".book"); if(!el || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const b = byTitle[el.querySelector(".fr-title").textContent]; if(!b) return;
+    e.preventDefault(); openSheet(b);
+  });
+
+  /* apparition au défilement */
+  const io = new IntersectionObserver(es => es.forEach(x => { if(x.isIntersecting){ x.target.classList.add("in"); io.unobserve(x.target); } }), {rootMargin:"0px 0px -10% 0px"});
+  document.querySelectorAll(".mp,.authors,.extras,.zipsec").forEach(s => { s.classList.add("reveal"); io.observe(s); });
+
+  /* halo qui suit la souris */
+  document.addEventListener("pointermove", e => {
+    const c = e.target.closest && e.target.closest(".author-card,.extra,.zipcard"); if(!c) return;
+    const r = c.getBoundingClientRect(); c.style.setProperty("--hx", (e.clientX - r.left) + "px"); c.style.setProperty("--hy", (e.clientY - r.top) + "px");
+  });
+
+  /* barre flottante : section active */
+  const dock = document.querySelector(".dock");
+  if(dock){
+    const links = [...dock.querySelectorAll("a")];
+    const targets = links.map(a => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const io2 = new IntersectionObserver(es => es.forEach(x => {
+      if(x.isIntersecting){ links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + x.target.id)); }
+    }), {rootMargin:"-45% 0px -50% 0px"});
+    targets.forEach(t => io2.observe(t));
+    links[0].classList.add("on");
+  }
+
+  new MutationObserver(() => { if(!busy && [...grid.children].some(e => e.classList.contains("book"))) regroup(); }).observe(grid, {childList:true});
+  regroup();
+})();
+</script>
+<script>/* active les transitions du ciel après le chargement */addEventListener("load",()=>setTimeout(()=>document.documentElement.classList.add("anim-ready"),400));</script>
+</body>
+</html>

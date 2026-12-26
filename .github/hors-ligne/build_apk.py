@@ -90,7 +90,7 @@ def main():
     n_books = sum(1 for x in done if x["type"] == "book")
     n_tools = len(done) - n_books
     lines = [
-        "APPLICATIONS ANDROID (APK) — BIBLIOTHÈQUE DES TRADUCTIONS",
+        "APPLICATIONS ANDROID (APK) — SALAFITHÈQUE",
         f"Mise à jour du {date_fr} : {n_books} livres et {n_tools} outils.",
         "",
         "Installer sur un téléphone Android :",

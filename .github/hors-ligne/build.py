@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Assemble « Bibliotheque-hors-ligne.zip » : tous les livres et outils de la
-Bibliothèque des traductions, rangés par catégorie, lisibles sans Internet.
+Salafithèque (Bibliothèque des traductions), rangés par catégorie, lisibles sans Internet.
 
 La liste n'est écrite nulle part ici : elle est lue dans index.html
 (tableau BOOKS pour les livres, cartes « Outils utiles » pour les outils).
@@ -302,7 +302,7 @@ def main():
     n_books = sum(1 for r, (f, _) in plan.items() if f != tools_dir)
     n_tools = len(plan) - n_books
     lines = [
-        "BIBLIOTHÈQUE DES TRADUCTIONS — VERSION HORS LIGNE",
+        "SALAFITHÈQUE — VERSION HORS LIGNE",
         f"Mise à jour du {date_fr} : {n_books} livres et {n_tools} outils.",
         "",
         "1. Décompressez le fichier ZIP (Windows : clic droit > « Extraire tout… » ;",

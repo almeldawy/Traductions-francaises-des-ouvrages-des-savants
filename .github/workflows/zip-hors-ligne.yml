@@ -51,11 +51,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           W="$RUNNER_TEMP/zip"
-          NOTES=$(python3 -c "import json;d=json.load(open('$W/resume.json'));print(f\"Tous les livres ({d['books']}) et outils ({d['tools']}) de la Bibliothèque des traductions, à lire sans Internet. Mise à jour : {d['date'][:10]}. Décompressez puis ouvrez « Ouvrir la bibliothèque.html ». — Applications-Android-APK.zip : tous les APK de l'APK Store, à installer sur Android.\")")
+          NOTES=$(python3 -c "import json;d=json.load(open('$W/resume.json'));print(f\"Tous les livres ({d['books']}) et outils ({d['tools']}) de la Salafithèque, à lire sans Internet. Mise à jour : {d['date'][:10]}. Décompressez puis ouvrez « Ouvrir la bibliothèque.html ». — Applications-Android-APK.zip : tous les APK de l'APK Store, à installer sur Android.\")")
           if gh release view hors-ligne >/dev/null 2>&1; then
-            gh release edit hors-ligne --notes "$NOTES"
+            gh release edit hors-ligne --title "Salafithèque hors ligne" --notes "$NOTES"
           else
-            gh release create hors-ligne --title "Bibliothèque hors ligne" --notes "$NOTES" --latest=false
+            gh release create hors-ligne --title "Salafithèque hors ligne" --notes "$NOTES" --latest=false
           fi
           gh release upload hors-ligne "$W/Bibliotheque-hors-ligne.zip" "$W/resume.json" \
             "$W/Applications-Android-APK.zip" "$W/resume-apk.json" --clobber

@@ -2017,7 +2017,9 @@ function render(){
   const last = store("biblio-last");
   let shown = 0;
   grid.innerHTML = "";
-  BOOKS.forEach(b=>{
+  /* les livres les plus récents d'abord (même date : ordre habituel ; « bientôt » à la fin) */
+  const day = b => { const d = parseDay(b.added); return d ? d.getTime() : -Infinity; };
+  BOOKS.map((b,i)=>[b,i]).sort((x,y)=> (day(y[0])-day(x[0])) || (x[1]-y[1])).map(x=>x[0]).forEach(b=>{
     const cats = b.cat.split(" ");
     if(filter!=="all" && !cats.includes(filter)) return;
     if(authorSel && mainAuthor(b)!==authorSel) return;

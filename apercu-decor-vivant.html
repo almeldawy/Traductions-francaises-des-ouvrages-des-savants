@@ -2868,7 +2868,17 @@ function shareToast(msg){
 
   /* 36. les compteurs s'affichent d'abord en chiffres arabes, puis se posent */
   const AI="٠١٢٣٤٥٦٧٨٩";
-  const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ io.unobserve(x.target); setTimeout(()=>x.target.classList.add("done"), RM?0:650); } }),{threshold:1});
+  /* tant qu'un compteur est visible, il alterne : chiffres arabes (2,5 s) puis chiffres habituels (5 s), avec un léger décalage entre compteurs */
+  const vis=new Set();
+  const io=new IntersectionObserver(es=>es.forEach(x=>{
+    const el=x.target;
+    if(x.isIntersecting){ if(vis.has(el)) return; vis.add(el); if(RM){ el.classList.add("done"); return; }
+      el.classList.remove("done"); clearTimeout(el._t);
+      const cycle=()=>{ if(!vis.has(el)) return; el.classList.add("done");
+        el._t=setTimeout(()=>{ if(!vis.has(el)) return; el.classList.remove("done"); el._t=setTimeout(cycle,2500); }, 5000+Math.random()*1500); };
+      el._t=setTimeout(cycle, 900+Math.random()*500);
+    } else { vis.delete(el); clearTimeout(el._t); el.classList.remove("done"); }
+  }),{threshold:1});
   function dress(el){
     if(el.dataset.cn) return; const m=el.textContent.match(/^(\d+)(.*)$/s); if(!m) return; el.dataset.cn=1;
     const ai=m[1].replace(/\d/g,d=>AI[d]);

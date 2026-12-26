@@ -1123,25 +1123,9 @@ footer p{color:var(--foot-on2)}
 .sh-share svg{width:19px;height:19px}
 .sh-share:hover{background:color-mix(in srgb,var(--terra) 12%,transparent)}
 @media (prefers-reduced-motion:reduce){.sky-gl,.dust{display:none}}
-/* oasis, étoile filante, rafale, ville des lectures, porte secrète, ombres, vitrail, aube, chiffres, feu, lucioles */
-/* 12. l'oasis : un bassin qui reflète la vieille ville */
-.pool{position:relative;height:54px;width:min(680px,64%);margin:-2px auto 4px;border-radius:50%;overflow:hidden;cursor:pointer;
-  -webkit-tap-highlight-color:transparent;isolation:isolate;
-  background:linear-gradient(180deg,#5f8f93,#3f6f78 60%,#2f5a63);box-shadow:0 0 0 3px color-mix(in srgb,var(--beam) 70%,transparent),0 6px 14px -6px rgba(0,0,0,.45) inset}
-:root[data-theme="dark"] .pool{background:linear-gradient(180deg,#3a2a48,#251a33 60%,#170f20)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .pool{background:linear-gradient(180deg,#3a2a48,#251a33 60%,#170f20)}}
-.pool .refl{position:absolute;left:50%;top:0;width:var(--fw,100vw);height:var(--th);opacity:.42;pointer-events:none;
-  transform:translateX(-50%) scaleY(-1);transform-origin:50% 50%;animation:wob 5s ease-in-out infinite alternate}
-.pool.troubled .refl{animation-duration:.7s}
-.pool .refl svg{display:block;width:100%;height:100%}
-.pool::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(180deg,transparent 0 5px,rgba(255,255,255,.06) 5px 6px),linear-gradient(180deg,transparent 30%,rgba(0,0,0,.25))}
-@keyframes wob{from{transform:translateX(-50%) scaleY(-1) skewX(0)}to{transform:translateX(calc(-50% + 3px)) scale(1.004,-1.02) skewX(.8deg)}}
-.ripple{position:absolute;width:20px;height:8px;margin:-4px 0 0 -10px;border-radius:50%;border:1.5px solid rgba(255,240,210,.7);pointer-events:none;
-  animation:ripple 1.6s ease-out forwards}
-@keyframes ripple{to{transform:scale(9);opacity:0;border-width:.4px}}
+/* étoile filante, rafale, ville des lectures, porte secrète, ombres, vitrail, aube, chiffres, feu, lucioles */
 /* 47. le feu de camp, le soir */
-.fire{position:absolute;z-index:3;top:calc(var(--th) - 38px);left:calc(50% - min(340px,32%) - 74px);width:54px;height:58px;cursor:pointer;
+.fire{position:absolute;z-index:3;top:calc(var(--th) - 38px);left:max(10px,calc(50% - 400px));width:54px;height:58px;cursor:pointer;
   display:none;-webkit-tap-highlight-color:transparent}
 :root[data-theme="dark"] .fire{display:block}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .fire{display:block}}
@@ -1220,7 +1204,21 @@ footer .win.just{animation:winon 1.4s ease-out both}
 .cn .ai{font-family:"Noto Naskh Arabic","Amiri",serif;color:var(--terra)}
 .cn.done .ai{opacity:0;transform:translateY(-.5em);filter:blur(3px)}
 .cn.done .la{opacity:1;transform:none;filter:none}
-@media (prefers-reduced-motion:reduce){.pool .refl,.fire .fl,.fire .glow,.lt-proj,.secret-light{animation:none!important}.shoot-layer{display:none}}
+@media (prefers-reduced-motion:reduce){.fire .fl,.fire .glow,.lt-proj,.secret-light{animation:none!important}.shoot-layer{display:none}}
+
+/* 53. le mode « veillée » : pénombre douce, seule la lumière autour des livres reste vive */
+#veilleeBtn svg{width:22px;height:22px}
+#veilleeBtn[aria-pressed="true"]{background:color-mix(in srgb,var(--gold,#d9a441) 22%,transparent);color:#f2c46d}
+.veil{position:fixed;inset:0;z-index:15;pointer-events:none;opacity:0;transition:opacity 1.2s ease;
+  background:radial-gradient(ellipse 75% 70% at 50% 46%,transparent 30%,rgba(12,6,3,.62) 100%)}
+.veillee .veil{opacity:1}
+.veillee .sky,.veillee .garland,.veillee .dust,.veillee .shoot-layer{opacity:.22;transition:opacity 1.2s ease}
+.veillee .lanterns-top .lt:not(.lt2){opacity:.12;transition:opacity 1.2s ease}
+.veillee .lanterns-top .lt2 .lt-glow{scale:1.6}
+.veillee .mp,.veillee .authors,.veillee .extras,.veillee .zipsec,.veillee #offlineBanner,.veillee footer,.veillee .row-head,.veillee .chips,.veillee .search{opacity:.5;transition:opacity 1.2s ease}
+.veillee .book .cover{filter:none}
+.veillee .b3d .bb{box-shadow:0 0 34px 6px rgba(255,190,100,.22),0 14px 18px -10px rgba(30,15,6,.6)}
+.veillee .book .fr-title{color:#fbecd2}
 /* =================== fin de l'ambiance « Al-ʿUlâ » =================== */
 
 </style>
@@ -1281,6 +1279,7 @@ if(s&&s.d===h.toDateString())r.dataset.theme=(n>=s.set||n<s.rise)?"dark":"light"
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.15c-1.77 0-3.43.37-4.92 1L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
       <span>APK Store</span>
     </a>
+    <button class="icon-btn" id="veilleeBtn" type="button" aria-pressed="false" aria-label="Mode veillée : lumière douce pour lire tard" title="Mode veillée"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v2"/><path d="M9 4h6l1 3H8z"/><path d="M8 7c-1 2-1.5 4-1.5 6.5S8 18 9 19h6c1-1 2.5-3 2.5-5.5S17 9 16 7"/><path d="M9 19l-.5 2h7l-.5-2"/><path d="M12 10.5c1 1.2 1.4 2.1 1.4 3a1.4 1.4 0 0 1-2.8 0c0-.9.4-1.8 1.4-3z"/></svg></button>
     <button class="icon-btn" id="themeBtn" aria-label="Changer de thème clair / sombre">
       <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -2270,6 +2269,7 @@ document.getElementById("statFiqh").textContent = BOOKS.filter(b=>b.cat.includes
   function now(){ return fake!==null ? fake : (d=>d.getHours()*60+d.getMinutes())(new Date()); }
   function apply(){
     btn.classList.toggle("auto", mode==="heure");
+    if(root.classList.contains("veillee")){ root.dataset.theme="dark"; delete root.dataset.sky; return; }
     if(mode==="light"||mode==="dark"){ root.dataset.theme=mode; delete root.dataset.sky; document.dispatchEvent(new Event("al-time")); return; }
     const d=new Date(), s=sun(d);
     /* le soir commence une demi-heure avant le coucher du soleil, la journée une demi-heure après le lever */
@@ -2843,20 +2843,6 @@ function shareToast(msg){
   const say=(m)=>{ if(typeof shareToast==="function") shareToast(m); };
 
   if(town){
-    /* 12. l'oasis */
-    const pool=document.createElement("div"); pool.className="pool"; pool.setAttribute("aria-hidden","true");
-    pool.innerHTML='<div class="refl">'+town.outerHTML.replace('class="town"','class="town-r"')+'</div>';
-    town.after(pool);
-    const fw=()=>pool.style.setProperty("--fw",foot.clientWidth+"px"); fw(); addEventListener("resize",fw);
-    let tr;
-    pool.addEventListener("click",e=>{
-      const r=pool.getBoundingClientRect(), n=RM?1:3;
-      for(let i=0;i<n;i++){ const rp=document.createElement("i"); rp.className="ripple";
-        rp.style.left=(e.clientX-r.left)+"px"; rp.style.top=(e.clientY-r.top)+"px"; rp.style.animationDelay=(i*.22)+"s";
-        pool.appendChild(rp); setTimeout(()=>rp.remove(),2400); }
-      pool.classList.add("troubled"); clearTimeout(tr); tr=setTimeout(()=>pool.classList.remove("troubled"),1600);
-    });
-
     /* 47. le feu de camp */
     const fire=document.createElement("div"); fire.className="fire"; fire.setAttribute("role","button"); fire.setAttribute("aria-label","Raviver le feu");
     fire.innerHTML='<i class="glow"></i><i class="logs"></i><i class="fl"></i><i class="fl b"></i><i class="fl c"></i>';
@@ -2915,7 +2901,6 @@ function shareToast(msg){
 
     /* 15. la ville des lectures : chaque livre ouvert allume une fenêtre */
     const wins=[...town.querySelectorAll(".win")].sort((a,b)=>Math.abs(+a.getAttribute("x")-720)-Math.abs(+b.getAttribute("x")-720));
-    const rwins=[...pool.querySelectorAll(".win")].sort((a,b)=>Math.abs(+a.getAttribute("x")-720)-Math.abs(+b.getAttribute("x")-720));
     const BASE=3;
     const read=()=>{ try{return JSON.parse(localStorage.getItem("biblio-lus")||"[]")}catch(e){return []} };
     const note=document.createElement("p"); note.className="lus-note";
@@ -2924,7 +2909,6 @@ function shareToast(msg){
       const k=Math.min(wins.length, BASE+read().length);
       let seen=+(localStorage.getItem("biblio-lus-vu")||BASE);
       wins.forEach((w,i)=>{ const on=i<k; w.classList.toggle("lit",on); w.classList.toggle("fl",on&&i%4===2);
-        if(rwins[i]){rwins[i].classList.toggle("lit",on);}
         if(animate&&on&&i>=seen){ w.style.animationDelay=((i-seen)*.35)+"s"; w.classList.add("just"); setTimeout(()=>w.classList.remove("just"),1800+(i-seen)*350); } });
       if(animate) try{localStorage.setItem("biblio-lus-vu",k)}catch(e){}
       const n=read().length;
@@ -3025,6 +3009,21 @@ function shareToast(msg){
   const scan=()=>document.querySelectorAll(".row-head small,.author-meta .count").forEach(dress);
   scan(); new MutationObserver(scan).observe(document.getElementById("grid")||document.body,{childList:true,subtree:true});
   const au=document.getElementById("authors"); if(au) new MutationObserver(scan).observe(au,{childList:true,subtree:true});
+})();
+
+/* --- 53. le mode « veillée » --- */
+(function(){
+  const root=document.documentElement, b=document.getElementById("veilleeBtn"); if(!b) return;
+  const veil=document.createElement("div"); veil.className="veil"; veil.setAttribute("aria-hidden","true"); document.body.appendChild(veil);
+  function set(on,quiet){
+    root.classList.toggle("veillee",on); b.setAttribute("aria-pressed",on?"true":"false");
+    try{ on? localStorage.setItem("biblio-veillee","1") : localStorage.removeItem("biblio-veillee"); }catch(e){}
+    if(window.__alTheme) window.__alTheme.set(null);
+    if(!quiet&&typeof shareToast==="function") shareToast(on? "Mode veillée : une lumière douce pour lire tard, sans s'éblouir" : "Fin de la veillée : retour à l'ambiance habituelle");
+  }
+  b.addEventListener("click",()=>set(!root.classList.contains("veillee")));
+  let saved=null; try{saved=localStorage.getItem("biblio-veillee")}catch(e){}
+  if(saved) set(true,true);
 })();
 </script>
 

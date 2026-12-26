@@ -1109,6 +1109,20 @@ footer p{color:var(--foot-on2)}
   background:#3a2216;color:#fbecd2;box-shadow:0 10px 30px -10px rgba(30,15,6,.6);transition:opacity .3s ease,transform .3s ease}
 .al-toast.show{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.bulb.flash::after{animation:none}}
+/* ciel vivant, sable et lucioles, rideau du soir, partage */
+.sky-gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.2s ease}
+.sky-gl.on{opacity:1}
+.dust{position:absolute;left:0;right:0;top:0;height:var(--skyh,236px);width:100%;z-index:23;pointer-events:none}
+@media (max-width:860px){.dust{height:196px}}
+/* rideau du soir : la nouvelle ambiance se répand en cercle depuis le bouton */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+/* partage */
+.sh-share{display:inline-flex;align-items:center;gap:8px;height:52px;padding:0 22px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--terra) 55%,transparent);
+  background:transparent;color:var(--on);font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.sh-share svg{width:19px;height:19px}
+.sh-share:hover{background:color-mix(in srgb,var(--terra) 12%,transparent)}
+@media (prefers-reduced-motion:reduce){.sky-gl,.dust{display:none}}
 /* =================== fin de l'ambiance « Al-ʿUlâ » =================== */
 
 </style>
@@ -2184,7 +2198,19 @@ document.getElementById("statFiqh").textContent = BOOKS.filter(b=>b.cat.includes
     mode = mode==="heure" ? "light" : mode==="light" ? "dark" : "heure";
     store("biblio-theme-mode", mode);
     if(mode!=="heure") store("biblio-theme", mode);
-    apply(); toast(label());
+    /* 3. rideau du soir (View Transitions) ; sans prise en charge, le changement reste progressif comme avant */
+    const r = btn.getBoundingClientRect(), x = r.left + r.width/2, y = r.top + r.height/2;
+    if(document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+      root.classList.remove("anim-ready");
+      const vt = document.startViewTransition(() => apply());
+      vt.ready.then(() => {
+        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`]},
+          {duration:900, easing:"cubic-bezier(.4,0,.2,1)", pseudoElement:"::view-transition-new(root)"});
+      }).catch(()=>{});
+      vt.finished.finally(() => root.classList.add("anim-ready"));
+    } else apply();
+    toast(label());
     btn.setAttribute("aria-label","Thème : "+label()+" (toucher pour changer)"); btn.title=label();
   });
   setInterval(apply, 60000);
@@ -2428,6 +2454,20 @@ document.querySelectorAll('[data-zip-books]').forEach(el => el.textContent = BOO
         </div></div>`;
     sheet.querySelector(".sheet-x").onclick = closeSheet;
     const a = sheet.querySelector(".sh-foot a"); if(a) a.addEventListener("click", () => store("biblio-last", b.id));
+    /* 6. partager le livre (WhatsApp, Telegram, SMS… via le menu de l'appareil) */
+    if(b.url){
+      const sh = document.createElement("button");
+      sh.type = "button"; sh.className = "sh-share";
+      sh.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Partager';
+      a.after(sh);
+      sh.onclick = async () => {
+        const text = b.fr + " — " + b.author + "\n" + (b.desc || "") ;
+        const data = {title: b.fr, text: b.fr + " — " + b.author, url: b.url};
+        if(navigator.share){ try{ await navigator.share(data); }catch(e){} return; }
+        try{ await navigator.clipboard.writeText(b.fr + " — " + b.author + "\n" + b.url); shareToast("Lien du livre copié : vous pouvez le coller où vous voulez"); }
+        catch(e){ prompt("Copiez le lien du livre :", b.url); }
+      };
+    }
     root.style.setProperty("--tint", b.color);
     requestAnimationFrame(() => sheet.classList.add("open"));
     document.body.style.overflow = "hidden";
@@ -2557,6 +2597,110 @@ document.querySelectorAll('[data-zip-books]').forEach(el => el.textContent = BOO
   }
   if(document.readyState==="complete") safe(); else addEventListener("load",safe);
   setTimeout(safe,1500);
+})();
+
+/* --- 1. ciel vivant (WebGL) et 2. sable doré / lucioles (Canvas) --- */
+function shareToast(msg){
+  let t=document.querySelector(".al-toast");
+  if(!t){t=document.createElement("div");t.className="al-toast";t.setAttribute("role","status");document.body.appendChild(t);}
+  t.textContent=msg;t.classList.add("show");clearTimeout(shareToast.t);shareToast.t=setTimeout(()=>t.classList.remove("show"),2600);
+}
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const sky=document.querySelector(".sky"); if(!sky) return;
+  const root=document.documentElement;
+  const isDark=()=>root.dataset.theme? root.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  let visible=true;
+  new IntersectionObserver(es=>{visible=es[0].isIntersecting;},{threshold:0}).observe(sky);
+
+  /* 1. WebGL : brume de chaleur qui ondule au-dessus des montagnes, voile lumineux du soir */
+  const cv=document.createElement("canvas"); cv.className="sky-gl";
+  const night=sky.querySelector(".sky-night"); (night? night.after(cv) : sky.prepend(cv));
+  const gl=cv.getContext("webgl",{premultipliedAlpha:true,alpha:true,antialias:false,powerPreference:"low-power"});
+  if(gl){
+    const vs="attribute vec2 p;varying vec2 uv;void main(){uv=p*.5+.5;gl_Position=vec4(p,0.,1.);}";
+    const fs=`precision mediump float;varying vec2 uv;uniform float t,dk,ar;
+      float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+      float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+        return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+      float fb(vec2 p){float v=0.,a=.5;for(int k=0;k<4;k++){v+=a*n(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return v;}
+      void main(){
+        vec2 p=vec2(uv.x*ar,uv.y);
+        float haze=fb(vec2(p.x*1.6-t*.035,p.y*5.-t*.06));
+        float wave=fb(vec2(p.x*.7+t*.012,p.y*1.4+t*.01));
+        /* journée : voile de chaleur clair près de l'horizon */
+        float low=smoothstep(.75,.15,uv.y);
+        vec3 cDay=vec3(1.,.93,.78);
+        float aDay=low*smoothstep(.45,.85,haze)*.32;
+        /* soir : longues bandes de lumière rose-orangée qui passent lentement */
+        vec3 cNight=mix(vec3(.98,.55,.42),vec3(.72,.36,.52),uv.y);
+        float aNight=smoothstep(.48,.8,wave)*smoothstep(.95,.35,uv.y)*.3;
+        vec3 c=mix(cDay,cNight,dk); float a=mix(aDay,aNight,dk);
+        gl_FragColor=vec4(c*a,a);
+      }`;
+    const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return gl.getShaderParameter(s,gl.COMPILE_STATUS)?s:null;};
+    const v=sh(gl.VERTEX_SHADER,vs), f=sh(gl.FRAGMENT_SHADER,fs);
+    if(v&&f){
+      const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);gl.useProgram(pr);
+      const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      const lp=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(lp);gl.vertexAttribPointer(lp,2,gl.FLOAT,false,0,0);
+      const ut=gl.getUniformLocation(pr,"t"),ud=gl.getUniformLocation(pr,"dk"),ua=gl.getUniformLocation(pr,"ar");
+      let dk=isDark()?1:0, last=0;
+      const size=()=>{const r=sky.getBoundingClientRect();cv.width=Math.max(2,Math.round(r.width/3));cv.height=Math.max(2,Math.round(r.height/3));gl.viewport(0,0,cv.width,cv.height);};
+      size(); addEventListener("resize",size);
+      const loop=ts=>{
+        requestAnimationFrame(loop);
+        if(!visible||document.hidden||ts-last<50) return; /* 20 images/s, à basse résolution : léger pour le téléphone */
+        last=ts; dk+=((isDark()?1:0)-dk)*.06;
+        gl.uniform1f(ut,ts/1000);gl.uniform1f(ud,dk);gl.uniform1f(ua,cv.width/cv.height/3);
+        gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      };
+      requestAnimationFrame(loop); setTimeout(()=>cv.classList.add("on"),300);
+    }
+  }
+
+  /* 2. Canvas : grains de sable dorés le jour, lucioles autour des lanternes le soir */
+  const dc=document.createElement("canvas"); dc.className="dust"; dc.setAttribute("aria-hidden","true");
+  document.body.prepend(dc);
+  const cx=dc.getContext("2d"); const dpr=Math.min(2,devicePixelRatio||1);
+  let W=0,H=0;
+  const sizeD=()=>{W=dc.clientWidth;H=dc.clientHeight;dc.width=W*dpr;dc.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);};
+  sizeD(); addEventListener("resize",sizeD);
+  const N=innerWidth<700?22:42;
+  const P=[...Array(N)].map(()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.4,s:.25+Math.random()*.6,
+    ph:Math.random()*6.28,fl:Math.random()*6.28,fs:.6+Math.random()*1.4}));
+  let mix=isDark()?1:0, lt=0;
+  const lan=()=>[...document.querySelectorAll(".lanterns-top .lt-body")].map(e=>{const r=e.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});
+  let lanPos=lan(); setInterval(()=>{lanPos=lan()},2000);
+  const drawD=ts=>{
+    requestAnimationFrame(drawD);
+    if(!visible||document.hidden||ts-lt<33) return;
+    const dt=Math.min(3,(ts-lt)/16.7); lt=ts;
+    mix+=((isDark()?1:0)-mix)*.05;
+    cx.clearRect(0,0,W,H);
+    const t=ts/1000;
+    for(const p of P){
+      /* le vent pousse le sable vers la droite ; les lucioles flottent et tournent doucement */
+      const vx=(1-mix)*p.s*1.1 + mix*Math.cos(t*.5+p.ph)*.35;
+      const vy=(1-mix)*Math.sin(t*.8+p.ph)*.18 + mix*Math.sin(t*.7+p.ph*1.3)*.3;
+      p.x+=vx*dt; p.y+=vy*dt;
+      if(mix>.5 && lanPos.length){ /* attirées très légèrement par la lanterne la plus proche */
+        let best=null,bd=1e9; for(const q of lanPos){const d=Math.hypot(q[0]-p.x,q[1]-p.y); if(d<bd){bd=d;best=q;}}
+        if(best&&bd>40&&bd<320){p.x+=(best[0]-p.x)*.0015*dt;p.y+=(best[1]-p.y)*.0015*dt;}
+      }
+      if(p.x>W+10)p.x=-10; if(p.x<-10)p.x=W+10; if(p.y>H+10)p.y=-10; if(p.y<-10)p.y=H+10;
+      const fade=Math.min(1,(H-p.y)/50);
+      const fl=.5+.5*Math.sin(t*p.fs*2+p.fl);
+      const aS=(1-mix)*.55*fade, aF=mix*(.25+.75*fl)*fade;
+      if(aS>.01){cx.fillStyle=`rgba(201,146,72,${aS.toFixed(3)})`;cx.beginPath();cx.arc(p.x,p.y,p.r*.9,0,6.283);cx.fill();}
+      if(aF>.01){
+        const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
+        g.addColorStop(0,`rgba(255,236,160,${aF.toFixed(3)})`);g.addColorStop(.3,`rgba(255,200,90,${(aF*.5).toFixed(3)})`);g.addColorStop(1,"rgba(255,180,60,0)");
+        cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*5,0,6.283);cx.fill();
+      }
+    }
+  };
+  requestAnimationFrame(drawD);
 })();
 </script>
 </body>

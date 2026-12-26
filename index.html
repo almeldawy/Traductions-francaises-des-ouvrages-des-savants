@@ -1030,6 +1030,59 @@ footer p{color:var(--foot-on2)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--house:#241813;--beam:#3a2a20;--door:#120c09;--win-off:#3a2a20;--dusk:#5e3346;--dusk2:#b45e5c;--foot-on:#f7e7d4;--foot-on2:#c4a58e;--foot-ar:#f2c46d}}
 @media (max-width:620px){footer{--th:130px}}
 @media (prefers-reduced-motion:reduce){footer .win.fl{animation:none}}
+
+/* ---- livres « Al-ʿUlâ » : reliures en cuir sur étagères en bois ---- */
+/* couleur du cuir : la teinte du livre, réchauffée vers le brun */
+.b3d{--leather:color-mix(in srgb,var(--c) 48%,#5b2f17)}
+.b3d .bf{
+  background:
+    radial-gradient(120% 80% at 85% 0%,rgba(255,235,200,.22),transparent 55%),
+    linear-gradient(90deg,rgba(0,0,0,.38) 0,rgba(0,0,0,.08) 5%,rgba(255,220,170,.12) 7%,transparent 10%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"),
+    linear-gradient(165deg,color-mix(in srgb,var(--leather) 92%,#fff),color-mix(in srgb,var(--leather) 55%,#000));
+  --edge:color-mix(in srgb,var(--leather) 70%,#000);box-shadow:inset 0 0 0 7px var(--edge),inset 0 0 0 8px rgba(226,183,100,.9),inset 0 0 0 11px var(--edge),inset 0 0 0 12px rgba(226,183,100,.55),inset 0 0 0 13px transparent}
+.b3d .bf span{color:#f3d58e;text-shadow:0 1px 0 rgba(0,0,0,.45),0 0 1px rgba(0,0,0,.4)}
+/* fleurons dorés en haut et en bas du plat */
+.b3d .bf::before,.b3d .bf::after{content:"";position:absolute;left:50%;width:22px;height:10px;margin-left:-11px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 20'%3E%3Cpath d='M22 2c3 4 9 6 14 4-3 4-9 5-14 2-5 3-11 2-14-2 5 2 11 0 14-4zM22 10l3 4-3 4-3-4z' fill='%23e2b764'/%3E%3C/svg%3E") center/contain no-repeat}
+.b3d .bf::before{top:16px}.b3d .bf::after{bottom:16px;transform:scaleY(-1)}
+.b3d .bs{background:
+  linear-gradient(180deg,transparent 14%,rgba(226,183,100,.8) 14% 16%,transparent 16% 30%,rgba(226,183,100,.8) 30% 32%,transparent 32% 68%,rgba(226,183,100,.8) 68% 70%,transparent 70% 84%,rgba(226,183,100,.8) 84% 86%,transparent 86%),
+  linear-gradient(90deg,color-mix(in srgb,var(--leather) 55%,#000),color-mix(in srgb,var(--leather) 85%,#000) 50%,color-mix(in srgb,var(--leather) 50%,#000))}
+.b3d .bb{background:color-mix(in srgb,var(--leather) 40%,#000)}
+.b3d .bp{background:repeating-linear-gradient(90deg,#f3e6cc 0 2px,#d9c6a2 2px 3px)}
+/* étagère en bois sous chaque livre (les planches se rejoignent d'un livre à l'autre) */
+.book{background:transparent!important}
+.book .cover{position:relative;padding-bottom:16px}
+.book .cover::after{content:"";position:absolute;z-index:-1;left:-22px;right:-22px;bottom:0;height:16px;border-radius:2px;
+  background:linear-gradient(180deg,#a8774c 0,#8a5c36 35%,#6b4325 70%,#4f301a 100%);
+  box-shadow:0 10px 14px -8px rgba(40,20,8,.55),inset 0 1px 0 rgba(255,225,180,.35)}
+.book .cover::before{content:"";position:absolute;z-index:-1;left:-22px;right:-22px;bottom:16px;height:30px;
+  background:linear-gradient(0deg,rgba(40,20,8,.25),transparent)}
+.row-track{gap:28px;padding-left:24px;padding-right:24px}
+.grid:not(.rows){column-gap:28px}
+.cover .b3d{margin-bottom:-2px}
+@media (hover:hover){.book:hover .b3d{transform:rotateY(var(--ry)) rotateX(var(--rx)) translateY(-10px)}}
+.book-body{padding-top:14px}
+.fr-title{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+.tag{color:var(--terra)}
+
+/* « À la une » : cuir chaud et lumière dorée au lieu de la couleur vive du livre */
+.feature{background:
+   radial-gradient(80% 120% at 100% 0%,rgba(255,214,150,.22),transparent 55%),
+   linear-gradient(115deg,color-mix(in srgb,color-mix(in srgb,var(--fc) 40%,#6b3216) 45%,#1a0d07),color-mix(in srgb,var(--fc) 35%,#9a4a24))}
+.feature::before{opacity:.06}
+.f-title{color:#fbecd2}
+.f-kicker{color:#f2c46d}
+
+/* livres à plat (sans effet 3D) : posés de face sur l'étagère */
+.b3d{transform:none!important;transform-style:flat}
+.b3d .bs,.b3d .bp{display:none}
+.b3d .bf{transform:none;border-radius:3px 6px 6px 3px}
+.b3d .bb{transform:none;border-radius:3px 6px 6px 3px;box-shadow:0 14px 18px -10px rgba(30,15,6,.6)}
+.cover,.f-stage,.sheet-stage{perspective:none}
+.b3d{transition:transform .35s cubic-bezier(.2,0,0,1)}
+@media (hover:hover){.book:hover .b3d{transform:translateY(-10px)!important}}
 /* =================== fin de l'ambiance « Al-ʿUlâ » =================== */
 
 </style>

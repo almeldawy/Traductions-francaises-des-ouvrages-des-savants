@@ -1324,6 +1324,18 @@ footer .win.just{animation:winon 1.4s ease-out both}
 /* le poste qui se range en mini-lecteur */
 .rd-fly{position:fixed;z-index:131;pointer-events:none;transition:transform .7s cubic-bezier(.4,0,.2,1),opacity .7s ease}
 @media (prefers-reduced-motion:reduce){.rdm.rdm-on .rd-big{animation:none}.rd-fly{display:none}}
+/* l'adhan du minaret */
+.adhan-hit{position:absolute;z-index:23;border:0;padding:0;background:transparent;cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.adhan-hit:focus-visible{outline:2px solid var(--gold,#d9a441);outline-offset:2px}
+.adhan-hit[hidden]{display:none}
+.adhan-waves{position:absolute;z-index:23;width:0;height:0;pointer-events:none}
+.adhan-waves i{position:absolute;left:-14px;top:-14px;width:28px;height:28px;border-radius:50%;border:1.6px solid rgba(255,214,120,.9);opacity:0}
+.adhan-on .adhan-waves i{animation:adwave 3s ease-out infinite}
+.adhan-on .adhan-waves i:nth-child(2){animation-delay:1s}.adhan-on .adhan-waves i:nth-child(3){animation-delay:2s}
+@keyframes adwave{0%{opacity:0;transform:scale(.4)}15%{opacity:.95}100%{opacity:0;transform:scale(5.5)}}
+.adhan-on .village .v-beacon{opacity:1!important;fill:#ffe08a!important;animation:beacon 1.4s ease-in-out infinite!important;filter:drop-shadow(0 0 4px #ffcf7a)}
+.adhan-on .village .mosque .v-l{fill:#ffcf7a!important}
+@media (prefers-reduced-motion:reduce){.adhan-on .adhan-waves i{animation:none;opacity:.6;transform:scale(2)}}
 /* =================== fin de l'ambiance « Al-ʿUlâ » =================== */
 
 </style>
@@ -3254,6 +3266,49 @@ function shareToast(msg){
   }).observe(big,{attributes:true,attributeFilter:["class"]});
   /* depuis le mini-lecteur, un toucher sur la vignette rouvre le poste */
   if(mini){ const v=mini.querySelector(".rd-m"); const c=v.cloneNode(true); v.replaceWith(c); c.addEventListener("click",open); }
+})();
+
+/* --- Toucher le minaret : le vieil adhan de Riyad --- */
+(function(){
+  const FILE="audio/adhan-riyadh.mp3";
+  const root=document.documentElement, v=document.querySelector(".sky .village"); if(!v) return;
+  const tower=[...v.querySelectorAll(".mosque path")].find(p=>/^M690 91/.test(p.getAttribute("d")||"")), beacon=v.querySelector(".v-beacon");
+  if(!tower) return;
+  const hit=document.createElement("button"); hit.type="button"; hit.className="adhan-hit";
+  hit.setAttribute("aria-label","Écouter l'adhan (ancien enregistrement de Riyad)"); hit.title="Écouter l'adhan";
+  const waves=document.createElement("div"); waves.className="adhan-waves"; waves.setAttribute("aria-hidden","true"); waves.innerHTML="<i></i><i></i><i></i>";
+  document.body.append(hit,waves);
+  const say=m=>{ if(typeof shareToast==="function") shareToast(m); };
+  const INTER="a,input,select,textarea,label,[role=button]:not(.adhan-hit),[role=tab],.icon-btn,.chip,button:not(.adhan-hit)";
+  function place(){
+    const r=tower.getBoundingClientRect(), b=beacon? beacon.getBoundingClientRect() : r;
+    if(!r.width){ hit.hidden=true; return; }
+    const pad=8, top=Math.min(r.top,b.top)-pad, left=r.left-pad;
+    hit.style.cssText=`left:${left+scrollX}px;top:${top+scrollY}px;width:${r.width+pad*2}px;height:${r.bottom-top+2}px`;
+    waves.style.left=(b.left+b.width/2+scrollX)+"px"; waves.style.top=(b.top+b.height/2+scrollY)+"px";
+    /* jamais par-dessus un bouton, un lien ou la recherche */
+    const cx=left+(r.width+pad*2)/2, cy=top+(r.bottom-top)/2;
+    const clash=document.elementsFromPoint(cx,cy).some(n=>n!==hit&&n.closest&&n.closest(INTER));
+    hit.hidden=clash;
+  }
+  let pend=false; const later=()=>{ if(!pend){pend=true;requestAnimationFrame(()=>{pend=false;place();});} };
+  place(); addEventListener("resize",later); addEventListener("scroll",later,{passive:true}); addEventListener("load",place); setTimeout(place,1200);
+  const audio=new Audio(); audio.preload="none";
+  let radioWasOn=false;
+  function end(){ root.classList.remove("adhan-on"); hit.setAttribute("aria-pressed","false");
+    if(radioWasOn&&window.__alRadio){ radioWasOn=false; window.__alRadio.play(); } }
+  audio.addEventListener("ended",end);
+  audio.addEventListener("error",()=>{ if(root.classList.contains("adhan-on")){ end(); say("L'adhan n'a pas pu être chargé."); } });
+  hit.addEventListener("click",async()=>{
+    if(root.classList.contains("adhan-on")){ audio.pause(); audio.currentTime=0; end(); return; }
+    /* la radio se tait pendant l'adhan, puis reprend */
+    radioWasOn=!!document.querySelector(".rd.on:not(.rd-m)");
+    if(radioWasOn&&window.__alRadio) window.__alRadio.stop();
+    if(!audio.src) audio.src=FILE;
+    root.classList.add("adhan-on"); hit.setAttribute("aria-pressed","true");
+    try{ audio.currentTime=0; await audio.play(); say("L'adhan · ancien enregistrement de Riyad"); }
+    catch(e){ end(); say("L'adhan n'a pas pu être lancé."); }
+  });
 })();
 </script>
 </body>

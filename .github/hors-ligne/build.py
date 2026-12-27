@@ -292,8 +292,9 @@ def main():
     )
     home = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + note, home, count=1)
     open(os.path.join(out, HOME_NAME), "w", encoding="utf-8").write(home)
-    if os.path.isdir(os.path.join(a.site, "img")):
-        shutil.copytree(os.path.join(a.site, "img"), os.path.join(out, "img"))
+    for d in ("img", "audio"):  # images et sons de la page d'accueil (ex. l'adhan du minaret)
+        if os.path.isdir(os.path.join(a.site, d)):
+            shutil.copytree(os.path.join(a.site, d), os.path.join(out, d))
     for f in os.listdir(a.site):
         if f.lower().startswith(("favicon", "icon")) and os.path.isfile(os.path.join(a.site, f)):
             shutil.copy2(os.path.join(a.site, f), out)

@@ -2804,7 +2804,7 @@ function shareToast(msg){
   const P=[...Array(N)].map(mk);
   /* 50. lucioles supplémentaires, visibles seulement quand elles écrivent « اقرأ » */
   const Q=[...Array(innerWidth<700?130:230)].map(()=>Object.assign(mk(),{q:1,r:.5+Math.random()*.9}));
-  let gust=0, word=false, wa=0, lastAct=performance.now();
+  let gust=0, word=false, wa=0, wordT=0, lastAct=performance.now();
   window.__alGust = d => { gust = d*5; };
   window.__alWord = () => { lastAct = -1e9; };
   const act=()=>{ lastAct=performance.now(); };
@@ -2831,8 +2831,11 @@ function shareToast(msg){
     cx.clearRect(0,0,W,H);
     const t=ts/1000;
     gust*=Math.pow(.95,dt);
-    const want = mix>.9 && performance.now()-lastAct>11000;
-    if(want && !word){ targets(); }
+    const nowT = performance.now();
+    let want = mix>.9 && nowT-lastAct>11000;
+    /* après 7 s environ, le mot se défait de lui-même et les lucioles reprennent leur vol */
+    if(want && word && nowT-wordT>7000){ want=false; lastAct=nowT; }
+    if(want && !word){ targets(); wordT=nowT; }
     word = want; wa += ((word?1:0)-wa)*.04*dt;
     for(const p of (wa>.01? [...P,...Q] : P)){
       /* le vent pousse le sable vers la droite ; les lucioles flottent et tournent doucement */

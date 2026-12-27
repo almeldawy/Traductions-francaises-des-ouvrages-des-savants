@@ -2836,6 +2836,10 @@ function shareToast(msg){
     /* après 7 s environ, le mot se défait de lui-même et les lucioles reprennent leur vol */
     if(want && word && nowT-wordT>7000){ want=false; lastAct=nowT; }
     if(want && !word){ targets(); wordT=nowT; }
+    if(word && !want){ /* le mot se défait : chaque luciole part dans une direction nouvelle, différente à chaque fois */
+      for(const q of [...P,...Q]){ const a=Math.random()*6.283, v=1+Math.random()*2.2;
+        q.bx=Math.cos(a)*v; q.by=Math.sin(a)*v*.6; q.ph=Math.random()*6.28; q.fl=Math.random()*6.28; q.lure=Math.random()<.3; }
+    }
     word = want; wa += ((word?1:0)-wa)*.04*dt;
     for(const p of (wa>.01? [...P,...Q] : P)){
       /* le vent pousse le sable vers la droite ; les lucioles flottent et tournent doucement */
@@ -2843,8 +2847,8 @@ function shareToast(msg){
       const vy=(1-mix)*Math.sin(t*.8+p.ph)*.18 + mix*Math.sin(t*.7+p.ph*1.3)*.3;
       vx += gust*(1.3-mix*.5)*(.6+p.s);
       if(word && p.tx!==undefined){ p.x+=(p.tx-p.x)*.03*dt+vx*.12*dt; p.y+=(p.ty-p.y)*.03*dt+vy*.12*dt; }
-      else { p.x+=vx*dt; p.y+=vy*dt; }
-      if(!word && mix>.5 && lanPos.length){ /* attirées très légèrement par la lanterne la plus proche */
+      else { p.x+=(vx+(p.bx||0))*dt; p.y+=(vy+(p.by||0))*dt; if(p.bx){ p.bx*=Math.pow(.975,dt); p.by*=Math.pow(.975,dt); if(Math.abs(p.bx)+Math.abs(p.by)<.02){p.bx=0;p.by=0;} } }
+      if(!word && mix>.5 && lanPos.length && p.lure!==false){ /* attirées très légèrement par la lanterne la plus proche */
         let best=null,bd=1e9; for(const q of lanPos){const d=Math.hypot(q[0]-p.x,q[1]-p.y); if(d<bd){bd=d;best=q;}}
         if(best&&bd>40&&bd<320){p.x+=(best[0]-p.x)*.0015*dt;p.y+=(best[1]-p.y)*.0015*dt;}
       }

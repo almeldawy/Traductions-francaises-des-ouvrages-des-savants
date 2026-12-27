@@ -3388,7 +3388,8 @@ function shareToast(msg){
 /* --- La caravane arrive par la gauche au début de l'adhan du minaret --- */
 (function(){
   const cv=document.querySelector(".sky .caravan"); if(!cv) return;
-  function launch(){ cv.classList.remove("go"); void cv.offsetWidth; cv.classList.add("go"); }
+  /* si la caravane est déjà en route, elle continue son chemin sans repartir du début */
+  function launch(){ if(cv.classList.contains("go")) return; cv.classList.add("go"); }
   cv.addEventListener("animationend",e=>{ if(e.animationName==="cvcross") cv.classList.remove("go"); });
   document.addEventListener("al-adhan-start",launch);
   window.__alCaravan={launch};

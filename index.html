@@ -1449,6 +1449,44 @@ footer .win.just{animation:winon 1.4s ease-out both}
 .rb-book{position:relative;z-index:1;display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:999px;background:#c96a3c;color:#fff;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
 @media (max-width:760px){.ram-banner{grid-template-columns:auto 1fr;padding:16px}.rb-book{grid-column:1/-1;justify-content:center;white-space:normal;text-align:center}}
 @media (prefers-reduced-motion:reduce){.ram-sign{animation:none}}
+/* décor de Dhû al-Hijja */
+.lanterns-hj,.hj-sign,.hj-banner,.garland .bulb.hj{display:none}
+.hijja .lanterns-hj{display:flex}.hijja .hj-sign{display:block}.hijja .hj-banner{display:grid}.hijja .garland .bulb.hj{display:block}
+.lanterns-top.lanterns-hj{right:auto;left:calc(18% + 20px);gap:22px}
+.lanterns-hj .hj1{--cord:40px;--lw:30px;animation-duration:5.1s;animation-delay:-.7s;--on:.8s}
+.lanterns-hj .hj2{--cord:30px;--lw:26px;animation-duration:4.4s;animation-delay:-2.4s;--on:1.4s}
+.lanterns-hj .hj-star{--cord:54px;--lw:28px;animation-duration:6s;animation-delay:-1.2s}
+.lanterns-hj .hj-star .lt-glow{opacity:.6}
+@media (max-width:860px){.hijja .lanterns-top.lanterns-hj{display:none}}
+.garland .bulb.hj{background:radial-gradient(circle at 35% 30%,#fff 0 12%,var(--rc,#ffe08a) 45%,color-mix(in srgb,var(--rc,#ffe08a) 70%,#000) 100%);
+  box-shadow:0 0 8px 2px color-mix(in srgb,var(--rc,#ffe08a) 70%,transparent)}
+.jour .garland .bulb.hj{box-shadow:0 1px 2px rgba(120,70,30,.25);filter:saturate(.6) brightness(1.05)}
+.hj-sign{position:absolute;z-index:24;top:88px;left:7%;min-width:118px;transform-origin:50% -20px;animation:rsswing 4.8s ease-in-out infinite alternate;pointer-events:none}
+.hj-sign .rs-cord{position:absolute;top:-22px;width:1.3px;height:24px;background:#8a6a4a}
+.hj-sign .rs-cord.l{left:22px;transform:rotate(14deg);transform-origin:50% 100%}.hj-sign .rs-cord.r{right:22px;transform:rotate(-14deg);transform-origin:50% 100%}
+.hj-sign .rs-board{padding:5px 12px 7px;border-radius:8px;text-align:center;background:linear-gradient(#f4ead8,#e2d2b6);box-shadow:inset 0 0 0 1.5px #b8862e,0 8px 12px -6px rgba(30,15,6,.5)}
+.hj-sign .rs-board span{font:700 19px/1.2 Amiri,"Noto Naskh Arabic",serif;color:#7a4a1a;white-space:nowrap}
+@keyframes rsswing{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media (max-width:860px){.hj-sign{top:78px;left:10px;min-width:92px}.hj-sign .rs-board span{font-size:15px}}
+/* bannière : ivoire et or, comme les pierres blanches du Haram */
+.hj-banner{grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin:6px 0 22px;padding:18px 22px;border-radius:22px;color:#3a2216;position:relative;overflow:hidden;
+  background:radial-gradient(120% 140% at 0 0,#fffaf0,#f3e7d2 60%,#e9d9bd);box-shadow:inset 0 0 0 1.5px rgba(184,134,46,.6),0 18px 40px -24px rgba(80,50,20,.5)}
+.hj-banner::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;
+  background:repeating-conic-gradient(from 22.5deg at 50% 50%,#b8862e 0 12.5%,transparent 0 25%) 0 0/46px 46px}
+:root[data-theme="dark"] .hj-banner{color:#fbecd2;background:radial-gradient(120% 140% at 0 0,#2e3b36,#1f2a27 60%,#171f1d)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hj-banner{color:#fbecd2;background:radial-gradient(120% 140% at 0 0,#2e3b36,#1f2a27 60%,#171f1d)}}
+.hj-banner .rb-arch{width:62px;height:62px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff6e0,#ecdcbc);box-shadow:inset 0 0 0 1.5px #b8862e}
+.hj-banner .rb-arch svg{width:38px;height:38px}
+.hj-banner .rb-ar{margin:0;font:700 clamp(1.6rem,3vw,2.2rem)/1.2 Amiri,"Noto Naskh Arabic",serif;color:#a06a1c;text-align:left}
+:root[data-theme="dark"] .hj-banner .rb-ar{color:#f4d27a}
+.hj-banner .rb-fr{margin:2px 0 0;font:500 14px Inter,system-ui,sans-serif;color:inherit;opacity:.85}
+.hj-banner .rb-fr b{color:#c96a3c}
+.hj-hadith-ar{position:relative;z-index:1;margin:10px 0 0;font:400 1.15rem/1.8 Amiri,"Noto Naskh Arabic",serif;text-align:right}
+.hj-hadith-fr{position:relative;z-index:1;margin:2px 0 0;font:italic 500 .98rem/1.5 Fraunces,Georgia,serif}
+.hj-src{position:relative;z-index:1;margin:4px 0 0;font:500 12.5px Inter,system-ui,sans-serif;opacity:.7}
+.hj-banner .rb-book{position:relative;z-index:1;display:inline-flex;align-items:center;height:46px;padding:0 18px;border-radius:999px;background:#c96a3c;color:#fff;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+@media (max-width:760px){.hj-banner{grid-template-columns:auto 1fr;padding:16px}.hj-banner .rb-book{grid-column:1/-1;justify-content:center;white-space:normal;text-align:center}}
+@media (prefers-reduced-motion:reduce){.hj-sign{animation:none}}
 /* =================== fin de l'ambiance « Al-ʿUlâ » =================== */
 
 </style>
@@ -1484,7 +1522,27 @@ if(s&&s.d===h.toDateString())r.dataset.theme=(n>=s.set||n<s.rise)?"dark":"light"
 <rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
 <path d="M12 70h16l-8 10z" fill="#c9973a"/>
 <path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
-</svg></div></div></div><div class="ram-sign" aria-hidden="true"><i class="rs-cord l"></i><i class="rs-cord r"></i><div class="rs-board"><span lang="ar" dir="rtl">رمضان كريم</span></div></div><div class="lanterns lanterns-top" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ltgOff" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#f6ecdc"/><stop offset=".55" stop-color="#d9c3a2"/><stop offset="1" stop-color="#a98a62"/></radialGradient><radialGradient id="ltGlass" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd36b"/><stop offset="1" stop-color="#e88a1a"/></radialGradient></defs></svg><div class="lt lt1"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+</svg></div></div></div><div class="ram-sign" aria-hidden="true"><i class="rs-cord l"></i><i class="rs-cord r"></i><div class="rs-board"><span lang="ar" dir="rtl">رمضان كريم</span></div></div><div class="lanterns lanterns-top lanterns-hj" aria-hidden="true"><div class="lt hj1"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
+<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
+<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
+<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)" class="lt-glass"/>
+<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
+<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M12 70h16l-8 10z" fill="#c9973a"/>
+<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
+</svg></div></div><div class="lt hj-star"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 46" aria-hidden="true"><circle cx="20" cy="3" r="2.6" fill="none" stroke="#d9a441" stroke-width="1.5"/><g transform="translate(20 26)"><rect x="-12" y="-12" width="24" height="24" fill="#e0b04e" stroke="#b8862e" stroke-width="1"/><rect x="-12" y="-12" width="24" height="24" fill="#e0b04e" stroke="#b8862e" stroke-width="1" transform="rotate(45)"/><circle r="6.5" fill="#fff1c4"/><circle r="3" fill="#e0b04e"/></g></svg></div></div><div class="lt hj2"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
+<circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
+<path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
+<rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M10 22h20l3.5 22L30 66H10L6.5 44z" fill="#9a6d1f"/>
+<path d="M12.5 25h15l2.8 19-2.8 19h-15L9.7 44z" fill="url(#ltGlass)" class="lt-glass"/>
+<path d="M20 25v38M15.6 25 14 44l1.6 19M24.4 25 26 44l-1.6 19M9.7 44h20.6" stroke="#9a6d1f" stroke-width="1.1" fill="none"/>
+<rect x="9" y="66" width="22" height="4" rx="1" fill="#b8862e"/>
+<path d="M12 70h16l-8 10z" fill="#c9973a"/>
+<path d="M20 80v6" stroke="#d9a441" stroke-width="1.4"/><circle cx="20" cy="88" r="2.4" fill="#e6bb5c"/>
+</svg></div></div></div><div class="hj-sign" aria-hidden="true"><i class="rs-cord l"></i><i class="rs-cord r"></i><div class="rs-board"><span lang="ar" dir="rtl" class="hj-sign-t">عشر ذي الحجة</span></div></div><div class="lanterns lanterns-top" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><radialGradient id="ltgOff" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#f6ecdc"/><stop offset=".55" stop-color="#d9c3a2"/><stop offset="1" stop-color="#a98a62"/></radialGradient><radialGradient id="ltGlass" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff6cf"/><stop offset=".45" stop-color="#ffd36b"/><stop offset="1" stop-color="#e88a1a"/></radialGradient></defs></svg><div class="lt lt1"><i class="lt-cord"></i><div class="lt-body"><i class="lt-glow"></i><svg class="lt-svg" viewBox="0 0 40 92" aria-hidden="true">
 <circle cx="20" cy="4" r="3" fill="none" stroke="#d9a441" stroke-width="1.6"/>
 <path d="M20 7 29 18H11z" fill="#c9973a"/><path d="M20 7 24 18h-8z" fill="#e6bb5c"/>
 <rect x="9" y="18" width="22" height="4" rx="1" fill="#b8862e"/>
@@ -1606,7 +1664,7 @@ if(s&&s.d===h.toDateString())r.dataset.theme=(n>=s.set||n<s.rise)?"dark":"light"
   </aside>
 
 
-  <section class="ram-banner" aria-label="Ramadan"><div class="rb-arch"><svg viewBox="0 0 40 40" aria-hidden="true"><mask id="rcM2"><rect width="40" height="40" fill="#fff"/><circle cx="25" cy="16" r="11.5" fill="#000"/></mask><circle cx="18" cy="20" r="14" fill="#e0b04e" mask="url(#rcM2)"/><path d="M28 13 l1.2 2.6 2.8 .4 -2 1.9 .5 2.8 -2.5 -1.4 -2.5 1.4 .5 -2.8 -2 -1.9 2.8 -.4z" fill="#f4d27a"/></svg></div><div class="rb-txt"><p class="rb-ar" lang="ar" dir="rtl">رمضان مبارك</p><p class="rb-fr">Ramadân moubârak · <b class="rb-day"></b></p><div class="rb-times"><span class="rb-iftar"></span><span class="rb-suhur"></span></div></div><a class="rb-book" href="https://almeldawy.github.io/Les-seances-du-mois-beni-de-Ramadan/">Lire « Les séances du mois béni de Ramadân »</a></section><div class="resume" id="resume">
+  <section class="ram-banner" aria-label="Ramadan"><div class="rb-arch"><svg viewBox="0 0 40 40" aria-hidden="true"><mask id="rcM2"><rect width="40" height="40" fill="#fff"/><circle cx="25" cy="16" r="11.5" fill="#000"/></mask><circle cx="18" cy="20" r="14" fill="#e0b04e" mask="url(#rcM2)"/><path d="M28 13 l1.2 2.6 2.8 .4 -2 1.9 .5 2.8 -2.5 -1.4 -2.5 1.4 .5 -2.8 -2 -1.9 2.8 -.4z" fill="#f4d27a"/></svg></div><div class="rb-txt"><p class="rb-ar" lang="ar" dir="rtl">رمضان مبارك</p><p class="rb-fr">Ramadân moubârak · <b class="rb-day"></b></p><div class="rb-times"><span class="rb-iftar"></span><span class="rb-suhur"></span></div></div><a class="rb-book" href="https://almeldawy.github.io/Les-seances-du-mois-beni-de-Ramadan/">Lire « Les séances du mois béni de Ramadân »</a></section><section class="hj-banner" aria-label="Dhû al-Hijja"><div class="rb-arch"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="translate(20 20)"><rect x="-11" y="-11" width="22" height="22" fill="#e0b04e"/><rect x="-11" y="-11" width="22" height="22" fill="#e0b04e" transform="rotate(45)"/><circle r="5.5" fill="#fff1c4"/></g></svg></div><div class="rb-txt"><p class="rb-ar hj-title" lang="ar" dir="rtl">عشر ذي الحجة</p><p class="rb-fr hj-sub"></p><p class="hj-hadith-ar" lang="ar" dir="rtl">مَا مِنْ أَيَّامٍ الْعَمَلُ الصَّالِحُ فِيهِنَّ أَحَبُّ إِلَى اللَّهِ مِنْ هَذِهِ الْأَيَّامِ الْعَشْرِ</p><p class="hj-hadith-fr">« Il n'est pas de jours durant lesquels les bonnes œuvres sont plus aimées d'Allah que ces dix jours. »</p><p class="hj-src">Rapporté par al-Bukhârî, et par Abû Dâwûd et at-Tirmidhî avec ce texte.</p><p class="hj-hadith-ar hj-arafa" lang="ar" dir="rtl">صِيَامُ يَوْمِ عَرَفَةَ أَحْتَسِبُ عَلَى اللَّهِ أَنْ يُكَفِّرَ السَّنَةَ الَّتِي قَبْلَهُ وَالسَّنَةَ الَّتِي بَعْدَهُ</p><p class="hj-hadith-fr hj-arafa">« Le jeûne du jour de ʿArafa, j'espère d'Allah qu'il expie l'année qui le précède et l'année qui le suit. »</p><p class="hj-src hj-arafa">Rapporté par Muslim.</p></div><a class="rb-book" href="https://almeldawy.github.io/al-Fiqh-al-Muyassar/hajj-01.html">Les règles du Hajj dans « Le fiqh facilité »</a></section><div class="resume" id="resume">
     <span>📖</span>
     <span>Reprendre : <a id="resumeLink" href="#"></a></span>
     <button id="resumeClose" aria-label="Masquer">✕</button>
@@ -3540,6 +3598,38 @@ function shareToast(msg){
   }
   upd(); setInterval(upd,30000);
   window.__alRamadan=on=>{ root.classList.toggle("ramadan",on); upd(); };
+})();
+
+/* --- Décor de Dhû al-Hijja : les dix jours, le jour de ʿArafa et l'ʿÎd al-Adhâ (calendrier Umm al-Qurâ) --- */
+(function(){
+  const root=document.documentElement;
+  function hijri(d){ try{ const p=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric"}).formatToParts(d);
+    return {m:+p.find(x=>x.type==="month").value, d:+p.find(x=>x.type==="day").value}; }catch(e){ return null; } }
+  const q=location.search, fj=(q.match(/[?&]jour=(\d+)/)||[])[1];
+  const h=hijri(new Date());
+  let day = /[?&]hijja=1/.test(q) ? (+fj||3) : (h&&h.m===12&&h.d<=13 ? h.d : 0);
+  const bulbs=[...document.querySelectorAll(".garland .bulb:not(.ram)")], cols=["#ffe08a","#fff3c4","#f4c15a","#ffffff"];
+  for(let i=0;i<bulbs.length-1;i++){ const a=bulbs[i].style,b=bulbs[i+1].style;
+    if(Math.abs(parseFloat(a.left)-parseFloat(b.left))>12) continue;
+    const n=document.createElement("i"); n.className="bulb hj";
+    n.style.cssText=`left:${((parseFloat(a.left)+parseFloat(b.left))/2).toFixed(2)}%;top:${((parseFloat(a.top)+parseFloat(b.top))/2+2.2).toFixed(2)}%;--bt:${(2.6+Math.random()*1.6).toFixed(1)}s;--bd:-${(Math.random()*3).toFixed(1)}s;--rc:${cols[i%4]}`;
+    bulbs[i].after(n); }
+  const bn=document.querySelector(".hj-banner"), sign=document.querySelector(".hj-sign-t");
+  function apply(){
+    root.classList.toggle("hijja",day>0); if(!day||!bn) return;
+    const title=bn.querySelector(".hj-title"), sub=bn.querySelector(".hj-sub");
+    /* quelle parole afficher : les dix jours (1 à 8 et 10), le jeûne de ʿArafa (9), aucune pendant les jours de tachrîq */
+    const show=which=>bn.querySelectorAll(".hj-hadith-ar,.hj-hadith-fr,.hj-src").forEach(e=>{ const a=e.classList.contains("hj-arafa");
+      e.style.display = which==="dix"&&!a || which==="arafa"&&a ? "" : "none"; });
+    if(day<=8){ title.textContent=sign.textContent="عشر ذي الحجة";
+      sub.innerHTML=`Les dix jours de Dhû al-Hijja · <b>${day}ᵉ jour</b> · le jour de ʿArafa dans ${9-day} jour${9-day>1?"s":""}`; show("dix"); }
+    else if(day===9){ title.textContent=sign.textContent="يوم عرفة";
+      sub.innerHTML=`<b>Aujourd'hui, le jour de ʿArafa</b> · l'ʿÎd al-Adhâ est demain`; show("arafa"); }
+    else { title.textContent="عيد الأضحى مبارك"; sign.textContent="عيد مبارك";
+      sub.innerHTML= day===10 ? `<b>ʿÎd al-Adhâ moubârak</b> · taqabbala Allâhu minnâ wa minkum` : `ʿÎd al-Adhâ · <b>jours de tachrîq</b> (${day-10}/3)`; show(day===10?"dix":"aucune"); }
+  }
+  apply();
+  window.__alHijja=d=>{ day=d; apply(); };
 })();
 </script>
 </body>

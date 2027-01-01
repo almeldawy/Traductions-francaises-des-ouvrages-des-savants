@@ -3770,14 +3770,16 @@ const SAVOIRS={"src": {"bio_baz": {"u": "https://almeldawy.github.io/Les-chemins
   }
   savant();
   /* 5. le saviez-vous ? (une anecdote par jour, et d'autres à la demande) */
-  const day=Math.floor(Date.now()/864e5);
-  let ai=day%S.anec.length;
+  /* ordre aléatoire : on mélange les anecdotes et on les parcourt sans répétition avant d'avoir tout vu */
+  const order=[...S.anec.keys()];
+  for(let i=order.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [order[i],order[j]]=[order[j],order[i]]; }
+  let pos=0, ai=order[0];
   const kn=document.querySelector(".sv-know");
   function know(animate){
     const a=S.anec[ai]; if(!kn||!a) return;
     const render=()=>{ kn.innerHTML=`<p class="sv-kicker">Le saviez-vous ?</p><h3>Une page d'histoire de la bibliothèque</h3><p class="t">${esc(a.t)}</p>
       <div class="sv-foot">${srcLink(a.s)}<div class="sv-nav"><button type="button" class="sv-next">Une autre</button></div></div>`;
-      kn.querySelector(".sv-next").onclick=()=>{ ai=(ai+1)%S.anec.length; know(true); }; kn.classList.remove("fade"); };
+      kn.querySelector(".sv-next").onclick=()=>{ pos=(pos+1)%order.length; ai=order[pos]; know(true); }; kn.classList.remove("fade"); };
     if(animate){ kn.classList.add("fade"); setTimeout(render,300); } else render();
   }
   know(false);

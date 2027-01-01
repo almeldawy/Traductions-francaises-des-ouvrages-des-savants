@@ -3486,7 +3486,13 @@ function shareToast(msg){
 
 /* --- Le vieux transistor : radio du Saint Coran (Royaume d'Arabie saoudite) --- */
 (function(){
-  const SRC="https://stream.radiojar.com/4wqre23fytzuv";
+  /* adresses du direct, reprises du dépôt quranradio : la principale, puis les adresses de secours essayées tour à tour */
+  const SRCS=[
+    "https://stream.radiojar.com/0tpy1h0kxtzuv",
+    "https://live.kwikmotion.com/sbrksaquranradiolive/ksaquranradio/playlist.m3u8", /* flux officiel HLS : seulement si le navigateur sait le lire */
+    "https://stream.radiojar.com/4wqre23fytzuv"
+  ].filter(u=>!u.endsWith(".m3u8")||document.createElement("audio").canPlayType("application/vnd.apple.mpegurl")!=="");
+  let si=0, tries=0, watch=null;
   const radios=[...document.querySelectorAll(".rd")]; if(!radios.length) return;
   const audio=new Audio(); audio.preload="none";
   let vol=.8; try{ const v=parseFloat(localStorage.getItem("biblio-radio-vol")); if(!isNaN(v)) vol=v; }catch(e){}
@@ -3503,15 +3509,22 @@ function shareToast(msg){
   setVol(vol);
   let playing=false, main=null;
   function mark(on,loading){ all().forEach(r=>{ r.classList.toggle("on",on); r.classList.toggle("loading",!!loading); r.setAttribute("aria-pressed",on?"true":"false"); }); updMini(); }
-  function stop(){ playing=false; audio.pause(); audio.removeAttribute("src"); audio.load(); mark(false); }
+  function stop(){ playing=false; clearTimeout(watch); audio.pause(); audio.removeAttribute("src"); audio.load(); mark(false); }
+  function load(){ const u=SRCS[si]; audio.src=u.endsWith(".m3u8")? u : u+"?t="+Date.now();
+    clearTimeout(watch); watch=setTimeout(()=>{ if(playing && audio.paused) next(); },9000); /* pas de son après 9 s : adresse suivante */
+    return audio.play(); }
+  /* l'adresse ne répond pas : on essaie la suivante, et on abandonne après un tour complet */
+  function next(){ if(!playing) return; tries++;
+    if(tries>=SRCS.length){ playing=false; clearTimeout(watch); audio.pause(); mark(false); say("La radio ne répond pas pour l'instant."); return; }
+    si=(si+1)%SRCS.length; load().catch(e=>{ if(e&&e.name==="NotAllowedError"){ playing=false; mark(false); } }); }
   async function play(){
-    playing=true; mark(true,true);
-    audio.src=SRC+"?t="+Date.now();
-    try{ await audio.play(); }catch(e){ playing=false; mark(false); say("Impossible de lancer la radio pour l'instant : vérifiez la connexion."); }
+    playing=true; tries=0; mark(true,true);
+    try{ await load(); }
+    catch(e){ if(e&&e.name==="NotAllowedError"){ playing=false; mark(false); say("Touchez encore la radio pour la lancer."); } else next(); }
   }
-  audio.addEventListener("playing",()=>{ mark(true,false); });
+  audio.addEventListener("playing",()=>{ clearTimeout(watch); tries=0; mark(true,false); });
   audio.addEventListener("waiting",()=>{ if(playing) mark(true,true); });
-  audio.addEventListener("error",()=>{ if(playing){ playing=false; mark(false); say("La radio ne répond pas pour l'instant."); } });
+  audio.addEventListener("error",()=>{ if(playing) next(); });
   const toggle=()=>{ if(!navigator.onLine){ say("La radio nécessite une connexion internet."); return; } playing? stop() : play(); };
   /* visibilité de la radio affichée : le mini-lecteur prend le relais quand elle sort de l'écran */
   const vis=new Map();
